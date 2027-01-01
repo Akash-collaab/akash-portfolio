@@ -80,6 +80,7 @@ export interface TimelineEntry {
   highlights: string[];
   isPlaceholder: boolean;
   /** Additive v2 cross-reference metadata */
+  verificationLabel?: 'Verified' | 'Confirm required' | 'Draft';
   domainIds?: DomainId[];
   skillRefs?: string[];
   marginNote?: string;
@@ -388,80 +389,71 @@ export const portfolioContent: PortfolioContent = {
 
   professionalExperience: [
     {
-      id: 'prof-1',
-      role: '[Placeholder: Most Recent Software Role]',
-      organization: '[Placeholder: Employer or Organization Name]',
-      period: '[Placeholder: Start Month Year – Present / End Month Year]',
+      id: 'prof-softtact',
+      role: '[Placeholder: Confirm exact job title]',
+      organization: 'Softtact',
+      period: 'Approx. Jun 2025 – Jul 2025 (confirm exact dates)',
       location: '[Placeholder: City or Remote]',
       summary:
-        '[Placeholder: Two lines summarizing the product or platform you built, system scope, and your engineering ownership.]',
-      highlights: [
-        '[Placeholder: Key architecture, API, database, or full-stack delivery contribution — add real verified impact only.]',
-        '[Placeholder: Key reliability, performance, security, or automation improvement — avoid invented metrics.]',
-        '[Placeholder: Cross-functional collaboration or mentoring responsibility.]',
-      ],
+        '[Placeholder: Add confirmed summary of responsibilities and engineering work at Softtact.]',
+      highlights: [],
       isPlaceholder: true,
+      verificationLabel: 'Confirm required',
       domainIds: ['engineering'],
       skillRefs: [],
       marginNote:
-        '[Placeholder: Optional scope or system-boundary note once verified role details are provided. Add skillRefs only for confirmed role evidence.]',
+        '[Placeholder: Confirm exact title, employment dates, technologies used, and verified deliverables before promoting from draft.]',
     },
     {
-      id: 'prof-2',
-      role: '[Placeholder: Earlier Engineering Role]',
-      organization: '[Placeholder: Employer or Organization Name]',
-      period: '[Placeholder: Start Month Year – End Month Year]',
-      location: '[Placeholder: City or Remote]',
+      id: 'prof-equitec',
+      role: '[Placeholder: Confirm exact job title]',
+      organization: 'Equitec, Kurla',
+      period: 'Approx. Dec 2024 – Mar 2025 (confirm exact dates)',
+      location: 'Kurla',
       summary:
-        '[Placeholder: Brief summary of systems maintained or delivered during this role.]',
-      highlights: [
-        '[Placeholder: Specific C#, ASP.NET MVC / Web API, SQL Server, VBA, or Java / XML deliverable.]',
-        '[Placeholder: Production maintenance, integration, or deployment ownership.]',
-      ],
+        '[Placeholder: Add confirmed summary of responsibilities and engineering work at Equitec, Kurla.]',
+      highlights: [],
       isPlaceholder: true,
+      verificationLabel: 'Confirm required',
       domainIds: ['engineering'],
       skillRefs: [],
       marginNote:
-        '[Placeholder: Replace or remove if this entry does not match your real career history. Add skillRefs only for confirmed role evidence.]',
+        '[Placeholder: Confirm exact title, employment dates, technologies used, and verified deliverables before promoting from draft.]',
     },
   ],
 
   teachingExperience: [
     {
-      id: 'teach-1',
-      role: '[Placeholder: Academic Title — e.g., Assistant Professor / Lecturer / Instructor]',
-      organization: '[Placeholder: University, College, or Institution Name]',
-      period: '[Placeholder: Start Year – Present / End Year]',
-      location: '[Placeholder: City, Country]',
+      id: 'teach-thakur',
+      role: 'Assistant Professor',
+      organization: 'Thakur College of Science & Commerce',
+      period: '13 June 2026 – Present',
+      location: 'Full-time',
       summary:
-        '[Placeholder: Brief overview of student cohorts taught, curriculum design responsibilities, and lab mentorship.]',
-      highlights: [
-        '[Placeholder: Courses taught — e.g., exact course codes and titles you have delivered.]',
-        '[Placeholder: Lab exercises, capstone guidance, or assessment frameworks created.]',
-        '[Placeholder: Student mentoring, workshops, or faculty development initiatives.]',
-      ],
-      isPlaceholder: true,
-      domainIds: ['education', 'engineering'],
-      skillRefs: ['Computer Science Education'],
-      marginNote:
-        '[Placeholder: Add real course codes, cohorts, or syllabus focus once confirmed.]',
-    },
-    {
-      id: 'teach-2',
-      role: '[Placeholder: Previous Teaching, Workshop, or Training Role]',
-      organization: '[Placeholder: Institution or Program Name]',
-      period: '[Placeholder: Start Year – End Year]',
-      location: '[Placeholder: City or Online]',
-      summary:
-        '[Placeholder: Short description of the subject area and audience taught. Remove if not needed.]',
-      highlights: [
-        '[Placeholder: Concrete syllabus module or hands-on project track facilitated.]',
-      ],
-      isPlaceholder: true,
+        'Full-time Assistant Professor at Thakur College of Science & Commerce.',
+      highlights: [],
+      isPlaceholder: false,
+      verificationLabel: 'Verified',
       domainIds: ['education'],
       skillRefs: ['Computer Science Education'],
       marginNote:
-        '[Placeholder: Remove this row if only one teaching entry applies.]',
+        'Verified full-time appointment (start date: 13 June 2026). Add exact subjects, labs, and curriculum responsibilities once finalized.',
+    },
+    {
+      id: 'teach-earlier',
+      role: '[Placeholder: Confirm earlier teaching role / title]',
+      organization: '[Placeholder: Institution or Program Name]',
+      period: '[Placeholder: Confirm start & end dates]',
+      location: '[Placeholder: City or Online]',
+      summary:
+        '[Placeholder: Incomplete earlier teaching record—add verified institution, title, dates, and scope, or remove if not applicable.]',
+      highlights: [],
+      isPlaceholder: true,
+      verificationLabel: 'Draft',
+      domainIds: ['education'],
+      skillRefs: [],
+      marginNote:
+        '[Placeholder: Kept separate from verified appointments until institution, title, and dates are confirmed.]',
     },
   ],
 

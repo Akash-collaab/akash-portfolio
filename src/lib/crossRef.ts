@@ -49,6 +49,14 @@ export interface SkillUsage {
   draftTotal: number;
 }
 
+export interface SectionCounts {
+  experience: CountBreakdown;
+  teaching: CountBreakdown;
+  projects: CountBreakdown;
+  publications: CountBreakdown;
+  skills: SkillCountBreakdown;
+}
+
 export const EMPTY_FOCUS: FocusState = {
   domain: null,
   edge: null,
@@ -300,5 +308,15 @@ export function getSkillUsage(
     projects,
     verifiedTotal: experience.verified + teaching.verified + projects.verified,
     draftTotal: experience.draft + teaching.draft + projects.draft,
+  };
+}
+
+export function getSectionCounts(content: PortfolioContent): SectionCounts {
+  return {
+    experience: splitVerifiedDraft(content.professionalExperience),
+    teaching: splitVerifiedDraft(content.teachingExperience),
+    projects: splitVerifiedDraft(content.projects),
+    publications: splitVerifiedDraft(content.publications),
+    skills: tallySkills(getAllSkillEntries(content)),
   };
 }

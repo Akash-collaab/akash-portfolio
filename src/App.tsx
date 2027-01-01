@@ -1,15 +1,15 @@
 import { useCallback, useMemo, useState } from 'react';
 import { portfolioContent, type DomainId, type EdgeId, type FocusState } from './data/portfolio';
-import { EMPTY_FOCUS, getAllSkillEntries } from './lib/crossRef';
+import { EMPTY_FOCUS, getSectionCounts } from './lib/crossRef';
 import { AboutSection } from './components/AboutSection';
 import { SystemMapSection } from './components/SystemMapSection';
 import { ContactSection } from './components/ContactSection';
-import { ExperienceSection } from './components/ExperienceSection';
+import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
 import { PublicationsSection } from './components/PublicationsSection';
-import { SkillsSection } from './components/SkillsSection';
+import { SkillsMatrix } from './components/SkillsMatrix';
 import { SpineNav } from './components/SpineNav';
 import type { NavSectionItem } from './components/PosterMenuOverlay';
 
@@ -73,25 +73,7 @@ export default function App() {
   }, []);
 
   const navItems = useMemo<NavSectionItem[]>(() => {
-    const expVerified = portfolioContent.professionalExperience.filter(
-      (e) => !e.isPlaceholder,
-    ).length;
-    const expDraft = portfolioContent.professionalExperience.length - expVerified;
-    const teachVerified = portfolioContent.teachingExperience.filter(
-      (e) => !e.isPlaceholder,
-    ).length;
-    const teachDraft = portfolioContent.teachingExperience.length - teachVerified;
-    const projVerified = portfolioContent.projects.filter(
-      (p) => !p.isPlaceholder,
-    ).length;
-    const projDraft = portfolioContent.projects.length - projVerified;
-    const pubVerified = portfolioContent.publications.filter(
-      (p) => !p.isPlaceholder,
-    ).length;
-    const pubDraft = portfolioContent.publications.length - pubVerified;
-    const confirmedSkills = getAllSkillEntries(portfolioContent).filter(
-      (s) => s.verification === 'confirmed',
-    ).length;
+    const counts = getSectionCounts(portfolioContent);
 
     return [
       {
@@ -118,35 +100,47 @@ export default function App() {
         code: '03',
         label: 'Experience',
         description: 'Software engineering roles and ownership',
-        metaLabel: formatCountLabel(expVerified, expDraft),
+        metaLabel: formatCountLabel(
+          counts.experience.verified,
+          counts.experience.draft,
+        ),
       },
       {
         id: 'teaching',
         code: '04',
         label: 'Teaching',
         description: 'Computer science instruction and labs',
-        metaLabel: formatCountLabel(teachVerified, teachDraft),
+        metaLabel: formatCountLabel(
+          counts.teaching.verified,
+          counts.teaching.draft,
+        ),
       },
       {
         id: 'skills',
         code: '05',
         label: 'Skills',
         description: 'Confirmed capabilities vs active focus',
-        metaLabel: `${confirmedSkills} confirmed`,
+        metaLabel: `${counts.skills.confirmed} confirmed`,
       },
       {
         id: 'projects',
         code: '06',
         label: 'Projects',
         description: 'Software, AI exploration, and teaching builds',
-        metaLabel: formatCountLabel(projVerified, projDraft),
+        metaLabel: formatCountLabel(
+          counts.projects.verified,
+          counts.projects.draft,
+        ),
       },
       {
         id: 'publications',
         code: '07',
         label: 'Publications',
         description: 'Papers, articles, and curriculum notes',
-        metaLabel: formatCountLabel(pubVerified, pubDraft),
+        metaLabel: formatCountLabel(
+          counts.publications.verified,
+          counts.publications.draft,
+        ),
       },
       {
         id: 'contact',
@@ -196,27 +190,21 @@ export default function App() {
           onClearFocus={handleClearFocus}
         />
 
-        <ExperienceSection
-          id="experience"
-          title="Professional Experience"
-          description="Software engineering roles and production systems delivered."
-          entries={portfolioContent.professionalExperience}
-          surface="paper"
+        <ExperienceTimeline
+          content={portfolioContent}
+          focus={focus}
           showPlaceholderNotices={notices}
+          onSelectDomain={handleApplyDomainFocus}
+          onSelectSkill={handleApplySkillFocus}
+          onClearFocus={handleClearFocus}
         />
 
-        <ExperienceSection
-          id="teaching"
-          title="Teaching Experience"
-          description="Computer science instruction, curriculum design, and laboratory mentorship."
-          entries={portfolioContent.teachingExperience}
-          surface="white"
+        <SkillsMatrix
+          content={portfolioContent}
+          focus={focus}
           showPlaceholderNotices={notices}
-        />
-
-        <SkillsSection
-          groups={portfolioContent.skillGroups}
-          showPlaceholderNotices={notices}
+          onSelectSkill={handleApplySkillFocus}
+          onClearFocus={handleClearFocus}
         />
 
         <ProjectsSection
