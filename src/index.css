@@ -103,6 +103,15 @@
   font-variation-settings: "wdth" 118;
 }
 
+/* Morphing split Hero transitions (reduced-motion safe via global guard below) */
+.hero-split {
+  transition: grid-template-columns 420ms var(--ease-press);
+}
+
+.hero-wordmark {
+  transition: font-variation-settings 420ms var(--ease-press);
+}
+
 /* Single restrained entrance preserved for v0.1.0 hero compatibility */
 .hero-enter {
   animation: heroRise 520ms var(--ease-reveal) both;

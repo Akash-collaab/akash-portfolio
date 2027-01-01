@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { portfolioContent, type FocusState } from './data/portfolio';
+import { portfolioContent, type DomainId, type FocusState } from './data/portfolio';
 import { EMPTY_FOCUS, getAllSkillEntries } from './lib/crossRef';
 import { About } from './components/About';
 import { ContactSection } from './components/ContactSection';
@@ -37,7 +37,7 @@ function formatFocusLabel(focus: FocusState): string | null {
 }
 
 export default function App() {
-  const { meta, profile, about, disciplines } = portfolioContent;
+  const { meta, profile, about } = portfolioContent;
   const notices = meta.showPlaceholderNotices;
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -45,6 +45,10 @@ export default function App() {
 
   const handleClearFocus = useCallback(() => {
     setFocus(EMPTY_FOCUS);
+  }, []);
+
+  const handleApplyDomainFocus = useCallback((domainId: DomainId) => {
+    setFocus({ domain: domainId, edge: null, skill: null });
   }, []);
 
   const navItems = useMemo<NavSectionItem[]>(() => {
@@ -141,9 +145,9 @@ export default function App() {
 
       <main id="main-content">
         <Hero
-          profile={profile}
-          disciplines={disciplines}
-          showPlaceholderNotices={notices}
+          content={portfolioContent}
+          nodes={portfolioContent.domainNodes ?? []}
+          onApplyPageFocus={handleApplyDomainFocus}
         />
 
         <About about={about} showPlaceholderNotices={notices} />
