@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useState } from 'react';
-import { portfolioContent, type DomainId, type FocusState } from './data/portfolio';
+import { portfolioContent, type DomainId, type EdgeId, type FocusState } from './data/portfolio';
 import { EMPTY_FOCUS, getAllSkillEntries } from './lib/crossRef';
-import { About } from './components/About';
+import { AboutSection } from './components/AboutSection';
+import { SystemMapSection } from './components/SystemMapSection';
 import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
@@ -47,8 +48,28 @@ export default function App() {
     setFocus(EMPTY_FOCUS);
   }, []);
 
-  const handleApplyDomainFocus = useCallback((domainId: DomainId) => {
-    setFocus({ domain: domainId, edge: null, skill: null });
+  const handleApplyDomainFocus = useCallback((domainId: DomainId | null) => {
+    setFocus(
+      domainId === null
+        ? EMPTY_FOCUS
+        : { domain: domainId, edge: null, skill: null },
+    );
+  }, []);
+
+  const handleApplyEdgeFocus = useCallback((edgeId: EdgeId | null) => {
+    setFocus(
+      edgeId === null
+        ? EMPTY_FOCUS
+        : { domain: null, edge: edgeId, skill: null },
+    );
+  }, []);
+
+  const handleApplySkillFocus = useCallback((skillLabel: string) => {
+    setFocus((prev) =>
+      prev.skill === skillLabel
+        ? EMPTY_FOCUS
+        : { domain: null, edge: null, skill: skillLabel },
+    );
   }, []);
 
   const navItems = useMemo<NavSectionItem[]>(() => {
@@ -86,43 +107,50 @@ export default function App() {
         description: 'Background thesis and verified baseline',
       },
       {
-        id: 'experience',
+        id: 'system-map',
         code: '02',
+        label: 'System Map',
+        description: 'Interactive domain and evidence graph',
+        metaLabel: `${portfolioContent.domainNodes?.length ?? 0} nodes / ${portfolioContent.domainIntersections?.length ?? 0} links`,
+      },
+      {
+        id: 'experience',
+        code: '03',
         label: 'Experience',
         description: 'Software engineering roles and ownership',
         metaLabel: formatCountLabel(expVerified, expDraft),
       },
       {
         id: 'teaching',
-        code: '03',
+        code: '04',
         label: 'Teaching',
         description: 'Computer science instruction and labs',
         metaLabel: formatCountLabel(teachVerified, teachDraft),
       },
       {
         id: 'skills',
-        code: '04',
+        code: '05',
         label: 'Skills',
         description: 'Confirmed capabilities vs active focus',
         metaLabel: `${confirmedSkills} confirmed`,
       },
       {
         id: 'projects',
-        code: '05',
+        code: '06',
         label: 'Projects',
         description: 'Software, AI exploration, and teaching builds',
         metaLabel: formatCountLabel(projVerified, projDraft),
       },
       {
         id: 'publications',
-        code: '06',
+        code: '07',
         label: 'Publications',
         description: 'Papers, articles, and curriculum notes',
         metaLabel: formatCountLabel(pubVerified, pubDraft),
       },
       {
         id: 'contact',
-        code: '07',
+        code: '08',
         label: 'Contact',
         description: 'Direct email, profiles, and inquiry draft',
         metaLabel: profile.emailIsPlaceholder ? 'Draft email' : 'Direct',
@@ -150,7 +178,23 @@ export default function App() {
           onApplyPageFocus={handleApplyDomainFocus}
         />
 
-        <About about={about} showPlaceholderNotices={notices} />
+        <AboutSection
+          about={about}
+          nodes={portfolioContent.domainNodes ?? []}
+          activeDomain={focus.domain}
+          showPlaceholderNotices={notices}
+          onFocusDomain={handleApplyDomainFocus}
+        />
+
+        <SystemMapSection
+          content={portfolioContent}
+          focus={focus}
+          showPlaceholderNotices={notices}
+          onSelectDomain={handleApplyDomainFocus}
+          onSelectEdge={handleApplyEdgeFocus}
+          onSelectSkill={handleApplySkillFocus}
+          onClearFocus={handleClearFocus}
+        />
 
         <ExperienceSection
           id="experience"
