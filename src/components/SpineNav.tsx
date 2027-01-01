@@ -171,7 +171,7 @@ export function SpineNav({
       {/* Accessible skip link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-14 focus:z-[60] focus:rounded-[2px] focus:bg-ultramarine focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-gallery"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-14 focus:z-[60] focus:rounded-[2px] focus:bg-burnt focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
       >
         Skip to main content
       </a>
@@ -179,14 +179,14 @@ export function SpineNav({
       {/* Desktop fixed 48px left vertical spine (lg+) */}
       <aside
         aria-label="Exhibition chapter spine"
-        className="fixed inset-y-0 left-0 z-40 hidden w-12 flex-col items-center justify-between border-r border-carbon/20 bg-gallery lg:flex"
+        className="fixed inset-y-0 left-0 z-40 hidden w-12 flex-col items-center justify-between border-r border-stone bg-ivory lg:flex"
       >
         {/* Top brand monogram */}
         <a
           href="#top"
           aria-label="Akash Gupta — back to top"
           onClick={() => handleSelectSection('top')}
-          className="flex h-12 w-12 shrink-0 items-center justify-center bg-ultramarine font-display text-xs font-bold tracking-tight text-gallery transition-colors hover:bg-carbon"
+          className="flex h-12 w-12 shrink-0 items-center justify-center bg-burnt font-display text-xs font-bold tracking-tight text-white transition-colors hover:bg-charcoal"
         >
           AG
         </a>
@@ -195,16 +195,16 @@ export function SpineNav({
         <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden py-4">
           <div
             aria-hidden="true"
-            className="absolute inset-y-0 right-0 w-[2px] bg-carbon/10"
+            className="absolute inset-y-0 right-0 w-[2px] bg-stone/70"
           >
             <div
-              className="h-full w-full origin-top bg-ultramarine transition-transform duration-150"
+              className="h-full w-full origin-top bg-burnt transition-transform duration-150"
               style={{ transform: `scaleY(${progress})` }}
             />
           </div>
           <p
             aria-live="polite"
-            className="whitespace-nowrap font-mono text-xs tracking-[0.06em] text-carbon"
+            className="whitespace-nowrap font-mono text-xs tracking-[0.06em] text-charcoal"
             style={{
               writingMode: 'vertical-rl',
               transform: 'rotate(180deg)',
@@ -222,7 +222,7 @@ export function SpineNav({
           aria-expanded={menuOpen}
           aria-controls="poster-menu-overlay"
           aria-label="Open navigation index (Ctrl+K or slash)"
-          className="flex min-h-[104px] w-12 shrink-0 cursor-pointer flex-col items-center justify-center gap-2 border-t border-carbon/20 bg-carbon text-gallery transition-colors hover:bg-ultramarine"
+          className="flex min-h-[104px] w-12 shrink-0 cursor-pointer flex-col items-center justify-center gap-2 border-t border-stone bg-charcoal text-ivory transition-colors hover:bg-burnt hover:text-white"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span
@@ -240,14 +240,14 @@ export function SpineNav({
       {/* Mobile / tablet fixed bottom exhibition bar (< lg) */}
       <nav
         aria-label="Mobile chapter bar"
-        className="fixed inset-x-0 bottom-0 z-40 flex h-14 items-center justify-between border-t border-gallery/20 bg-carbon px-4 text-gallery lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 flex h-14 items-center justify-between border-t border-stone/25 bg-charcoal px-4 text-ivory lg:hidden"
       >
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-[2px] bg-gallery/15"
+          className="absolute inset-x-0 top-0 h-[2px] bg-stone/20"
         >
           <div
-            className="h-full w-full origin-left bg-ultramarine-light transition-transform duration-150"
+            className="h-full w-full origin-left bg-burnt-light transition-transform duration-150"
             style={{ transform: `scaleX(${progress})` }}
           />
         </div>
@@ -257,11 +257,11 @@ export function SpineNav({
             href="#top"
             onClick={() => handleSelectSection('top')}
             aria-label="Back to top"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-ultramarine font-display text-xs font-bold text-gallery"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center bg-burnt font-display text-xs font-bold text-white"
           >
             AG
           </a>
-          <p className="truncate font-mono text-xs text-gallery">
+          <p className="truncate font-mono text-xs text-ivory">
             {activeItem ? `${activeItem.code} ${activeItem.label}` : '00 Top'}
           </p>
         </div>
@@ -272,7 +272,7 @@ export function SpineNav({
           onClick={openFromMobile}
           aria-expanded={menuOpen}
           aria-controls="poster-menu-overlay"
-          className="inline-flex min-h-[44px] items-center gap-1.5 border border-gallery/30 px-3.5 font-mono text-xs font-medium uppercase tracking-[0.06em] text-gallery transition-colors hover:bg-ultramarine"
+          className="inline-flex min-h-[44px] items-center gap-1.5 border border-stone/35 px-3.5 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ivory transition-colors hover:border-burnt hover:bg-burnt hover:text-white"
         >
           <span>Index</span>
           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -284,7 +284,7 @@ export function SpineNav({
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-4 bottom-16 z-30 flex items-center gap-2 border border-carbon/20 bg-carbon px-3 py-2 text-xs text-gallery lg:top-4 lg:right-5 lg:bottom-auto"
+          className="fixed right-4 bottom-16 z-30 flex items-center gap-2 border border-stone/30 bg-charcoal px-3 py-2 text-xs text-ivory lg:top-4 lg:right-5 lg:bottom-auto"
         >
           <span className="font-mono">
             Focus: <strong>{focusLabel}</strong>
@@ -293,7 +293,7 @@ export function SpineNav({
             type="button"
             onClick={onClearFocus}
             aria-label={`Clear focus filter ${focusLabel}`}
-            className="inline-flex h-6 w-6 items-center justify-center border border-gallery/30 text-gallery transition-colors hover:bg-ultramarine"
+            className="inline-flex h-6 w-6 items-center justify-center border border-stone/35 text-ivory transition-colors hover:border-burnt hover:bg-burnt hover:text-white"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

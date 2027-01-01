@@ -6,9 +6,9 @@ interface DraftMarkerProps {
 }
 
 const SURFACE_CLASSES: Record<DraftSurface, string> = {
-  light: 'border-brick/50 bg-brick-tint text-brick',
-  dark: 'border-brick-light/50 bg-brick-light/10 text-brick-light',
-  ultramarine: 'border-gallery/55 bg-gallery/10 text-gallery',
+  light: 'border-brick/50 bg-burnt-tint text-brick',
+  dark: 'border-burnt-light/55 bg-burnt-light/10 text-burnt-light',
+  ultramarine: 'border-burnt-light/55 bg-burnt-light/10 text-burnt-light',
 };
 
 export function DraftMarker({

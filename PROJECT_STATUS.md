@@ -2,7 +2,7 @@
 
 ## Current Milestone
 
-**Digital Identity 2.0 — Stages 1–8 complete with verified resume data, LinkedIn/GitHub/contact links, zero-placeholder cleanup, static/SSR/preview audits passed (live visual browser QA pending).**
+**Digital Identity 2.0 — Complete, verified resume data & profiles populated, approved Warm Ivory × Charcoal × Burnt Orange palette applied (committed on `main`).**
 
 ## Completed Stages & Commits (`main`)
 
@@ -15,7 +15,8 @@
 | Stage 5 | `88ee510` | Carbon-Ink `ExperienceTimeline` + `TimelineEntryRow`, Vellum 4-tier `SkillsMatrix` |
 | Stage 6 | `af091a7` | `ProjectExhibition` (`Exhibit View` ↔ `Spec Index`), `ArchitectureDiagram`, `ProjectCaseStudy` RFC drawer |
 | Stage 7 | `f0e20cb` | Vellum `Newsreader` `PublicationsSection`, Ultramarine `ContactSection`, Carbon-Ink `Footer` |
-| Stage 8 | *pending commit* | Populated real resume data, LinkedIn/GitHub/email/phone, 2026 publication, removed 7 superseded `v0.1.0` components & 12 legacy CSS aliases, eliminated all placeholder text across `src/` & `dist/`, synced living docs, passed SSR/preview QA |
+| Stage 8 | `cb6c987` | Populated real resume data, LinkedIn/GitHub/email/phone, 2026 publication, removed 7 superseded `v0.1.0` components & 12 legacy CSS aliases, eliminated all placeholder text across `src/` & `dist/`, synced living docs, passed SSR/preview QA |
+| Palette Swap | *pending commit* | Approved colour-only swap to Warm Ivory (`#F3EFE6`) × Charcoal (`#242321`) × Burnt Orange (`#B65332`) with AA-checked derived accent tokens (`#9A4326`, `#E08A68`, `#EAD8CF`, `#8E3A1F`), Charcoal dark poster planes (no solid-orange flood), updated `favicon.svg` & `theme-color`, raised form placeholder contrast to `5.45:1`, visually reviewed by product owner at `http://127.0.0.1:5173/` |
 
 ## Verified Data & Counts (`src/lib/crossRef.ts`)
 
@@ -35,21 +36,17 @@
 
 - `npm.cmd run typecheck` (`tsc -b --noEmit`): PASS (exit `0`).
 - `npm.cmd run lint` (`eslint .`): PASS (exit `0`).
-- `npm.cmd run build` (`tsc -b && vite build`): PASS (`dist/index.html` `3.81 kB`, CSS `43.02 kB`, JS `352.68 kB`).
-- Source grep across `src/` & `index.html` (`[Placeholder:`, `example.com`, `your-handle`, `your-profile`, `DOI or URL pending`, `Replace email`, `External links appear only when`, `portfolio.ts`): **ZERO MATCHES**.
-- SSR render audit (`showPlaceholderNotices: false` and `true`): PASS (`155,136` / `155,141` bytes), zero leakage, all verified links/records present, `T.01` excludes AI focus-area skills.
-- `vite preview` HTTP probe (`127.0.0.1:4179`): PASS (`/` `200`, `/favicon.svg` `200`, CSS `200`, JS `200`, emitted utility tokens present, zero leaked placeholders, all verified strings present).
+- `npm.cmd run build` (`tsc -b && vite build`): PASS (`dist/index.html` `3.81 kB`, CSS `40.40 kB`, JS `353.01 kB`).
+- Palette hex grep (`#0A2CEB`, `#071FB0`, `#7B9BFF`, `#FAFAFA`, `#0D1021`) across `src/`, `index.html`, `public/`, `dist/`: **ZERO MATCHES**; emitted CSS confirms all 6 core approved hexes.
+- Source placeholder grep across `src/` & `index.html`: **ZERO MATCHES** (from `cb6c987`).
+- SSR render audit (`showPlaceholderNotices: false` and `true`) & `vite preview` HTTP probe: PASS (from `cb6c987`).
 - Backup `_backups/v0.1.0/` exists untouched and `.gitignore` excludes `_backups/`, `node_modules/`, and `dist/`.
 
-## Not Yet Verified (Manual Browser QA Pending)
+## Visual Review & Remaining Optional QA
 
-Automated Chrome verification remains blocked because Chrome remote debugging (`DevToolsActivePort`) is inactive on this machine. Visual/interaction browser QA has **not** been marked complete:
-
-- Desktop `1440×900` & `1280×720`: split hero morph, spine text rotation, Tufte margin notes, full-bleed Ultramarine poster menu, alternating exhibit plates, RFC drawer slide/focus trap.
-- Laptop `1024×768`: `AKASH GUPTA` horizontal fit when `SE.02` expands left split to `58%` (`wdth: 118`).
-- Mobile `320×640` & `390×844` + Tablet `768×1024`: horizontal overflow check, bottom bar clearance over Footer, `DomainGraph` 3-col tap grid, `ArchitectureDiagram` vertical stack, `<details>` margin notes, full-screen RFC drawer, Copy button tap target, `break-all` email.
-- Console/network errors, Google Fonts loading, `prefers-reduced-motion` emulation, and print preview.
+- Warm Ivory × Charcoal × Burnt Orange palette visually reviewed and approved by the product owner at `http://127.0.0.1:5173/`.
+- Automated multi-viewport checks (Chrome remote debugging `DevToolsActivePort` unavailable) remain optional before publishing: laptop `1024×768` (`SE.02` `AKASH GUPTA` wordmark fit), tablet `768×1024`, mobile `320×640` / `390×844` overflow & bottom bar clearance, `prefers-reduced-motion`, and print preview.
 
 ## Immediate Next Step
 
-Complete manual visual browser QA across `1440px`, `1024px`, `768px`, and `320px–390px` at `http://127.0.0.1:5173/`, confirm the `Equitec` dates if needed, and optionally add live/repo URLs, publication DOI/URL, CV PDF, and production OG/canonical URLs before deployment.
+Confirm the `Equitec` date discrepancy if needed, optionally add live/repo URLs, publication DOI/URL, CV PDF, and production OG/canonical URLs, then deploy `dist/` to Vercel, Netlify, or GitHub Pages.

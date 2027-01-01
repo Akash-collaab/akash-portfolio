@@ -10,15 +10,15 @@ interface MarginNoteProps {
 }
 
 const DESKTOP_STYLES: Record<NoteSurface, string> = {
-  light: 'border-brick/45 text-slate',
-  dark: 'border-ultramarine-light/55 text-mist',
-  ultramarine: 'border-gallery/45 text-gallery/85',
+  light: 'border-burnt/55 text-charcoal',
+  dark: 'border-burnt-light/60 text-annotation',
+  ultramarine: 'border-burnt-light/60 text-annotation',
 };
 
 const SUMMARY_STYLES: Record<NoteSurface, string> = {
-  light: 'text-brick rule-light',
-  dark: 'text-ultramarine-light rule-dark',
-  ultramarine: 'text-gallery rule-dark',
+  light: 'text-burnt-deep rule-light',
+  dark: 'text-burnt-light rule-dark',
+  ultramarine: 'text-burnt-light rule-dark',
 };
 
 export function MarginNote({
@@ -33,7 +33,7 @@ export function MarginNote({
       <div
         className={`hidden border-l-2 pl-4 lg:block ${DESKTOP_STYLES[surface]}`}
       >
-        <p className="font-mono text-xs uppercase tracking-[0.06em] opacity-80">
+        <p className="font-mono text-xs uppercase tracking-[0.06em]">
           {label}
         </p>
         <div className="mt-1.5 font-serif text-[0.94rem] italic leading-relaxed">

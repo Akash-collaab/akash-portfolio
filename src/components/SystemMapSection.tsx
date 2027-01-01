@@ -85,16 +85,16 @@ export function SystemMapSection({
     <BandShell id="system-map" surface="vellum-grid" borderedTop={true}>
       <div className="mb-10 grid grid-cols-1 gap-6 border-b rule-light pb-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <p className="font-mono text-xs tracking-[0.06em] text-ultramarine">
+          <p className="font-mono text-xs tracking-[0.06em] text-burnt-deep">
             § 02
           </p>
           <h2
             id="system-map-heading"
-            className="mt-2 font-display text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-carbon"
+            className="mt-2 font-display text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-charcoal"
           >
             System Map
           </h2>
-          <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-slate">
+          <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-charcoal">
             Explore how Computer Science Education, Software Engineering, and
             active Applied AI exploration intersect across verified roles,
             projects, and planned concepts.
@@ -106,13 +106,13 @@ export function SystemMapSection({
             <button
               type="button"
               onClick={onClearFocus}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] border border-carbon/25 bg-gallery px-4 py-2 font-mono text-xs font-medium text-carbon transition-colors hover:border-ultramarine hover:text-ultramarine"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] border border-charcoal/30 bg-ivory px-4 py-2 font-mono text-xs font-medium text-charcoal transition-colors hover:border-burnt hover:text-burnt-deep"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Clear active focus
             </button>
           ) : (
-            <p className="font-mono text-xs text-slate">
+            <p className="font-mono text-xs text-charcoal">
               Select a node or edge intersection
             </p>
           )}
@@ -131,8 +131,8 @@ export function SystemMapSection({
             onSelectEdge={onSelectEdge}
             variant="expanded"
           />
-          <p className="mt-3 font-mono text-xs text-slate">
-            Primary nodes focus one domain; brick tags inspect intersections
+          <p className="mt-3 font-mono text-xs text-charcoal">
+            Primary nodes focus one domain; accent tags inspect intersections
             between two domains.
           </p>
         </div>
@@ -140,49 +140,49 @@ export function SystemMapSection({
         {/* Live specification readout panel */}
         <div
           aria-live="polite"
-          className="border rule-light bg-gallery p-6 sm:p-8 lg:col-span-5"
+          className="border rule-light bg-ivory p-6 sm:p-8 lg:col-span-5"
         >
           {activeNode && nodeCounts ? (
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-b rule-light pb-4">
-                <span className="font-mono text-xs font-medium text-ultramarine">
+                <span className="font-mono text-xs font-medium text-burnt-deep">
                   {activeNode.code}
                 </span>
                 {activeNode.id === 'ai' ? (
                   <DraftMarker label="Active focus" />
                 ) : (
-                  <span className="font-mono text-xs text-slate">
+                  <span className="font-mono text-xs text-charcoal">
                     Primary domain
                   </span>
                 )}
               </div>
 
-              <h3 className="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] text-carbon">
+              <h3 className="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] text-charcoal">
                 {activeNode.title}
               </h3>
 
-              <p className="mt-3 font-serif text-base leading-relaxed text-slate">
+              <p className="mt-3 font-serif text-base leading-relaxed text-charcoal">
                 {activeNode.thesis}
               </p>
 
               {/* Truthful verified vs draft counts table */}
               <dl className="mt-6 grid grid-cols-2 gap-3 border-y rule-light py-4 font-mono text-xs">
                 <div>
-                  <dt className="text-slate">Confirmed skills</dt>
-                  <dd className="mt-0.5 text-lg font-semibold text-carbon">
+                  <dt className="text-charcoal">Confirmed skills</dt>
+                  <dd className="mt-0.5 text-lg font-semibold text-charcoal">
                     {nodeCounts.skills.confirmed}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Active focus / pending</dt>
-                  <dd className="mt-0.5 text-lg font-semibold text-carbon">
+                  <dt className="text-charcoal">Active focus / pending</dt>
+                  <dd className="mt-0.5 text-lg font-semibold text-charcoal">
                     {nodeCounts.skills.focusArea +
                       nodeCounts.skills.confirmRequired}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Verified records</dt>
-                  <dd className="mt-0.5 text-lg font-semibold text-carbon">
+                  <dt className="text-charcoal">Verified records</dt>
+                  <dd className="mt-0.5 text-lg font-semibold text-charcoal">
                     {nodeCounts.experience.verified +
                       nodeCounts.teaching.verified +
                       nodeCounts.projects.verified +
@@ -190,7 +190,7 @@ export function SystemMapSection({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Planned / Concept</dt>
+                  <dt className="text-charcoal">Planned / Concept</dt>
                   <dd className="mt-0.5 text-lg font-semibold text-brick">
                     {nodeCounts.experience.draft +
                       nodeCounts.teaching.draft +
@@ -202,7 +202,7 @@ export function SystemMapSection({
 
               {matchingSkills.length > 0 ? (
                 <div className="mt-5">
-                  <p className="font-mono text-xs uppercase tracking-[0.06em] text-slate">
+                  <p className="font-mono text-xs uppercase tracking-[0.06em] text-charcoal">
                     Linked skills (click to focus)
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
@@ -223,7 +223,7 @@ export function SystemMapSection({
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={`#${activeNode.targetSectionId}`}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] bg-ultramarine px-4 py-2 text-xs font-medium text-gallery transition-colors hover:bg-ultramarine-deep"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] bg-burnt px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-burnt-deep hover:text-ivory"
                 >
                   <span>Go to {activeNode.targetSectionId}</span>
                   <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -240,43 +240,43 @@ export function SystemMapSection({
                 <span className="font-mono text-xs font-medium text-brick">
                   {activeIntersection.code}
                 </span>
-                <span className="font-mono text-xs text-slate">
+                <span className="font-mono text-xs text-charcoal">
                   Intersection
                 </span>
               </div>
 
-              <h3 className="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] text-carbon">
+              <h3 className="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] text-charcoal">
                 {activeIntersection.label}
               </h3>
 
-              <p className="mt-3 font-serif text-base leading-relaxed text-slate">
+              <p className="mt-3 font-serif text-base leading-relaxed text-charcoal">
                 {activeIntersection.annotation}
               </p>
 
               <dl className="mt-6 grid grid-cols-2 gap-3 border-y rule-light py-4 font-mono text-xs">
                 <div>
-                  <dt className="text-slate">Confirmed skills</dt>
-                  <dd className="mt-0.5 text-lg font-semibold text-carbon">
+                  <dt className="text-charcoal">Confirmed skills</dt>
+                  <dd className="mt-0.5 text-lg font-semibold text-charcoal">
                     {edgeCounts.skills.confirmed}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Active focus / pending</dt>
-                  <dd className="mt-0.5 text-lg font-semibold text-carbon">
+                  <dt className="text-charcoal">Active focus / pending</dt>
+                  <dd className="mt-0.5 text-lg font-semibold text-charcoal">
                     {edgeCounts.skills.focusArea +
                       edgeCounts.skills.confirmRequired}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Verified records</dt>
-                  <dd className="mt-0.5 text-lg font-semibold text-carbon">
+                  <dt className="text-charcoal">Verified records</dt>
+                  <dd className="mt-0.5 text-lg font-semibold text-charcoal">
                     {edgeCounts.experience.verified +
                       edgeCounts.teaching.verified +
                       edgeCounts.projects.verified}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Planned / Concept</dt>
+                  <dt className="text-charcoal">Planned / Concept</dt>
                   <dd className="mt-0.5 text-lg font-semibold text-brick">
                     {edgeCounts.experience.draft +
                       edgeCounts.teaching.draft +
@@ -287,7 +287,7 @@ export function SystemMapSection({
 
               {matchingSkills.length > 0 ? (
                 <div className="mt-5">
-                  <p className="font-mono text-xs uppercase tracking-[0.06em] text-slate">
+                  <p className="font-mono text-xs uppercase tracking-[0.06em] text-charcoal">
                     Shared skills
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
@@ -308,7 +308,7 @@ export function SystemMapSection({
               <div className="mt-6">
                 <a
                   href={`#${activeIntersection.targetSectionId}`}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] bg-carbon px-4 py-2 text-xs font-medium text-gallery transition-colors hover:bg-ultramarine"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] bg-charcoal px-4 py-2 text-xs font-medium text-ivory transition-colors hover:bg-burnt hover:text-white"
                 >
                   <span>Jump to {activeIntersection.targetSectionId}</span>
                   <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -318,11 +318,11 @@ export function SystemMapSection({
           ) : activeSkillUsage ? (
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-b rule-light pb-4">
-                <span className="font-mono text-xs font-medium text-ultramarine">
+                <span className="font-mono text-xs font-medium text-burnt-deep">
                   SKILL REF
                 </span>
                 {activeSkillEntry?.verification === 'confirmed' ? (
-                  <span className="font-mono text-xs text-carbon">
+                  <span className="font-mono text-xs text-charcoal">
                     Confirmed experience
                   </span>
                 ) : activeSkillEntry?.verification === 'focus-area' ? (
@@ -334,39 +334,39 @@ export function SystemMapSection({
                 )}
               </div>
 
-              <h3 className="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] text-carbon">
+              <h3 className="mt-4 font-display text-2xl font-semibold tracking-[-0.02em] text-charcoal">
                 {activeSkillUsage.skill}
               </h3>
 
               {activeSkillEntry?.note ? (
-                <p className="mt-2 font-serif text-sm italic leading-relaxed text-slate">
+                <p className="mt-2 font-serif text-sm italic leading-relaxed text-charcoal">
                   {activeSkillEntry.note}
                 </p>
               ) : null}
 
               <dl className="mt-6 grid grid-cols-2 gap-3 border-y rule-light py-4 font-mono text-xs">
                 <div>
-                  <dt className="text-slate">Verified links</dt>
-                  <dd className="mt-0.5 text-lg font-semibold text-carbon">
+                  <dt className="text-charcoal">Verified links</dt>
+                  <dd className="mt-0.5 text-lg font-semibold text-charcoal">
                     {activeSkillUsage.verifiedTotal}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Draft links</dt>
+                  <dt className="text-charcoal">Draft links</dt>
                   <dd className="mt-0.5 text-lg font-semibold text-brick">
                     {activeSkillUsage.draftTotal}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Experience (V / D)</dt>
-                  <dd className="mt-0.5 font-semibold text-carbon">
+                  <dt className="text-charcoal">Experience (V / D)</dt>
+                  <dd className="mt-0.5 font-semibold text-charcoal">
                     {activeSkillUsage.experience.verified} /{' '}
                     {activeSkillUsage.experience.draft}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Teaching / Projects (V / D)</dt>
-                  <dd className="mt-0.5 font-semibold text-carbon">
+                  <dt className="text-charcoal">Teaching / Projects (V / D)</dt>
+                  <dd className="mt-0.5 font-semibold text-charcoal">
                     {activeSkillUsage.teaching.verified +
                       activeSkillUsage.projects.verified}{' '}
                     /{' '}
@@ -379,7 +379,7 @@ export function SystemMapSection({
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="#skills"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] bg-ultramarine px-4 py-2 text-xs font-medium text-gallery transition-colors hover:bg-ultramarine-deep"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] bg-burnt px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-burnt-deep hover:text-ivory"
                 >
                   <span>View in Skills</span>
                   <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -387,7 +387,7 @@ export function SystemMapSection({
                 <button
                   type="button"
                   onClick={onClearFocus}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border border-carbon/25 px-4 py-2 text-xs font-medium text-carbon transition-colors hover:border-ultramarine hover:text-ultramarine"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center rounded-[2px] border border-charcoal/30 px-4 py-2 text-xs font-medium text-charcoal transition-colors hover:border-burnt hover:text-burnt-deep"
                 >
                   Back to baseline
                 </button>
@@ -395,48 +395,48 @@ export function SystemMapSection({
             </div>
           ) : (
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.06em] text-slate">
+              <p className="font-mono text-xs uppercase tracking-[0.06em] text-burnt-deep">
                 Evidence Baseline
               </p>
-              <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.02em] text-carbon">
+              <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.02em] text-charcoal">
                 Verified record &amp; active focus
               </h3>
-              <p className="mt-3 font-serif text-base leading-relaxed text-slate">
+              <p className="mt-3 font-serif text-base leading-relaxed text-charcoal">
                 Every count below derives directly from verified resume entries.
                 Planned concepts stay strictly separated from shipped work.
               </p>
 
               <dl className="mt-6 grid grid-cols-2 gap-4 border-y rule-light py-5 font-mono text-xs">
                 <div>
-                  <dt className="text-slate">Confirmed skills</dt>
-                  <dd className="mt-1 text-2xl font-semibold text-carbon">
+                  <dt className="text-charcoal">Confirmed skills</dt>
+                  <dd className="mt-1 text-2xl font-semibold text-charcoal">
                     {confirmedTotal}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Active AI focus</dt>
-                  <dd className="mt-1 text-2xl font-semibold text-carbon">
+                  <dt className="text-charcoal">Active AI focus</dt>
+                  <dd className="mt-1 text-2xl font-semibold text-charcoal">
                     {focusAreaTotal}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Verified entries</dt>
-                  <dd className="mt-1 text-2xl font-semibold text-carbon">
+                  <dt className="text-charcoal">Verified entries</dt>
+                  <dd className="mt-1 text-2xl font-semibold text-charcoal">
                     {verifiedRecordsTotal}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Planned / Concept</dt>
+                  <dt className="text-charcoal">Planned / Concept</dt>
                   <dd className="mt-1 text-2xl font-semibold text-brick">
                     {draftRecordsTotal}
                   </dd>
                 </div>
               </dl>
 
-              <p className="mt-5 text-xs leading-relaxed text-slate">
-                Click any node (<span className="font-mono text-carbon">ED.01</span>,{' '}
-                <span className="font-mono text-carbon">SE.02</span>,{' '}
-                <span className="font-mono text-carbon">AI.03</span>) or brick
+              <p className="mt-5 text-xs leading-relaxed text-charcoal">
+                Click any node (<span className="font-mono font-medium text-burnt-deep">ED.01</span>,{' '}
+                <span className="font-mono font-medium text-burnt-deep">SE.02</span>,{' '}
+                <span className="font-mono font-medium text-burnt-deep">AI.03</span>) or accent
                 intersection tag to filter linked skills and inspect section
                 breakdowns.
               </p>

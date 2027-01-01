@@ -27,22 +27,23 @@ function getNodeStyle(
   selected: boolean,
 ): string {
   if (surface === 'ultramarine') {
+    // Dark Charcoal poster exhibit plate with Burnt Orange strategic accents
     if (selected) {
-      return 'border-gallery bg-gallery text-ultramarine';
+      return 'border-burnt bg-burnt text-white';
     }
     return role === 'ai'
-      ? 'border-dashed border-gallery/80 bg-ultramarine-deep text-gallery'
-      : 'border-gallery/45 bg-ultramarine-deep/65 text-gallery';
+      ? 'border-dashed border-burnt-light/80 bg-burnt-light/10 text-ivory hover:border-burnt-light'
+      : 'border-stone/35 bg-ivory/5 text-ivory hover:border-burnt-light';
   }
   if (selected) {
-    return 'border-ultramarine bg-ultramarine text-gallery';
+    return 'border-burnt bg-burnt text-white';
   }
   if (role === 'ai') {
-    return 'border-dashed border-brick/65 bg-brick-tint/65 text-carbon hover:border-ultramarine';
+    return 'border-dashed border-brick/65 bg-burnt-tint text-charcoal hover:border-burnt';
   }
   return surface === 'vellum'
-    ? 'border-carbon/30 bg-gallery text-carbon hover:border-ultramarine'
-    : 'border-carbon/25 bg-vellum/60 text-carbon hover:border-ultramarine';
+    ? 'border-stone bg-ivory text-charcoal hover:border-burnt'
+    : 'border-stone bg-vellum/60 text-charcoal hover:border-burnt';
 }
 
 export function ArchitectureDiagram({
@@ -67,12 +68,12 @@ export function ArchitectureDiagram({
 
   const strokeColor =
     surface === 'ultramarine'
-      ? 'rgba(250,250,250,0.65)'
-      : 'rgba(13,16,33,0.45)';
+      ? 'rgba(216,203,184,0.65)'
+      : 'rgba(36,35,33,0.45)';
   const captionColor =
-    surface === 'ultramarine' ? 'text-gallery/80' : 'text-slate';
+    surface === 'ultramarine' ? 'text-annotation' : 'text-charcoal';
   const containerBorder =
-    surface === 'ultramarine' ? 'border-gallery/25 bg-ultramarine-deep/40' : 'rule-light bg-gallery';
+    surface === 'ultramarine' ? 'border-stone/25 bg-ivory/5' : 'rule-light bg-ivory';
 
   const markerSurface = surface === 'ultramarine' ? 'ultramarine' : 'light';
   const conceptualTag =
@@ -156,19 +157,21 @@ export function ArchitectureDiagram({
                     rx="1"
                     fill={
                       surface === 'ultramarine'
-                        ? 'rgba(7,31,176,0.85)'
+                        ? '#2E2C29'
                         : isAi
-                          ? '#FBECE9'
-                          : '#FAFAFA'
+                          ? '#EAD8CF'
+                          : '#F3EFE6'
                     }
                     stroke={
                       surface === 'ultramarine'
-                        ? '#FAFAFA'
+                        ? isAi
+                          ? '#E08A68'
+                          : '#D8CBB8'
                         : isAi
-                          ? '#A63A2B'
-                          : '#0D1021'
+                          ? '#8E3A1F'
+                          : '#242321'
                     }
-                    strokeOpacity={surface === 'ultramarine' ? 0.65 : 0.75}
+                    strokeOpacity={surface === 'ultramarine' ? 0.8 : 0.8}
                     strokeWidth="1.25"
                     strokeDasharray={isAi || isConceptual ? '4 2' : undefined}
                   />
@@ -176,7 +179,7 @@ export function ArchitectureDiagram({
                     x={cx}
                     y={by + 16}
                     textAnchor="middle"
-                    fill={surface === 'ultramarine' ? 'rgba(250,250,250,0.75)' : '#475464'}
+                    fill={surface === 'ultramarine' ? '#A99D8D' : '#242321'}
                     fontSize="9"
                     fontFamily="JetBrains Mono, monospace"
                   >
@@ -186,7 +189,7 @@ export function ArchitectureDiagram({
                     x={cx}
                     y={by + 33}
                     textAnchor="middle"
-                    fill={surface === 'ultramarine' ? '#FAFAFA' : '#0D1021'}
+                    fill={surface === 'ultramarine' ? '#F3EFE6' : '#242321'}
                     fontSize="10.5"
                     fontFamily="Archivo, sans-serif"
                     fontWeight="600"
@@ -249,15 +252,15 @@ export function ArchitectureDiagram({
           aria-live="polite"
           className={`mt-4 border-t pt-3 text-xs leading-relaxed ${
             surface === 'ultramarine'
-              ? 'border-gallery/20 text-gallery/90'
-              : 'rule-light text-slate'
+              ? 'border-stone/25 text-ivory/90'
+              : 'rule-light text-charcoal'
           }`}
         >
           {activeStep ? (
             <p>
               <span
                 className={`font-mono font-medium ${
-                  surface === 'ultramarine' ? 'text-gallery' : 'text-carbon'
+                  surface === 'ultramarine' ? 'text-burnt-light' : 'text-charcoal'
                 }`}
               >
                 {ROLE_LABELS[activeStep.role]} / {activeStep.label}:

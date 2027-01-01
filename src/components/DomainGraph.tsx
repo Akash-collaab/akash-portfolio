@@ -83,13 +83,13 @@ export function DomainGraph({
     <div className="w-full" role="group" aria-label="Interactive domain relationship graph">
       {/* Diagram canvas with positioned HTML button hotspots on sm+ */}
       <div
-        className={`relative mx-auto w-full border rule-light bg-gallery ${
+        className={`relative mx-auto w-full border rule-light bg-ivory ${
           isExpanded ? 'max-w-[680px]' : 'max-w-[460px]'
         }`}
         style={{
           aspectRatio: `${size.w} / ${size.h}`,
           backgroundImage:
-            'linear-gradient(to right, rgba(13,16,33,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(13,16,33,0.035) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(36,35,33,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(36,35,33,0.05) 1px, transparent 1px)',
           backgroundSize: isExpanded ? '24px 24px' : '20px 20px',
         }}
       >
@@ -104,7 +104,7 @@ export function DomainGraph({
             cx={size.w / 2}
             cy={isExpanded ? 228 : 162}
             r={isExpanded ? 6 : 4}
-            fill="rgba(13,16,33,0.12)"
+            fill="rgba(36,35,33,0.16)"
           />
           {Object.values(coords).map((c, idx) => (
             <line
@@ -113,7 +113,7 @@ export function DomainGraph({
               y1={isExpanded ? 228 : 162}
               x2={c.x}
               y2={c.y}
-              stroke="rgba(13,16,33,0.1)"
+              stroke="rgba(36,35,33,0.14)"
               strokeWidth="1"
               strokeDasharray="3 5"
             />
@@ -133,10 +133,10 @@ export function DomainGraph({
                 y2={p2.y}
                 stroke={
                   active
-                    ? '#0A2CEB'
+                    ? '#B65332'
                     : activeDomain === null && activeEdge === null
-                      ? 'rgba(13,16,33,0.28)'
-                      : 'rgba(13,16,33,0.14)'
+                      ? 'rgba(36,35,33,0.32)'
+                      : 'rgba(36,35,33,0.15)'
                 }
                 strokeWidth={active ? 2.25 : 1.25}
                 className="transition-all duration-300"
@@ -156,15 +156,15 @@ export function DomainGraph({
                   y={c.y - 16}
                   width="64"
                   height="32"
-                  fill={isSelected ? '#0A2CEB' : '#FAFAFA'}
-                  stroke={isSelected ? '#0A2CEB' : lit ? '#0D1021' : 'rgba(13,16,33,0.25)'}
+                  fill={isSelected ? '#B65332' : '#F3EFE6'}
+                  stroke={isSelected ? '#B65332' : lit ? '#242321' : 'rgba(36,35,33,0.30)'}
                   strokeWidth={isSelected ? 2 : 1.25}
                 />
                 <text
                   x={c.x}
                   y={c.y + 4}
                   textAnchor="middle"
-                  fill={isSelected ? '#FAFAFA' : '#0D1021'}
+                  fill={isSelected ? '#FFFFFF' : '#242321'}
                   fontSize="11"
                   fontFamily="JetBrains Mono, monospace"
                   fontWeight="500"
@@ -193,10 +193,10 @@ export function DomainGraph({
               }}
               className={`absolute hidden min-h-[44px] -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center justify-center rounded-[2px] border px-3.5 py-2 text-center transition-all duration-200 sm:flex ${
                 isSelected
-                  ? 'z-10 border-ultramarine bg-ultramarine text-gallery'
+                  ? 'z-10 border-burnt bg-burnt text-white'
                   : lit
-                    ? 'border-carbon/35 bg-gallery text-carbon hover:border-ultramarine hover:text-ultramarine'
-                    : 'border-carbon/15 bg-gallery text-slate opacity-65 hover:opacity-100 hover:border-ultramarine'
+                    ? 'border-charcoal/35 bg-ivory text-charcoal hover:border-burnt hover:text-burnt-deep'
+                    : 'border-stone bg-ivory text-charcoal opacity-60 hover:opacity-100 hover:border-burnt'
               }`}
             >
               <span className="font-mono text-xs font-medium leading-none">
@@ -229,8 +229,8 @@ export function DomainGraph({
                   }}
                   className={`absolute hidden min-h-[34px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center rounded-[2px] border px-2.5 py-1 font-mono text-xs transition-colors sm:inline-flex ${
                     isSelected
-                      ? 'z-10 border-brick bg-brick text-gallery'
-                      : 'border-brick/45 bg-brick-tint text-brick hover:border-brick hover:bg-brick hover:text-gallery'
+                      ? 'z-10 border-charcoal bg-charcoal text-ivory'
+                      : 'border-burnt/50 bg-burnt-tint text-brick hover:border-burnt hover:bg-burnt hover:text-white'
                   }`}
                 >
                   {intersection.code}
@@ -252,8 +252,8 @@ export function DomainGraph({
               onClick={() => handleNodeToggle(node.id)}
               className={`flex min-h-[48px] cursor-pointer flex-col items-center justify-center rounded-[2px] border px-2 py-2 text-center transition-colors ${
                 isSelected
-                  ? 'border-ultramarine bg-ultramarine text-gallery'
-                  : 'border-carbon/25 bg-gallery text-carbon hover:border-ultramarine'
+                  ? 'border-burnt bg-burnt text-white'
+                  : 'border-charcoal/25 bg-ivory text-charcoal hover:border-burnt'
               }`}
             >
               <span className="font-mono text-xs leading-none">{node.code}</span>
@@ -277,8 +277,8 @@ export function DomainGraph({
                 onClick={() => handleEdgeToggle(intersection.id)}
                 className={`min-h-[44px] cursor-pointer rounded-[2px] border px-2 py-1.5 font-mono text-xs transition-colors ${
                   isSelected
-                    ? 'border-brick bg-brick text-gallery'
-                    : 'border-brick/45 bg-brick-tint text-brick'
+                    ? 'border-charcoal bg-charcoal text-ivory'
+                    : 'border-burnt/50 bg-burnt-tint text-brick'
                 }`}
               >
                 {intersection.code}

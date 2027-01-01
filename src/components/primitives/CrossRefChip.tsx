@@ -20,25 +20,25 @@ function getChipClasses(
 ): string {
   if (surface === 'dark') {
     if (active) {
-      return 'border-ultramarine-light bg-ultramarine-light text-carbon';
+      return 'border-burnt-light bg-burnt-light text-charcoal';
     }
     return muted
-      ? 'border-dashed border-brick-light/50 bg-transparent text-brick-light hover:border-brick-light'
-      : 'border-gallery/25 bg-transparent text-gallery hover:border-ultramarine-light hover:text-ultramarine-light';
+      ? 'border-dashed border-burnt-light/55 bg-transparent text-burnt-light hover:border-burnt-light'
+      : 'border-stone/30 bg-transparent text-ivory hover:border-burnt-light hover:text-burnt-light';
   }
   if (surface === 'ultramarine') {
     if (active) {
-      return 'border-gallery bg-gallery text-ultramarine';
+      return 'border-burnt bg-burnt text-white';
     }
-    return 'border-gallery/35 bg-transparent text-gallery hover:border-gallery';
+    return 'border-stone/35 bg-transparent text-ivory hover:border-burnt-light hover:text-burnt-light';
   }
-  // light / gallery / vellum
+  // light / ivory / vellum
   if (active) {
-    return 'border-ultramarine bg-ultramarine text-gallery';
+    return 'border-burnt bg-burnt text-white';
   }
   return muted
-    ? 'border-dashed border-brick/55 bg-brick-tint/60 text-brick hover:border-brick'
-    : 'border-carbon/20 bg-gallery/70 text-carbon hover:border-ultramarine hover:text-ultramarine';
+    ? 'border-dashed border-brick/55 bg-burnt-tint text-brick hover:border-brick'
+    : 'border-stone bg-ivory/85 text-charcoal hover:border-burnt hover:text-burnt-deep';
 }
 
 export function CrossRefChip({
@@ -57,7 +57,7 @@ export function CrossRefChip({
     return (
       <span className={baseClass} title={title}>
         {code ? (
-          <span className="font-mono text-xs opacity-75">{code}</span>
+          <span className="font-mono text-xs opacity-80">{code}</span>
         ) : null}
         {icon}
         <span>{label}</span>
@@ -73,8 +73,8 @@ export function CrossRefChip({
       title={title}
       className={`${baseClass} cursor-pointer focus-visible:outline-offset-2 ${
         surface === 'light'
-          ? 'focus-visible:outline-ultramarine'
-          : 'focus-visible:outline-gallery'
+          ? 'focus-visible:outline-burnt'
+          : 'focus-visible:outline-burnt-light'
       }`}
     >
       {code ? (

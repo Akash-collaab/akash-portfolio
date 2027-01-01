@@ -179,7 +179,7 @@ export default function App() {
   const focusLabel = useMemo(() => formatFocusLabel(focus), [focus]);
 
   return (
-    <div className="min-h-screen bg-gallery pb-14 text-carbon lg:pb-0 lg:pl-12">
+    <div className="min-h-screen bg-ivory pb-14 text-charcoal lg:pb-0 lg:pl-12">
       <SpineNav
         items={navItems}
         menuOpen={menuOpen}

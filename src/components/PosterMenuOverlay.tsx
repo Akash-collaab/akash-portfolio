@@ -126,7 +126,7 @@ export function PosterMenuOverlay({
       role="dialog"
       aria-modal="true"
       aria-label="Portfolio navigation index"
-      className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-ultramarine text-gallery"
+      className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-charcoal text-ivory"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -138,20 +138,20 @@ export function PosterMenuOverlay({
         className="mx-auto flex min-h-full w-full max-w-[1380px] flex-col px-5 py-6 sm:px-8 lg:px-12 lg:py-8 xl:px-16"
       >
         {/* Top bar inside poster menu */}
-        <div className="flex items-center justify-between border-b border-gallery/20 pb-5">
+        <div className="flex items-center justify-between border-b border-stone/25 pb-5">
           <div className="flex items-center gap-4">
             <a
               href="#top"
               onClick={() => onSelectSection('top')}
-              className="inline-flex h-10 w-10 items-center justify-center border border-gallery/40 bg-gallery text-sm font-bold tracking-tight text-ultramarine transition-colors hover:bg-carbon hover:text-gallery focus-visible:outline-gallery"
+              className="inline-flex h-10 w-10 items-center justify-center bg-burnt text-sm font-bold tracking-tight text-white transition-colors hover:bg-ivory hover:text-charcoal focus-visible:outline-burnt-light"
             >
               AG
             </a>
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.08em] text-gallery/80">
+              <p className="font-mono text-xs uppercase tracking-[0.08em] text-annotation">
                 Exhibition Index
               </p>
-              <p className="text-sm font-medium text-gallery">Akash Gupta</p>
+              <p className="text-sm font-medium text-ivory">Akash Gupta</p>
             </div>
           </div>
 
@@ -159,7 +159,7 @@ export function PosterMenuOverlay({
             type="button"
             onClick={onClose}
             aria-label="Close navigation index"
-            className="inline-flex min-h-[44px] items-center gap-2 border border-gallery/40 px-4 font-mono text-xs font-medium uppercase tracking-[0.06em] text-gallery transition-colors hover:bg-gallery hover:text-ultramarine focus-visible:outline-gallery"
+            className="inline-flex min-h-[44px] items-center gap-2 border border-stone/40 px-4 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ivory transition-colors hover:border-burnt hover:bg-burnt hover:text-white focus-visible:outline-burnt-light"
           >
             <span>Close</span>
             <X className="h-4 w-4" aria-hidden="true" />
@@ -168,14 +168,14 @@ export function PosterMenuOverlay({
 
         {/* Optional active cross-reference indicator */}
         {hasActiveFocus(focus) && focusLabel ? (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border border-gallery/30 bg-ultramarine-deep px-4 py-3 text-xs">
-            <span className="font-mono text-gallery">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border border-burnt-light/50 bg-burnt-light/10 px-4 py-3 text-xs">
+            <span className="font-mono text-ivory">
               Active cross-reference focus: <strong>{focusLabel}</strong>
             </span>
             <button
               type="button"
               onClick={onClearFocus}
-              className="border border-gallery/50 px-3 py-1 font-mono text-xs text-gallery transition-colors hover:bg-gallery hover:text-ultramarine focus-visible:outline-gallery"
+              className="border border-stone/50 px-3 py-1 font-mono text-xs text-ivory transition-colors hover:border-burnt hover:bg-burnt hover:text-white focus-visible:outline-burnt-light"
             >
               Clear focus
             </button>
@@ -184,7 +184,7 @@ export function PosterMenuOverlay({
 
         {/* Monumental poster index list */}
         <nav aria-label="Full navigation index" className="my-8 flex-1">
-          <ul className="divide-y divide-gallery/20 border-y border-gallery/20">
+          <ul className="divide-y divide-stone/20 border-y border-stone/25">
             {items.map((item, index) => {
               const isActive = activeSectionId === item.id;
               return (
@@ -195,24 +195,24 @@ export function PosterMenuOverlay({
                     href={`#${item.id}`}
                     aria-current={isActive ? 'location' : undefined}
                     onClick={() => onSelectSection(item.id)}
-                    className="group grid grid-cols-1 gap-2 py-4 transition-colors hover:bg-gallery/8 focus-visible:outline-gallery sm:py-5 lg:grid-cols-12 lg:items-baseline lg:gap-6"
+                    className="group grid grid-cols-1 gap-2 py-4 transition-colors hover:bg-ivory/5 focus-visible:outline-burnt-light sm:py-5 lg:grid-cols-12 lg:items-baseline lg:gap-6"
                   >
-                    <span className="font-mono text-xs text-gallery/75 lg:col-span-1">
+                    <span className="font-mono text-xs text-annotation lg:col-span-1">
                       {item.code}
                     </span>
                     <span
                       className={`font-display text-[clamp(1.85rem,4.4vw,3.75rem)] font-semibold leading-[0.98] tracking-[-0.025em] transition-all duration-300 lg:col-span-6 ${
                         isActive
-                          ? 'type-wdth-expanded text-gallery underline decoration-2 underline-offset-8'
-                          : 'type-wdth-normal text-gallery/90 group-hover:type-wdth-expanded group-hover:text-gallery'
+                          ? 'type-wdth-expanded text-burnt-light underline decoration-burnt decoration-2 underline-offset-8'
+                          : 'type-wdth-normal text-ivory group-hover:type-wdth-expanded group-hover:text-burnt-light'
                       }`}
                     >
                       {item.label}
                     </span>
-                    <span className="text-sm text-gallery/80 lg:col-span-3">
+                    <span className="text-sm text-ivory/85 lg:col-span-3">
                       {item.description}
                     </span>
-                    <span className="font-mono text-xs text-gallery/75 lg:col-span-2 lg:text-right">
+                    <span className="font-mono text-xs text-annotation lg:col-span-2 lg:text-right">
                       {item.metaLabel ?? ''}
                     </span>
                   </a>
@@ -223,7 +223,7 @@ export function PosterMenuOverlay({
         </nav>
 
         {/* Keyboard hint colophon */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-gallery/20 pt-4 font-mono text-xs text-gallery/75">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-stone/25 pt-4 font-mono text-xs text-annotation">
           <span>Arrows to move / Enter to jump / Esc to close</span>
           <span>Shortcut: Ctrl+K or /</span>
         </div>

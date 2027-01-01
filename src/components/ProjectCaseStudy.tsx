@@ -150,7 +150,7 @@ export function ProjectCaseStudy({
       role="dialog"
       aria-modal="true"
       aria-labelledby="case-study-title"
-      className="fixed inset-0 z-50 flex justify-end bg-carbon/65"
+      className="fixed inset-0 z-50 flex justify-end bg-charcoal/70"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -159,21 +159,21 @@ export function ProjectCaseStudy({
     >
       <div
         ref={panelRef}
-        className="flex h-full w-full flex-col overflow-y-auto border-l rule-light bg-gallery text-carbon lg:max-w-3xl"
+        className="flex h-full w-full flex-col overflow-y-auto border-l rule-light bg-ivory text-charcoal lg:max-w-3xl"
       >
         {/* Sticky RFC Drawer Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b rule-light bg-gallery px-5 py-4 sm:px-8">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b rule-light bg-ivory px-5 py-4 sm:px-8">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="font-mono text-xs font-semibold text-ultramarine">
+            <span className="font-mono text-xs font-semibold text-burnt-deep">
               {project.code ?? 'EX'}
             </span>
-            <span className="font-mono text-xs text-slate">
+            <span className="font-mono text-xs text-charcoal">
               {project.category}
             </span>
             {project.isPlaceholder ? (
               <DraftMarker label={badgeLabel} />
             ) : (
-              <span className="rounded-[2px] border border-ultramarine/40 bg-ultramarine/10 px-1.5 py-0.5 font-mono text-xs font-medium text-ultramarine">
+              <span className="rounded-[2px] border border-burnt/45 bg-burnt-tint/55 px-1.5 py-0.5 font-mono text-xs font-medium text-burnt-deep">
                 Verified
               </span>
             )}
@@ -184,7 +184,7 @@ export function ProjectCaseStudy({
             type="button"
             onClick={onClose}
             aria-label="Close specification sheet"
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-carbon/25 px-3.5 font-mono text-xs font-medium text-carbon transition-colors hover:border-ultramarine hover:text-ultramarine"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-charcoal/30 px-3.5 font-mono text-xs font-medium text-charcoal transition-colors hover:border-burnt hover:text-burnt-deep"
           >
             <span>Close</span>
             <X className="h-4 w-4" aria-hidden="true" />
@@ -194,14 +194,14 @@ export function ProjectCaseStudy({
         {/* RFC Content Body */}
         <div className="flex-1 space-y-9 px-5 py-8 sm:px-8 sm:py-10">
           <div>
-            <p className="font-mono text-xs text-slate">{project.year}</p>
+            <p className="font-mono text-xs text-charcoal">{project.year}</p>
             <h2
               id="case-study-title"
-              className="mt-2 font-display text-[clamp(1.75rem,4vw,2.65rem)] font-semibold leading-[1.05] tracking-[-0.025em] text-carbon"
+              className="mt-2 font-display text-[clamp(1.75rem,4vw,2.65rem)] font-semibold leading-[1.05] tracking-[-0.025em] text-charcoal"
             >
               {project.title}
             </h2>
-            <p className="mt-4 max-w-[60ch] font-serif text-lg leading-relaxed text-slate">
+            <p className="mt-4 max-w-[60ch] font-serif text-lg leading-relaxed text-charcoal">
               {displaySummary}
             </p>
           </div>
@@ -210,11 +210,11 @@ export function ProjectCaseStudy({
           <section aria-labelledby="cs-problem" className="border-t rule-light pt-6">
             <h3
               id="cs-problem"
-              className="font-mono text-xs uppercase tracking-[0.06em] text-ultramarine"
+              className="font-mono text-xs uppercase tracking-[0.06em] text-burnt-deep"
             >
               § 01 Problem
             </h3>
-            <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-slate">
+            <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-charcoal">
               {displayProblem}
             </p>
           </section>
@@ -223,11 +223,11 @@ export function ProjectCaseStudy({
           <section aria-labelledby="cs-objective" className="border-t rule-light pt-6">
             <h3
               id="cs-objective"
-              className="font-mono text-xs uppercase tracking-[0.06em] text-ultramarine"
+              className="font-mono text-xs uppercase tracking-[0.06em] text-burnt-deep"
             >
               § 02 Objective
             </h3>
-            <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-slate">
+            <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-charcoal">
               {displayObjective}
             </p>
           </section>
@@ -236,11 +236,11 @@ export function ProjectCaseStudy({
           <section aria-labelledby="cs-architecture" className="border-t rule-light pt-6">
             <h3
               id="cs-architecture"
-              className="font-mono text-xs uppercase tracking-[0.06em] text-ultramarine"
+              className="font-mono text-xs uppercase tracking-[0.06em] text-burnt-deep"
             >
               § 03 Architecture &amp; Schematic
             </h3>
-            <p className="mt-2.5 mb-5 max-w-[62ch] text-sm leading-relaxed text-slate">
+            <p className="mt-2.5 mb-5 max-w-[62ch] text-sm leading-relaxed text-charcoal">
               {project.problemAndApproach}
             </p>
             {project.architectureSteps && project.architectureSteps.length > 0 ? (
@@ -260,7 +260,7 @@ export function ProjectCaseStudy({
           <section aria-labelledby="cs-stack" className="border-t rule-light pt-6">
             <h3
               id="cs-stack"
-              className="font-mono text-xs uppercase tracking-[0.06em] text-ultramarine"
+              className="font-mono text-xs uppercase tracking-[0.06em] text-burnt-deep"
             >
               § 04 Tech Stack
             </h3>
@@ -271,8 +271,8 @@ export function ProjectCaseStudy({
                     key={tech}
                     className={`rounded-[2px] border px-2.5 py-1 font-mono text-xs ${
                       project.isPlaceholder
-                        ? 'border-dashed border-brick/55 bg-brick-tint/65 text-brick'
-                        : 'rule-light bg-vellum text-carbon'
+                        ? 'border-dashed border-brick/55 bg-burnt-tint text-brick'
+                        : 'rule-light bg-vellum text-charcoal'
                     }`}
                   >
                     {tech}
@@ -280,7 +280,7 @@ export function ProjectCaseStudy({
                 ))}
               </ul>
             ) : (
-              <p className="mt-2.5 text-sm text-slate">
+              <p className="mt-2.5 text-sm text-charcoal">
                 Confirmed stack not yet finalized.
               </p>
             )}
@@ -290,11 +290,11 @@ export function ProjectCaseStudy({
           <section aria-labelledby="cs-impl" className="border-t rule-light pt-6">
             <h3
               id="cs-impl"
-              className="font-mono text-xs uppercase tracking-[0.06em] text-ultramarine"
+              className="font-mono text-xs uppercase tracking-[0.06em] text-burnt-deep"
             >
               § 05 Implementation
             </h3>
-            <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-slate">
+            <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-charcoal">
               {displayImplementation}
             </p>
           </section>
@@ -303,11 +303,11 @@ export function ProjectCaseStudy({
           <section aria-labelledby="cs-evidence" className="border-t rule-light pt-6">
             <h3
               id="cs-evidence"
-              className="font-mono text-xs uppercase tracking-[0.06em] text-ultramarine"
+              className="font-mono text-xs uppercase tracking-[0.06em] text-burnt-deep"
             >
               § 06 Evidence &amp; Cross-References
             </h3>
-            <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-slate">
+            <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-charcoal">
               {project.evidenceNote ??
                 (project.isPlaceholder
                   ? 'Draft record awaiting verified project evidence.'
@@ -322,7 +322,7 @@ export function ProjectCaseStudy({
                     href={safeLiveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] bg-ultramarine px-4 py-2 text-xs font-medium text-gallery transition-colors hover:bg-ultramarine-deep"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] bg-burnt px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-burnt-deep hover:text-ivory"
                   >
                     <span>Live demo</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -333,7 +333,7 @@ export function ProjectCaseStudy({
                     href={safeRepoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-carbon/30 px-4 py-2 text-xs font-medium text-carbon transition-colors hover:border-ultramarine hover:text-ultramarine"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[2px] border border-charcoal/30 px-4 py-2 text-xs font-medium text-charcoal transition-colors hover:border-burnt hover:text-burnt-deep"
                   >
                     <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>GitHub repository</span>
@@ -385,14 +385,14 @@ export function ProjectCaseStudy({
             <button
               type="button"
               onClick={() => onSelectProject(prevProject.id)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 font-mono text-xs font-medium text-carbon transition-colors hover:text-ultramarine"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 font-mono text-xs font-medium text-charcoal transition-colors hover:text-burnt-deep"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">{prevProject.code}:</span>
               <span>Prev</span>
             </button>
 
-            <span className="font-mono text-xs text-slate">
+            <span className="font-mono text-xs text-charcoal">
               {String(currentIdx + 1).padStart(2, '0')} /{' '}
               {String(projects.length).padStart(2, '0')}
             </span>
@@ -400,7 +400,7 @@ export function ProjectCaseStudy({
             <button
               type="button"
               onClick={() => onSelectProject(nextProject.id)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 font-mono text-xs font-medium text-carbon transition-colors hover:text-ultramarine"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 font-mono text-xs font-medium text-charcoal transition-colors hover:text-burnt-deep"
             >
               <span>Next</span>
               <span className="hidden sm:inline">{nextProject.code}:</span>

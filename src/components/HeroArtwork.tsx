@@ -5,7 +5,7 @@ interface HeroArtworkProps {
 }
 
 /**
- * Pure decorative SVG exhibition print-plate rendered behind the Ultramarine
+ * Pure decorative SVG exhibition print-plate rendered behind the Charcoal
  * Hero wall. Geometrically shifts between four architectural motifs without
  * fake data, text clutter, or heavy libraries.
  */
@@ -13,7 +13,7 @@ export function HeroArtwork({ activeDomain }: HeroArtworkProps) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden select-none text-gallery"
+      className="pointer-events-none absolute inset-0 overflow-hidden select-none text-stone"
     >
       {/* Subtle architectural grid */}
       <div

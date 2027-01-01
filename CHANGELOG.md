@@ -2,7 +2,23 @@
 
 All notable changes to this project are recorded chronologically.
 
-## [2.0.0] - 2027-01-01 (Stage 8)
+## [2.1.0] - 2027-01-01 (Approved Palette Swap)
+
+### Changed
+
+- Completed colour-only palette swap across `src/index.css`, `index.html` (`theme-color: #F3EFE6`), `public/favicon.svg`, `src/App.tsx`, all 4 primitives, and all 17 active components (no layout, typography, copy, or component API changes):
+  - Core tokens: Warm Ivory (`#F3EFE6`), Vellum (`#E9E1D5`), Muted Stone (`#D8CBB8`), Charcoal (`#242321`), Light Annotation (`#A99D8D`, dark surfaces only — `5.90:1`), Burnt Orange (`#B65332`, strategic accent only).
+  - AA-checked derived tokens: `--color-burnt-deep` (`#9A4326`), `--color-burnt-light` (`#E08A68`), `--color-burnt-tint` (`#EAD8CF`), `--color-brick` (`#8E3A1F`).
+  - Replaced flooded blue poster walls (`Hero`, `PosterMenuOverlay`, `ContactSection`, alternating `ProjectExhibition` plate) with Charcoal (`#242321`) + Burnt Orange strategic accents; replaced all hardcoded SVG hexes in `DomainGraph.tsx` and `ArchitectureDiagram.tsx`.
+  - Raised `ContactSection` input placeholders from `charcoal/55` (`3.49:1`) to `charcoal/70` (`5.45:1`).
+- Synced `README.md`, `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `TASKS.md`, and `CHANGELOG.md`.
+
+### Verified
+
+- Zero leftover `#0A2CEB` / `#071FB0` / `#7B9BFF` / `#FAFAFA` / `#0D1021` hexes across `src/`, `index.html`, `public/`, and `dist/`; zero retired Tailwind token classes; visually reviewed and approved by product owner at `http://127.0.0.1:5173/`.
+- `typecheck`, `lint`, and `build` passed (`dist/assets/index-BW3Ll5Jr.css` `40.40 kB`, `index-BILxwtCq.js` `353.01 kB`).
+
+## [2.0.0] - 2027-01-01 (`cb6c987`, Stage 8)
 
 ### Added / Populated
 

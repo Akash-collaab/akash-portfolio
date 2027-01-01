@@ -45,16 +45,16 @@ export function AboutSection({
         {/* Left Swiss index rail */}
         <div className="lg:col-span-3">
           <div className="lg:sticky lg:top-12">
-            <p className="font-mono text-xs tracking-[0.06em] text-ultramarine">
+            <p className="font-mono text-xs tracking-[0.06em] text-burnt-deep">
               § 01
             </p>
             <h2
               id="about-heading"
-              className="mt-2 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-carbon"
+              className="mt-2 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-charcoal"
             >
               About
             </h2>
-            <p className="mt-4 max-w-[28ch] text-sm leading-relaxed text-slate">
+            <p className="mt-4 max-w-[28ch] text-sm leading-relaxed text-charcoal">
               Connecting computer science fundamentals, production software, and
               active AI exploration.
             </p>
@@ -63,7 +63,7 @@ export function AboutSection({
 
         {/* Center editorial thesis column */}
         <div className="lg:col-span-6">
-          <p className="max-w-[54ch] font-serif text-[clamp(1.3rem,2.1vw,1.65rem)] leading-[1.42] text-carbon">
+          <p className="max-w-[54ch] font-serif text-[clamp(1.3rem,2.1vw,1.65rem)] leading-[1.42] text-charcoal">
             {about.editorialStatement}
           </p>
 
@@ -73,8 +73,8 @@ export function AboutSection({
                 key={idx}
                 className={`max-w-[62ch] text-base leading-[1.68] ${
                   entry.isPlaceholder
-                    ? 'border border-dashed border-brick/50 bg-brick-tint/65 px-4 py-3 text-sm text-brick'
-                    : 'text-slate'
+                    ? 'border border-dashed border-brick/50 bg-burnt-tint px-4 py-3 text-sm text-brick'
+                    : 'text-charcoal'
                 }`}
               >
                 {entry.text}
@@ -85,7 +85,7 @@ export function AboutSection({
           {/* Inline semantic cross-references into the System Map */}
           {nodes.length > 0 ? (
             <div className="mt-9 border-t rule-light pt-6">
-              <p className="font-mono text-xs uppercase tracking-[0.06em] text-slate">
+              <p className="font-mono text-xs uppercase tracking-[0.06em] text-charcoal">
                 Trace a domain in § 02 System Map
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -109,13 +109,13 @@ export function AboutSection({
               : about.backgroundDetails.filter((detail) => !detail.isPlaceholder)
             ).map((detail) => (
               <div key={detail.label}>
-                <dt className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.04em] text-carbon">
+                <dt className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.04em] text-burnt-deep">
                   <span>{detail.label}</span>
                   {detail.isPlaceholder && showPlaceholderNotices ? (
                     <DraftMarker />
                   ) : null}
                 </dt>
-                <dd className="mt-1.5 text-sm leading-relaxed text-slate">
+                <dd className="mt-1.5 text-sm leading-relaxed text-charcoal">
                   {detail.value}
                 </dd>
               </div>

@@ -68,16 +68,16 @@ export function ExperienceTimeline({
       {/* Band header + Dual-track filter */}
       <div className="grid grid-cols-1 gap-8 border-b rule-dark pb-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <p className="font-mono text-xs tracking-[0.06em] text-ultramarine-light">
+          <p className="font-mono text-xs tracking-[0.06em] text-burnt-light">
             § 03 / § 04
           </p>
           <h2
             id="experience-heading"
-            className="mt-2 font-display text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-gallery"
+            className="mt-2 font-display text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-ivory"
           >
             Experience &amp; Teaching
           </h2>
-          <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-mist">
+          <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-annotation">
             Software engineering roles and Computer Science teaching
             appointments across junior-college, undergraduate, and postgraduate
             cohorts.
@@ -98,10 +98,10 @@ export function ExperienceTimeline({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setTrackFilter(option.id)}
-                  className={`min-h-[44px] cursor-pointer rounded-[2px] border px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.06em] transition-colors focus-visible:outline-gallery ${
+                  className={`min-h-[44px] cursor-pointer rounded-[2px] border px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.06em] transition-colors focus-visible:outline-burnt-light ${
                     active
-                      ? 'border-ultramarine-light bg-ultramarine-light text-carbon'
-                      : 'border-gallery/25 bg-transparent text-gallery hover:border-gallery'
+                      ? 'border-burnt bg-burnt text-white'
+                      : 'border-stone/30 bg-transparent text-ivory hover:border-burnt-light hover:text-burnt-light'
                   }`}
                 >
                   {option.label}
@@ -110,7 +110,7 @@ export function ExperienceTimeline({
             })}
           </div>
 
-          <p aria-live="polite" className="mt-3 font-mono text-xs text-mist">
+          <p aria-live="polite" className="mt-3 font-mono text-xs text-annotation">
             Showing {visibleVerified}{' '}
             {visibleVerified === 1 ? 'verified record' : 'verified records'}
             {visibleDraft > 0 ? ` / ${visibleDraft} pending` : ''}
@@ -120,7 +120,7 @@ export function ExperienceTimeline({
 
       {/* Global focus banner inside dark band */}
       {focusActive ? (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border border-ultramarine-light/40 bg-ultramarine-light/10 px-4 py-3 text-xs text-gallery">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border border-burnt-light/45 bg-burnt-light/10 px-4 py-3 text-xs text-ivory">
           <span className="font-mono">
             Highlighting rows matching active focus; unmatched entries are
             dimmed.
@@ -128,7 +128,7 @@ export function ExperienceTimeline({
           <button
             type="button"
             onClick={onClearFocus}
-            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 border border-gallery/35 px-3 py-1 font-mono text-xs text-gallery transition-colors hover:bg-gallery hover:text-carbon focus-visible:outline-gallery"
+            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 border border-stone/40 px-3 py-1 font-mono text-xs text-ivory transition-colors hover:bg-ivory hover:text-charcoal focus-visible:outline-burnt-light"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Clear focus
@@ -143,14 +143,14 @@ export function ExperienceTimeline({
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="font-mono text-xs text-ultramarine-light">
+                <span className="font-mono text-xs text-burnt-light">
                   SE.02
                 </span>
-                <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-gallery">
+                <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ivory">
                   Engineering Track
                 </h3>
               </div>
-              <p className="font-mono text-xs text-mist">
+              <p className="font-mono text-xs text-annotation">
                 {counts.experience.verified} verified
                 {counts.experience.draft > 0
                   ? ` / ${counts.experience.draft} confirm required`
@@ -159,7 +159,7 @@ export function ExperienceTimeline({
             </div>
 
             {visibleEngineering.length === 0 ? (
-              <p className="border border-dashed rule-dark px-5 py-6 text-sm text-mist">
+              <p className="border border-dashed rule-dark px-5 py-6 text-sm text-annotation">
                 No engineering records added yet.
               </p>
             ) : (
@@ -199,14 +199,14 @@ export function ExperienceTimeline({
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4">
                 <div className="flex flex-wrap items-baseline gap-3">
-                  <span className="font-mono text-xs text-ultramarine-light">
+                  <span className="font-mono text-xs text-burnt-light">
                     § 04 / ED.01
                   </span>
-                  <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-gallery">
+                  <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-ivory">
                     Teaching &amp; Education Track
                   </h3>
                 </div>
-                <p className="font-mono text-xs text-mist">
+                <p className="font-mono text-xs text-annotation">
                   {counts.teaching.verified} verified
                   {counts.teaching.draft > 0
                     ? ` / ${counts.teaching.draft} draft`
@@ -215,7 +215,7 @@ export function ExperienceTimeline({
               </div>
 
               {visibleTeaching.length === 0 ? (
-                <p className="border border-dashed rule-dark px-5 py-6 text-sm text-mist">
+                <p className="border border-dashed rule-dark px-5 py-6 text-sm text-annotation">
                   No teaching records added yet.
                 </p>
               ) : (
@@ -249,14 +249,14 @@ export function ExperienceTimeline({
             </div>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-4 border border-dashed rule-dark px-5 py-5">
-              <p className="text-sm text-mist">
+              <p className="text-sm text-annotation">
                 § 04 Teaching &amp; Education track is currently hidden by the{' '}
-                <strong className="text-gallery">Engineering</strong> filter.
+                <strong className="text-ivory">Engineering</strong> filter.
               </p>
               <button
                 type="button"
                 onClick={() => setTrackFilter('both')}
-                className="min-h-[44px] cursor-pointer rounded-[2px] border border-gallery/30 px-4 py-2 font-mono text-xs text-gallery transition-colors hover:border-ultramarine-light hover:text-ultramarine-light"
+                className="min-h-[44px] cursor-pointer rounded-[2px] border border-stone/35 px-4 py-2 font-mono text-xs text-ivory transition-colors hover:border-burnt-light hover:text-burnt-light"
               >
                 Show both tracks
               </button>

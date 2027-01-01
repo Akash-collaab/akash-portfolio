@@ -10,18 +10,18 @@
 - [x] Stage 5 (`88ee510`): Carbon-Ink `ExperienceTimeline` + `TimelineEntryRow`, Vellum 4-tier `SkillsMatrix`
 - [x] Stage 6 (`af091a7`): `ProjectExhibition` (`Exhibit View` ↔ `Spec Index`), `ArchitectureDiagram`, `ProjectCaseStudy` RFC drawer
 - [x] Stage 7 (`f0e20cb`): Vellum `Newsreader` `PublicationsSection`, Ultramarine `ContactSection`, Carbon-Ink `Footer`
-- [x] Stage 8:
+- [x] Stage 8 (`cb6c987`):
   - [x] Remove 7 superseded `v0.1.0` components & 12 legacy CSS aliases
   - [x] Populate verified resume data (`3` engineering + `4` teaching roles, `23` confirmed skills + `3` active AI focus areas, `3` verified projects + `2` Planned / Concept, `1` 2026 publication)
   - [x] Wire verified email (`akashgupta84957@gmail.com`), phone (`+91 8369311306`), location (`Mumbai, Maharashtra, India`), LinkedIn, and GitHub across `ContactSection`, `Footer`, and `index.html` JSON-LD `sameAs`
   - [x] Remove all placeholder/draft/example.com strings across `src/` and `index.html` (zero grep matches)
   - [x] Verify `typecheck`, `lint`, `build`, `crossRef.ts` / `url.ts` / JSON-LD assertions, SSR audits (`showPlaceholderNotices: false` & `true`), `.gitignore` exclusions, and `_backups/v0.1.0/` intact
   - [x] Sync all 5 living docs
+- [x] Approved Warm Ivory (`#F3EFE6`) × Charcoal (`#242321`) × Burnt Orange (`#B65332`) colour-only palette swap (derived AA tokens `#9A4326`, `#E08A68`, `#EAD8CF`, `#8E3A1F`; `#A99D8D` on dark only; `placeholder:text-charcoal/70` `5.45:1`; reviewed at `http://127.0.0.1:5173/`)
 
-## Pending Manual QA & Optional Follow-Ups
+## Pending Optional QA & Follow-Ups
 
-- [ ] Complete manual browser QA across `1440×900`, `1280×720`, `1024×768` (`SE.02` wordmark width), `768×1024`, `390×844`, and `320×640` at `http://127.0.0.1:5173/` (or enable Chrome remote debugging for automated QA)
-- [ ] Verify Google Fonts loading, zero console errors, `prefers-reduced-motion`, and print preview in a real browser
+- [ ] Optional multi-viewport spot check across `1024×768` (`SE.02` wordmark width), `768×1024`, `390×844`, and `320×640`, plus `prefers-reduced-motion` and print preview
 - [ ] Confirm `Equitec` dates (`Dec 2023 – Mar 2024` resume vs. `Dec 2024 – Mar 2025` earlier handover notes)
 
 ## Future Enhancements (Before Public Deployment)

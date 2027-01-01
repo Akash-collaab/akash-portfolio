@@ -158,26 +158,26 @@ export function ContactSection({
   return (
     <BandShell id="contact" surface="ultramarine" borderedTop={true}>
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
-        {/* Left Ultramarine monumental contact column */}
+        {/* Left Charcoal monumental contact column with Burnt Orange strategic accents */}
         <div className="flex flex-col justify-between lg:col-span-5">
           <div>
-            <p className="font-mono text-xs tracking-[0.06em] text-gallery/80">
+            <p className="font-mono text-xs tracking-[0.06em] text-burnt-light">
               § 08
             </p>
             <h2
               id="contact-heading"
-              className="mt-2 font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[0.94] tracking-[-0.03em] text-gallery type-wdth-expanded"
+              className="mt-2 font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[0.94] tracking-[-0.03em] text-ivory type-wdth-expanded"
             >
               Contact
             </h2>
-            <p className="mt-5 max-w-[46ch] font-serif text-lg leading-relaxed text-gallery/90">
+            <p className="mt-5 max-w-[46ch] font-serif text-lg leading-relaxed text-ivory/90">
               {contact.intro}
             </p>
 
             {/* Direct email block (strictly guarded when placeholder) */}
-            <div className="mt-10 border-t border-gallery/25 pt-6">
+            <div className="mt-10 border-t border-stone/25 pt-6">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h3 className="font-mono text-xs uppercase tracking-[0.06em] text-gallery/85">
+                <h3 className="font-mono text-xs uppercase tracking-[0.06em] text-annotation">
                   Direct Email
                 </h3>
                 {!hasVerifiedEmail && showPlaceholderNotices ? (
@@ -189,13 +189,13 @@ export function ContactSection({
                 {hasVerifiedEmail ? (
                   <a
                     href={`mailto:${profile.email.trim()}`}
-                    className="inline-flex min-h-[44px] min-w-0 items-center gap-2 break-all text-base font-medium text-gallery underline decoration-gallery/45 underline-offset-4 transition-colors hover:decoration-gallery focus-visible:outline-gallery"
+                    className="inline-flex min-h-[44px] min-w-0 items-center gap-2 break-all text-base font-medium text-ivory underline decoration-burnt-light/70 underline-offset-4 transition-colors hover:decoration-burnt-light hover:text-burnt-light focus-visible:outline-burnt-light"
                   >
                     <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{profile.email}</span>
                   </a>
                 ) : (
-                  <span className="inline-flex min-w-0 items-center gap-2 break-all font-mono text-sm text-gallery/80">
+                  <span className="inline-flex min-w-0 items-center gap-2 break-all font-mono text-sm text-annotation">
                     <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Email address not yet published</span>
                   </span>
@@ -205,10 +205,10 @@ export function ContactSection({
                   type="button"
                   onClick={handleCopyEmail}
                   aria-disabled={!hasVerifiedEmail}
-                  className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[2px] border px-3.5 font-mono text-xs font-medium transition-colors focus-visible:outline-gallery ${
+                  className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[2px] border px-3.5 font-mono text-xs font-medium transition-colors focus-visible:outline-burnt-light ${
                     hasVerifiedEmail
-                      ? 'cursor-pointer border-gallery/55 bg-gallery/10 text-gallery hover:bg-gallery hover:text-ultramarine'
-                      : 'cursor-not-allowed border-gallery/30 bg-transparent text-gallery/65'
+                      ? 'cursor-pointer border-stone/40 bg-ivory/5 text-ivory hover:border-burnt hover:bg-burnt hover:text-white'
+                      : 'cursor-not-allowed border-stone/25 bg-transparent text-annotation'
                   }`}
                 >
                   {copyStatus === 'copied' ? (
@@ -226,10 +226,10 @@ export function ContactSection({
               </div>
 
               {profile.phone ? (
-                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-gallery/20 pt-4">
+                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-stone/20 pt-4">
                   <a
                     href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}
-                    className="inline-flex min-h-[44px] items-center gap-2 font-mono text-sm text-gallery underline decoration-gallery/45 underline-offset-4 transition-colors hover:decoration-gallery focus-visible:outline-gallery"
+                    className="inline-flex min-h-[44px] items-center gap-2 font-mono text-sm text-ivory underline decoration-burnt-light/70 underline-offset-4 transition-colors hover:decoration-burnt-light hover:text-burnt-light focus-visible:outline-burnt-light"
                   >
                     <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{profile.phone}</span>
@@ -240,7 +240,7 @@ export function ContactSection({
               {copyStatus !== 'idle' ? (
                 <p
                   aria-live="polite"
-                  className="mt-2 font-mono text-xs text-gallery/90"
+                  className="mt-2 font-mono text-xs text-burnt-light"
                 >
                   {copyStatus === 'copied'
                     ? 'Email address copied to clipboard.'
@@ -253,11 +253,11 @@ export function ContactSection({
 
             {/* External profiles gated strictly by isSafeExternalUrl */}
             {visibleLinks.length > 0 ? (
-              <div className="mt-8 border-t border-gallery/25 pt-6">
-                <h3 className="font-mono text-xs uppercase tracking-[0.06em] text-gallery/85">
+              <div className="mt-8 border-t border-stone/25 pt-6">
+                <h3 className="font-mono text-xs uppercase tracking-[0.06em] text-annotation">
                   Profiles
                 </h3>
-                <ul className="mt-3 divide-y divide-gallery/20 border-y border-gallery/20">
+                <ul className="mt-3 divide-y divide-stone/20 border-y border-stone/20">
                   {visibleLinks.map((link) => {
                     const safeHref = isSafeExternalUrl(link.href)
                       ? link.href
@@ -267,7 +267,7 @@ export function ContactSection({
                         key={link.id}
                         className="flex flex-wrap items-center justify-between gap-2 py-3"
                       >
-                        <span className="text-sm font-medium text-gallery">
+                        <span className="text-sm font-medium text-ivory">
                           {link.label}
                         </span>
                         {safeHref ? (
@@ -275,7 +275,7 @@ export function ContactSection({
                             href={safeHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex min-h-[40px] items-center gap-1 font-mono text-xs text-gallery underline decoration-gallery/45 underline-offset-4 transition-colors hover:decoration-gallery focus-visible:outline-gallery"
+                            className="inline-flex min-h-[40px] items-center gap-1 font-mono text-xs text-ivory underline decoration-burnt-light/70 underline-offset-4 transition-colors hover:decoration-burnt-light hover:text-burnt-light focus-visible:outline-burnt-light"
                           >
                             <span>{link.handle}</span>
                             <ArrowUpRight
@@ -284,7 +284,7 @@ export function ContactSection({
                             />
                           </a>
                         ) : (
-                          <span className="flex flex-wrap items-center gap-2 font-mono text-xs text-gallery/75">
+                          <span className="flex flex-wrap items-center gap-2 font-mono text-xs text-annotation">
                             <span>{link.handle}</span>
                             {link.isPlaceholder && showPlaceholderNotices ? (
                               <DraftMarker surface="ultramarine" />
@@ -309,28 +309,28 @@ export function ContactSection({
           </div>
         </div>
 
-        {/* Right Stark Gallery White inset Inquiry Spec Form */}
+        {/* Right Warm Ivory inset Inquiry Spec Form */}
         <div className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="border border-gallery/25 bg-gallery p-6 text-carbon sm:p-8 lg:p-10"
+            className="border border-stone/35 bg-ivory p-6 text-charcoal sm:p-8 lg:p-10"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b rule-light pb-4">
-              <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-carbon">
+              <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-charcoal">
                 Draft an inquiry
               </h3>
-              <span className="font-mono text-xs text-slate">
+              <span className="font-mono text-xs text-charcoal">
                 Client-side mailto
               </span>
             </div>
 
-            <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-slate">
+            <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-charcoal">
               {contact.responseNote}
             </p>
 
             {!hasVerifiedEmail && showPlaceholderNotices ? (
-              <p className="mt-4 border border-dashed border-brick/55 bg-brick-tint px-4 py-3 text-xs leading-relaxed text-brick">
+              <p className="mt-4 border border-dashed border-brick/55 bg-burnt-tint px-4 py-3 text-xs leading-relaxed text-brick">
                 Recipient email is currently a draft placeholder. Form
                 validation works, and draft launch stays disabled until a
                 verified email address is configured.
@@ -341,7 +341,7 @@ export function ContactSection({
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block font-mono text-xs font-medium uppercase tracking-[0.04em] text-carbon"
+                  className="block font-mono text-xs font-medium uppercase tracking-[0.04em] text-charcoal"
                 >
                   Your name
                 </label>
@@ -356,7 +356,7 @@ export function ContactSection({
                   aria-describedby={
                     errors.name ? 'contact-name-error' : undefined
                   }
-                  className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-carbon/30 bg-white px-3 py-2 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
+                  className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-charcoal/35 bg-ivory px-3 py-2 text-sm text-charcoal placeholder:text-charcoal/70 focus:border-burnt"
                   placeholder="Your full name"
                 />
                 {errors.name ? (
@@ -373,7 +373,7 @@ export function ContactSection({
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block font-mono text-xs font-medium uppercase tracking-[0.04em] text-carbon"
+                  className="block font-mono text-xs font-medium uppercase tracking-[0.04em] text-charcoal"
                 >
                   Your email
                 </label>
@@ -388,7 +388,7 @@ export function ContactSection({
                   aria-describedby={
                     errors.email ? 'contact-email-error' : undefined
                   }
-                  className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-carbon/30 bg-white px-3 py-2 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
+                  className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-charcoal/35 bg-ivory px-3 py-2 text-sm text-charcoal placeholder:text-charcoal/70 focus:border-burnt"
                   placeholder="you@organization.com"
                 />
                 {errors.email ? (
@@ -406,7 +406,7 @@ export function ContactSection({
             <div className="mt-5">
               <label
                 htmlFor="contact-subject"
-                className="block font-mono text-xs font-medium uppercase tracking-[0.04em] text-carbon"
+                className="block font-mono text-xs font-medium uppercase tracking-[0.04em] text-charcoal"
               >
                 Subject
               </label>
@@ -420,7 +420,7 @@ export function ContactSection({
                 aria-describedby={
                   errors.subject ? 'contact-subject-error' : undefined
                 }
-                className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-carbon/30 bg-white px-3 py-2 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
+                className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-charcoal/35 bg-ivory px-3 py-2 text-sm text-charcoal placeholder:text-charcoal/70 focus:border-burnt"
                 placeholder="Teaching collaboration, software role, or inquiry"
               />
               {errors.subject ? (
@@ -437,7 +437,7 @@ export function ContactSection({
             <div className="mt-5">
               <label
                 htmlFor="contact-message"
-                className="block font-mono text-xs font-medium uppercase tracking-[0.04em] text-carbon"
+                className="block font-mono text-xs font-medium uppercase tracking-[0.04em] text-charcoal"
               >
                 Message
               </label>
@@ -451,7 +451,7 @@ export function ContactSection({
                 aria-describedby={
                   errors.message ? 'contact-message-error' : undefined
                 }
-                className="mt-1.5 block w-full resize-y rounded-[2px] border border-carbon/30 bg-white px-3 py-2.5 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
+                className="mt-1.5 block w-full resize-y rounded-[2px] border border-charcoal/35 bg-ivory px-3 py-2.5 text-sm text-charcoal placeholder:text-charcoal/70 focus:border-burnt"
                 placeholder="Share context, scope, and preferred timeline."
               />
               {errors.message ? (
@@ -468,7 +468,7 @@ export function ContactSection({
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <button
                 type="submit"
-                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] bg-ultramarine px-6 py-2.5 text-sm font-semibold text-gallery transition-colors hover:bg-carbon"
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] bg-burnt px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-burnt-deep hover:text-ivory"
               >
                 Open email draft
               </button>
@@ -478,7 +478,7 @@ export function ContactSection({
               <p
                 role="alert"
                 aria-live="polite"
-                className="mt-5 border border-dashed border-brick/55 bg-brick-tint px-4 py-3 text-xs leading-relaxed text-brick"
+                className="mt-5 border border-dashed border-brick/55 bg-burnt-tint px-4 py-3 text-xs leading-relaxed text-brick"
               >
                 Validation passed, but mail draft launch is blocked while the
                 recipient email is a placeholder. Add a verified email address
@@ -489,14 +489,14 @@ export function ContactSection({
             {draftLink ? (
               <p
                 aria-live="polite"
-                className="mt-5 border rule-light bg-vellum px-4 py-3 text-xs leading-relaxed text-slate"
+                className="mt-5 border rule-light bg-vellum px-4 py-3 text-xs leading-relaxed text-charcoal"
               >
                 Email draft prepared for{' '}
-                <strong className="text-carbon">{profile.email}</strong>. If
+                <strong className="text-charcoal">{profile.email}</strong>. If
                 your mail client did not open automatically, use{' '}
                 <a
                   href={draftLink}
-                  className="font-medium text-ultramarine underline underline-offset-2"
+                  className="font-medium text-burnt-deep underline underline-offset-2"
                 >
                   this direct mailto link
                 </a>

@@ -43,7 +43,7 @@ export function Hero({ content, nodes, onApplyPageFocus }: HeroProps) {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative bg-gallery"
+      className="relative bg-ivory"
     >
       {/* Dynamic 2-wall split: vertical on mobile (< lg), morphing columns on desktop (lg+) */}
       <div
@@ -55,21 +55,23 @@ export function Hero({ content, nodes, onApplyPageFocus }: HeroProps) {
           } as React.CSSProperties
         }
       >
-        {/* LEFT WALL: International Ultramarine Monumental Poster */}
-        <div className="relative flex flex-col justify-between overflow-hidden bg-ultramarine px-5 pt-10 pb-12 text-gallery sm:px-8 sm:pt-12 lg:px-10 lg:py-12 xl:px-14">
+        {/* LEFT WALL: Charcoal Monumental Poster with Burnt Orange accents */}
+        <div className="relative flex flex-col justify-between overflow-hidden bg-charcoal px-5 pt-10 pb-12 text-ivory sm:px-8 sm:pt-12 lg:px-10 lg:py-12 xl:px-14">
           <HeroArtwork activeDomain={activeDomain} />
 
           {/* Top exhibition header strip */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-gallery/20 pb-4 font-mono text-xs text-gallery/85">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-stone/25 pb-4 font-mono text-xs text-annotation">
             <span>ED.01 / SE.02 / AI.03</span>
-            <span>{selectedNode ? selectedNode.code : '50 / 50'}</span>
+            <span className={selectedNode ? 'text-burnt-light' : undefined}>
+              {selectedNode ? selectedNode.code : '50 / 50'}
+            </span>
           </div>
 
           {/* Monumental kinetic Archivo display wordmark */}
           <div className="hero-enter relative z-10 my-10 lg:my-auto lg:py-10">
             <h1
               id="hero-heading"
-              className="hero-wordmark font-display font-bold uppercase leading-[0.86] tracking-[-0.035em] text-gallery"
+              className="hero-wordmark font-display font-bold uppercase leading-[0.86] tracking-[-0.035em] text-ivory"
               style={{
                 fontSize: 'clamp(3.1rem, 7.6vw, 8.25rem)',
                 fontVariationSettings: `"wdth" ${headlineWidth}`,
@@ -81,20 +83,20 @@ export function Hero({ content, nodes, onApplyPageFocus }: HeroProps) {
               ) : null}
             </h1>
 
-            <p className="mt-7 max-w-[38ch] text-base font-medium leading-snug text-gallery/95 sm:text-lg lg:mt-8">
+            <p className="mt-7 max-w-[38ch] text-base font-medium leading-snug text-ivory/95 sm:text-lg lg:mt-8">
               {profile.headline}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[2px] bg-gallery px-5 py-2.5 text-sm font-semibold text-ultramarine transition-colors hover:bg-carbon hover:text-gallery focus-visible:outline-gallery"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[2px] bg-burnt px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-burnt-deep hover:text-ivory focus-visible:outline-burnt-light"
               >
                 Explore projects
               </a>
               <a
                 href="#contact"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[2px] border border-gallery/55 px-5 py-2.5 text-sm font-medium text-gallery transition-colors hover:border-gallery hover:bg-gallery/10 focus-visible:outline-gallery"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[2px] border border-stone/50 px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:border-burnt-light hover:text-burnt-light focus-visible:outline-burnt-light"
               >
                 Direct contact
               </a>
@@ -103,7 +105,7 @@ export function Hero({ content, nodes, onApplyPageFocus }: HeroProps) {
                   href={profile.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 px-2.5 py-2.5 text-sm font-medium text-gallery/90 transition-colors hover:text-gallery focus-visible:outline-gallery"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 px-2.5 py-2.5 text-sm font-medium text-ivory/90 transition-colors hover:text-burnt-light focus-visible:outline-burnt-light"
                 >
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   CV
@@ -113,20 +115,20 @@ export function Hero({ content, nodes, onApplyPageFocus }: HeroProps) {
           </div>
 
           {/* Bottom descriptor rule */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-gallery/20 pt-4 font-mono text-xs text-gallery/80">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-stone/25 pt-4 font-mono text-xs text-annotation">
             <span>Educator / Software Developer</span>
             <span>Applied AI (Active Focus)</span>
           </div>
         </div>
 
-        {/* RIGHT WALL: Gallery White Compact Interactive Domain Graph */}
-        <div className="flex flex-col justify-center bg-gallery px-5 py-10 text-carbon sm:px-8 sm:py-12 lg:border-l lg:rule-light lg:px-10 xl:px-14">
+        {/* RIGHT WALL: Warm Ivory Compact Interactive Domain Graph */}
+        <div className="flex flex-col justify-center bg-ivory px-5 py-10 text-charcoal sm:px-8 sm:py-12 lg:border-l lg:rule-light lg:px-10 xl:px-14">
           <div className="mx-auto w-full max-w-[480px]">
             <div className="mb-4 flex items-center justify-between">
-              <p className="font-mono text-xs uppercase tracking-[0.06em] text-slate">
+              <p className="font-mono text-xs uppercase tracking-[0.06em] text-charcoal">
                 Domain Schematic
               </p>
-              <span className="font-mono text-xs text-slate">
+              <span className="font-mono text-xs text-charcoal">
                 Interactive Graph
               </span>
             </div>

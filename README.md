@@ -1,6 +1,6 @@
 # Akash Gupta — Digital Identity 2.0
 
-Static, responsive personal portfolio built around a **Swiss Exhibition Poster × Computational Notebook** art direction (International Ultramarine `#0A2CEB`, Stark Gallery White `#FAFAFA`, Drafting Vellum `#E9EDF2`, Deep Carbon-Ink `#0D1021`, Oxide Brick `#A63A2B`).
+Static, responsive personal portfolio built around a **Swiss Exhibition Poster × Computational Notebook** art direction in **Warm Ivory × Charcoal × Burnt Orange** (Warm Ivory `#F3EFE6`, Vellum `#E9E1D5`, Muted Stone `#D8CBB8`, Charcoal `#242321`, Light Annotation `#A99D8D` on dark surfaces only, Burnt Orange `#B65332` strategic accent with AA-checked derived tints `#9A4326`, `#E08A68`, `#EAD8CF`, and `#8E3A1F`).
 
 ## Stack
 

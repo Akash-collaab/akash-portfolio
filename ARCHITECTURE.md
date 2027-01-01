@@ -8,22 +8,22 @@ Strictly static single-page React application (no backend, database, auth, cooki
 index.html (SEO meta, variable Google Fonts, verified JSON-LD Person + sameAs)
   └── src/main.tsx -> src/App.tsx (menuOpen, focusState, selectedProjectId)
         ├── SpineNav (48px desktop spine / mobile bottom bar / rAF scroll spy)
-        │     └── PosterMenuOverlay (full-bleed Ultramarine Cmd/Ctrl+K or /)
-        ├── Hero (morphing Ultramarine x Gallery split)
+        │     └── PosterMenuOverlay (full-bleed Charcoal Cmd/Ctrl+K or /)
+        ├── Hero (morphing Charcoal x Warm Ivory split w/ Burnt Orange accents)
         │     ├── HeroArtwork (decorative SVG print-plate motifs)
         │     ├── DomainGraph (variant="compact")
         │     └── DisciplineSelector (local split preview + Focus across page)
-        ├── AboutSection (Gallery White thesis + inline cross-refs + MarginNote)
+        ├── AboutSection (Warm Ivory thesis + inline cross-refs + MarginNote)
         ├── SystemMapSection (Vellum grid expanded DomainGraph + 4-state readout)
-        ├── ExperienceTimeline (Carbon-Ink dual-track #experience / #teaching)
+        ├── ExperienceTimeline (Charcoal dual-track #experience / #teaching)
         │     └── TimelineEntryRow (CSS grid-row accordion + MarginNote)
         ├── SkillsMatrix (Vellum grid 4-tier evidence matrix; T.01 & T.02 active)
         ├── ProjectExhibition (#projects Exhibit View <-> Spec Index)
         │     └── ArchitectureDiagram (compact SVG / expanded interactive flow)
         ├── ProjectCaseStudy (focus-trapped RFC drawer w/ ArrowLeft/Right/Esc)
         ├── PublicationsSection (Vellum Newsreader bibliography)
-        ├── ContactSection (Ultramarine finale + phone/email/profiles + mailto form)
-        └── Footer (Carbon-Ink colophon + verified LinkedIn/GitHub links)
+        ├── ContactSection (Charcoal finale + phone/email/profiles + Warm Ivory form)
+        └── Footer (Charcoal colophon + verified LinkedIn/GitHub links)
 
 Shared modules:
   ├── src/data/portfolio.ts   (single typed content source, zero placeholders)
@@ -39,9 +39,10 @@ Primitives (src/components/primitives/):
 
 ## Key Architectural Decisions (ADR Summary)
 
-1. **Swiss Exhibition Poster × Computational Notebook polarity system**
-   - Alternates `#0A2CEB` (Ultramarine), `#FAFAFA` (Gallery), `#E9EDF2` (Drafting Vellum + subtle `24px` millimeter grid), and `#0D1021` (Carbon-Ink) using exposed hairline rules (`rule-light` / `rule-dark`) and sharp `0px–2px` geometry—no rounded card soup or heavy shadows.
-   - Dedicated accessible dark-plane tokens (`--color-ultramarine-light: #7B9BFF`, `--color-brick-light: #F29C90`) avoid low-contrast raw `#0A2CEB` / `#A63A2B` text on `#0D1021`.
+1. **Warm Ivory × Charcoal × Burnt Orange polarity system**
+   - Alternates Warm Ivory (`#F3EFE6`), Warm Vellum (`#E9E1D5` + subtle `24px` millimeter grid), and Charcoal (`#242321`) using exposed Muted Stone (`#D8CBB8`) hairline rules (`rule-light` / `rule-dark`) and sharp `0px–2px` geometry—no rounded card soup, heavy shadows, or solid-orange flooding.
+   - Keeps Burnt Orange (`#B65332`) strictly for strategic accents (CTA fills w/ `#FFFFFF` text at `4.92:1`, monogram mark, active graph edges/nodes, progress bars, focus outlines). Derived AA-checked tokens cover small text/states: `--color-burnt-deep` (`#9A4326`, `5.71:1` on Ivory / `5.05:1` on Vellum), `--color-burnt-light` (`#E08A68`, `5.99:1` on Charcoal), `--color-burnt-tint` (`#EAD8CF`), `--color-brick` (`#8E3A1F`, `5.49:1`–`6.59:1`), and `--color-annotation` (`#A99D8D`, `5.90:1` on Charcoal **only**—never on light surfaces). Body copy and small labels on light grounds stay in `#242321` (`12.11:1`–`13.68:1`).
+   - Legacy `surface="ultramarine"` prop values on `BandShell`, `CrossRefChip`, `DraftMarker`, `MarginNote`, and `ArchitectureDiagram` map internally to Charcoal poster planes with Burnt Orange accents to avoid component API churn.
 2. **Zero extra animation/state libraries**
    - Uses variable `Archivo` CSS `font-variation-settings`, `grid-template-rows` accordions, inline SVG geometry, and lightweight React state in `App.tsx`. Runtime dependencies remain strictly `react`, `react-dom`, and `lucide-react`.
 3. **4-tier skill verification & verified/draft count separation**

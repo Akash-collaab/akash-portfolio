@@ -17,12 +17,13 @@ interface BandShellProps {
   children: ReactNode;
 }
 
+// Dark poster surface maps to Charcoal so Burnt Orange remains a restrained accent.
 const SURFACE_STYLES: Record<BandSurface, string> = {
-  gallery: 'bg-gallery text-carbon',
-  vellum: 'bg-vellum text-carbon',
-  'vellum-grid': 'vellum-grid text-carbon',
-  carbon: 'bg-carbon text-gallery',
-  ultramarine: 'bg-ultramarine text-gallery',
+  gallery: 'bg-ivory text-charcoal',
+  vellum: 'bg-vellum text-charcoal',
+  'vellum-grid': 'vellum-grid text-charcoal',
+  carbon: 'bg-charcoal text-ivory',
+  ultramarine: 'bg-charcoal text-ivory',
 };
 
 export function BandShell({

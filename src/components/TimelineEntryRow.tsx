@@ -61,15 +61,15 @@ export function TimelineEntryRow({
         aria-hidden="true"
         className={`absolute top-8 -left-[25px] hidden h-3 w-3 rounded-none border sm:block ${
           isVerified
-            ? 'border-ultramarine-light bg-ultramarine-light'
-            : 'border-brick-light bg-carbon border-dashed'
+            ? 'border-burnt-light bg-burnt-light'
+            : 'border-burnt-light bg-charcoal border-dashed'
         }`}
       />
 
       <div
         className={`py-6 ${
           isHighlighted
-            ? 'border-l-2 border-ultramarine-light pl-4 sm:pl-5'
+            ? 'border-l-2 border-burnt-light pl-4 sm:pl-5'
             : ''
         }`}
       >
@@ -79,15 +79,15 @@ export function TimelineEntryRow({
           aria-expanded={expanded}
           aria-controls={panelId}
           onClick={() => setExpanded((prev) => !prev)}
-          className="group flex w-full cursor-pointer flex-col gap-3 text-left focus-visible:outline-gallery sm:flex-row sm:items-start sm:justify-between sm:gap-6"
+          className="group flex w-full cursor-pointer flex-col gap-3 text-left focus-visible:outline-burnt-light sm:flex-row sm:items-start sm:justify-between sm:gap-6"
         >
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono text-xs uppercase tracking-[0.06em] text-mist">
+              <span className="font-mono text-xs uppercase tracking-[0.06em] text-annotation">
                 {trackLabel}
               </span>
               {isVerified ? (
-                <span className="inline-flex items-center rounded-[2px] border border-ultramarine-light/55 bg-ultramarine-light/15 px-1.5 py-0.5 font-mono text-xs font-medium leading-tight text-ultramarine-light">
+                <span className="inline-flex items-center rounded-[2px] border border-burnt-light/55 bg-burnt-light/15 px-1.5 py-0.5 font-mono text-xs font-medium leading-tight text-burnt-light">
                   {badgeLabel}
                 </span>
               ) : (
@@ -95,26 +95,22 @@ export function TimelineEntryRow({
               )}
             </div>
 
-            <h4 className="mt-2 font-display text-xl font-semibold leading-snug tracking-[-0.015em] text-gallery transition-colors group-hover:text-ultramarine-light sm:text-[1.35rem]">
+            <h4 className="mt-2 font-display text-xl font-semibold leading-snug tracking-[-0.015em] text-ivory transition-colors group-hover:text-burnt-light sm:text-[1.35rem]">
               {entry.organization}
             </h4>
-            <p
-              className={`mt-0.5 text-sm font-medium ${
-                isVerified ? 'text-ultramarine-light' : 'text-brick-light'
-              }`}
-            >
+            <p className="mt-0.5 text-sm font-medium text-burnt-light">
               {displayRole}
             </p>
           </div>
 
           <div className="flex items-center gap-4 sm:shrink-0 sm:pt-1 sm:text-right">
             <div>
-              <p className="font-mono text-xs text-gallery">{entry.period}</p>
+              <p className="font-mono text-xs text-ivory">{entry.period}</p>
               {displayLocation ? (
-                <p className="mt-0.5 text-xs text-mist">{displayLocation}</p>
+                <p className="mt-0.5 text-xs text-annotation">{displayLocation}</p>
               ) : null}
             </div>
-            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-gallery/25 text-gallery transition-colors group-hover:border-ultramarine-light group-hover:text-ultramarine-light">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-stone/30 text-ivory transition-colors group-hover:border-burnt-light group-hover:text-burnt-light">
               <ChevronDown
                 className={`h-4 w-4 transition-transform duration-200 ${
                   expanded ? 'rotate-180' : ''
@@ -139,14 +135,14 @@ export function TimelineEntryRow({
               <div className="lg:col-span-8">
                 <p
                   className={`max-w-[62ch] text-sm leading-relaxed ${
-                    isVerified ? 'text-gallery/90' : 'text-mist'
+                    isVerified ? 'text-ivory/90' : 'text-annotation'
                   }`}
                 >
                   {displaySummary}
                 </p>
 
                 {entry.highlights.length > 0 ? (
-                  <ul className="mt-4 list-disc space-y-2 pl-4 text-sm leading-relaxed text-gallery/90 marker:text-ultramarine-light">
+                  <ul className="mt-4 list-disc space-y-2 pl-4 text-sm leading-relaxed text-ivory/90 marker:text-burnt-light">
                     {entry.highlights.map((item, idx) => (
                       <li key={idx} className="max-w-[62ch]">
                         {item}
@@ -154,7 +150,7 @@ export function TimelineEntryRow({
                     ))}
                   </ul>
                 ) : (
-                  <p className="mt-3 font-mono text-xs text-mist">
+                  <p className="mt-3 font-mono text-xs text-annotation">
                     {isVerified
                       ? 'Subjects and responsibilities awaiting addition.'
                       : 'Detailed responsibilities pending confirmation.'}

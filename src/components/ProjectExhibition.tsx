@@ -70,16 +70,16 @@ export function ProjectExhibition({
   };
 
   const renderExhibitPlate = (project: ProjectItem, index: number) => {
-    // Alternating Swiss exhibition polarity across plates
+    // Alternating Swiss exhibition polarity across plates (Charcoal, not flooded orange)
     const tone: DiagramSurface =
       index % 3 === 1 ? 'ultramarine' : index % 3 === 2 ? 'vellum' : 'light';
     const isUltra = tone === 'ultramarine';
     const isVellum = tone === 'vellum';
     const plateBg = isUltra
-      ? 'bg-ultramarine text-gallery border-ultramarine'
+      ? 'bg-charcoal text-ivory border-charcoal'
       : isVellum
-        ? 'bg-vellum text-carbon rule-light'
-        : 'bg-gallery text-carbon rule-light';
+        ? 'bg-vellum text-charcoal rule-light'
+        : 'bg-ivory text-charcoal rule-light';
 
     const linkedDomains = (project.domainIds ?? [])
       .map((id) => nodes.find((node) => node.id === id))
@@ -100,14 +100,14 @@ export function ProjectExhibition({
             <div className="flex flex-wrap items-center gap-2.5">
               <span
                 className={`font-mono text-xs font-semibold ${
-                  isUltra ? 'text-gallery' : 'text-ultramarine'
+                  isUltra ? 'text-burnt-light' : 'text-burnt-deep'
                 }`}
               >
                 {project.code ?? `EX.0${index + 1}`}
               </span>
               <span
                 className={`font-mono text-xs ${
-                  isUltra ? 'text-gallery/80' : 'text-slate'
+                  isUltra ? 'text-annotation' : 'text-charcoal'
                 }`}
               >
                 {project.category}
@@ -123,8 +123,8 @@ export function ProjectExhibition({
               <span
                 className={`rounded-[2px] border px-1.5 py-0.5 font-mono text-xs font-medium ${
                   isUltra
-                    ? 'border-gallery/60 text-gallery'
-                    : 'border-ultramarine/40 bg-ultramarine/10 text-ultramarine'
+                    ? 'border-burnt-light/55 bg-burnt-light/10 text-burnt-light'
+                    : 'border-burnt/45 bg-burnt-tint/55 text-burnt-deep'
                 }`}
               >
                 Verified
@@ -143,7 +143,7 @@ export function ProjectExhibition({
 
           <p
             className={`mt-4 max-w-[54ch] font-serif text-base leading-relaxed ${
-              isUltra ? 'text-gallery/90' : 'text-slate'
+              isUltra ? 'text-ivory/90' : 'text-charcoal'
             }`}
           >
             {displaySummary}
@@ -180,8 +180,8 @@ export function ProjectExhibition({
               onClick={(event) => onOpenCaseStudy(project.id, event.currentTarget)}
               className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] px-5 py-2.5 text-sm font-medium transition-colors ${
                 isUltra
-                  ? 'bg-gallery text-ultramarine hover:bg-carbon hover:text-gallery focus-visible:outline-gallery'
-                  : 'bg-carbon text-gallery hover:bg-ultramarine'
+                  ? 'bg-burnt text-white hover:bg-burnt-deep hover:text-ivory focus-visible:outline-burnt-light'
+                  : 'bg-charcoal text-ivory hover:bg-burnt hover:text-white'
               }`}
             >
               <span>Inspect specification</span>
@@ -195,8 +195,8 @@ export function ProjectExhibition({
                 rel="noopener noreferrer"
                 className={`inline-flex min-h-[44px] items-center gap-1 rounded-[2px] border px-4 py-2 text-xs font-medium transition-colors ${
                   isUltra
-                    ? 'border-gallery/55 text-gallery hover:bg-gallery/10'
-                    : 'border-carbon/25 text-carbon hover:border-ultramarine hover:text-ultramarine'
+                    ? 'border-stone/45 text-ivory hover:border-burnt-light hover:text-burnt-light'
+                    : 'border-charcoal/30 text-charcoal hover:border-burnt hover:text-burnt-deep'
                 }`}
               >
                 Live demo
@@ -211,8 +211,8 @@ export function ProjectExhibition({
                 rel="noopener noreferrer"
                 className={`inline-flex min-h-[44px] items-center gap-1 rounded-[2px] border px-4 py-2 text-xs font-medium transition-colors ${
                   isUltra
-                    ? 'border-gallery/55 text-gallery hover:bg-gallery/10'
-                    : 'border-carbon/25 text-carbon hover:border-ultramarine hover:text-ultramarine'
+                    ? 'border-stone/45 text-ivory hover:border-burnt-light hover:text-burnt-light'
+                    : 'border-charcoal/30 text-charcoal hover:border-burnt hover:text-burnt-deep'
                 }`}
               >
                 Source
@@ -237,8 +237,8 @@ export function ProjectExhibition({
           <p
             className={`border-t pt-3 font-mono text-xs leading-relaxed ${
               isUltra
-                ? 'border-gallery/20 text-gallery/85'
-                : 'rule-light text-slate'
+                ? 'border-stone/25 text-annotation'
+                : 'rule-light text-charcoal'
             }`}
           >
             {project.year} — {project.problemAndApproach}
@@ -253,20 +253,20 @@ export function ProjectExhibition({
       {/* Band Header + View Mode Toggle */}
       <div className="grid grid-cols-1 gap-8 border-b rule-light pb-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <p className="font-mono text-xs tracking-[0.06em] text-ultramarine">
+          <p className="font-mono text-xs tracking-[0.06em] text-burnt-deep">
             § 06
           </p>
           <h2
             id="projects-heading"
-            className="mt-2 font-display text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-carbon"
+            className="mt-2 font-display text-[clamp(2rem,4.2vw,3.5rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-charcoal"
           >
             Project Exhibition
           </h2>
-          <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-slate">
+          <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-charcoal">
             Resume-backed software exhibits alongside clearly marked{' '}
-            <strong className="text-carbon">Planned / Concept</strong> entries
-            such as <strong className="text-carbon">StudyShelf</strong> and{' '}
-            <strong className="text-carbon">AI Lead Qualification Agent</strong>.
+            <strong className="text-charcoal">Planned / Concept</strong> entries
+            such as <strong className="text-charcoal">StudyShelf</strong> and{' '}
+            <strong className="text-charcoal">AI Lead Qualification Agent</strong>.
           </p>
         </div>
 
@@ -282,8 +282,8 @@ export function ProjectExhibition({
               onClick={() => setViewMode('exhibit')}
               className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.05em] transition-colors ${
                 viewMode === 'exhibit'
-                  ? 'bg-carbon text-gallery'
-                  : 'bg-gallery text-slate hover:text-carbon'
+                  ? 'bg-charcoal text-ivory'
+                  : 'bg-ivory text-charcoal hover:bg-vellum'
               }`}
             >
               <Layers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -295,8 +295,8 @@ export function ProjectExhibition({
               onClick={() => setViewMode('index')}
               className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border-l rule-light px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.05em] transition-colors ${
                 viewMode === 'index'
-                  ? 'bg-carbon text-gallery'
-                  : 'bg-gallery text-slate hover:text-carbon'
+                  ? 'bg-charcoal text-ivory'
+                  : 'bg-ivory text-charcoal hover:bg-vellum'
               }`}
             >
               <LayoutList className="h-3.5 w-3.5" aria-hidden="true" />
@@ -304,7 +304,7 @@ export function ProjectExhibition({
             </button>
           </div>
 
-          <p className="font-mono text-xs text-slate">
+          <p className="font-mono text-xs text-charcoal">
             Total: {counts.projects.verified} built / {counts.projects.draft}{' '}
             planned
           </p>
@@ -328,8 +328,8 @@ export function ProjectExhibition({
                 onClick={() => setCategory(opt)}
                 className={`min-h-[40px] cursor-pointer rounded-[2px] border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-ultramarine bg-ultramarine text-gallery'
-                    : 'rule-light bg-vellum/50 text-carbon hover:border-ultramarine hover:text-ultramarine'
+                    ? 'border-burnt bg-burnt text-white'
+                    : 'rule-light bg-vellum/60 text-charcoal hover:border-burnt hover:text-burnt-deep'
                 }`}
               >
                 {opt}
@@ -343,13 +343,13 @@ export function ProjectExhibition({
             <button
               type="button"
               onClick={onClearFocus}
-              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-brick/45 bg-brick-tint px-3 py-1 font-mono text-xs text-brick transition-colors hover:border-brick"
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-[2px] border border-brick/45 bg-burnt-tint px-3 py-1 font-mono text-xs text-brick transition-colors hover:border-brick"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Clear focus
             </button>
           ) : null}
-          <p aria-live="polite" className="font-mono text-xs text-slate">
+          <p aria-live="polite" className="font-mono text-xs text-charcoal">
             Showing {filteredVerified} built / {filteredDraft} planned
           </p>
         </div>
@@ -358,7 +358,7 @@ export function ProjectExhibition({
       {/* Empty State */}
       {filtered.length === 0 ? (
         <div className="mt-10 border border-dashed rule-light bg-vellum/50 px-6 py-12 text-center">
-          <p className="text-sm text-slate">
+          <p className="text-sm text-charcoal">
             No exhibits match the current category and active focus filter.
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
@@ -368,7 +368,7 @@ export function ProjectExhibition({
                 setCategory('All');
                 onClearFocus();
               }}
-              className="min-h-[44px] cursor-pointer rounded-[2px] border border-carbon/30 bg-gallery px-4 py-2 font-mono text-xs font-medium text-carbon transition-colors hover:border-ultramarine hover:text-ultramarine"
+              className="min-h-[44px] cursor-pointer rounded-[2px] border border-charcoal/30 bg-ivory px-4 py-2 font-mono text-xs font-medium text-charcoal transition-colors hover:border-burnt hover:text-burnt-deep"
             >
               Reset filters
             </button>
@@ -383,7 +383,7 @@ export function ProjectExhibition({
         <div className="mt-8 overflow-x-auto border rule-light">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
-              <tr className="border-b rule-light bg-vellum font-mono text-xs uppercase tracking-[0.06em] text-slate">
+              <tr className="border-b rule-light bg-vellum font-mono text-xs uppercase tracking-[0.06em] text-charcoal">
                 <th className="px-4 py-3 font-medium">ID</th>
                 <th className="px-4 py-3 font-medium">Exhibit</th>
                 <th className="px-4 py-3 font-medium">Category</th>
@@ -392,7 +392,7 @@ export function ProjectExhibition({
                 <th className="px-4 py-3 text-right font-medium">Spec</th>
               </tr>
             </thead>
-            <tbody className="divide-y rule-light bg-gallery text-sm">
+            <tbody className="divide-y rule-light bg-ivory text-sm">
               {filtered.map((project, index) => {
                 const badgeLabel =
                   project.stageLabel ??
@@ -400,27 +400,27 @@ export function ProjectExhibition({
                 return (
                   <tr
                     key={project.id}
-                    className="transition-colors hover:bg-vellum/45"
+                    className="transition-colors hover:bg-vellum/50"
                   >
-                    <td className="px-4 py-4 font-mono text-xs font-semibold text-ultramarine">
+                    <td className="px-4 py-4 font-mono text-xs font-semibold text-burnt-deep">
                       {project.code ?? `EX.0${index + 1}`}
                     </td>
-                    <td className="px-4 py-4 font-display font-semibold text-carbon">
+                    <td className="px-4 py-4 font-display font-semibold text-charcoal">
                       {project.title}
                     </td>
-                    <td className="px-4 py-4 font-mono text-xs text-slate">
+                    <td className="px-4 py-4 font-mono text-xs text-charcoal">
                       {project.category}
                     </td>
                     <td className="px-4 py-4">
                       {project.isPlaceholder ? (
                         <DraftMarker label={badgeLabel} />
                       ) : (
-                        <span className="rounded-[2px] border border-ultramarine/40 bg-ultramarine/10 px-1.5 py-0.5 font-mono text-xs font-medium text-ultramarine">
+                        <span className="rounded-[2px] border border-burnt/45 bg-burnt-tint/55 px-1.5 py-0.5 font-mono text-xs font-medium text-burnt-deep">
                           Verified
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-4 font-mono text-xs text-slate">
+                    <td className="px-4 py-4 font-mono text-xs text-charcoal">
                       {project.year}
                     </td>
                     <td className="px-4 py-4 text-right">
@@ -429,7 +429,7 @@ export function ProjectExhibition({
                         onClick={(event) =>
                           onOpenCaseStudy(project.id, event.currentTarget)
                         }
-                        className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-[2px] border border-carbon/25 px-3 py-1.5 font-mono text-xs font-medium text-carbon transition-colors hover:border-ultramarine hover:text-ultramarine"
+                        className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-[2px] border border-charcoal/30 px-3 py-1.5 font-mono text-xs font-medium text-charcoal transition-colors hover:border-burnt hover:text-burnt-deep"
                       >
                         Inspect
                         <ArrowUpRight

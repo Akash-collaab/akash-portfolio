@@ -46,20 +46,20 @@ export function PublicationsSection({
         {/* Left Swiss index rail */}
         <div className="lg:col-span-3">
           <div className="lg:sticky lg:top-12">
-            <p className="font-mono text-xs tracking-[0.06em] text-ultramarine">
+            <p className="font-mono text-xs tracking-[0.06em] text-burnt-deep">
               § 07
             </p>
             <h2
               id="publications-heading"
-              className="mt-2 font-display text-[clamp(2rem,4vw,3.15rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-carbon"
+              className="mt-2 font-display text-[clamp(2rem,4vw,3.15rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-charcoal"
             >
               Publications
             </h2>
-            <p className="mt-4 max-w-[28ch] text-sm leading-relaxed text-slate">
+            <p className="mt-4 max-w-[28ch] text-sm leading-relaxed text-charcoal">
               Papers, technical notes, and curriculum writing. Only verified
               titles, venues, dates, and DOIs are published as confirmed work.
             </p>
-            <p className="mt-4 font-mono text-xs text-slate">
+            <p className="mt-4 font-mono text-xs text-charcoal">
               {counts.publications.verified} verified
               {counts.publications.draft > 0
                 ? ` / ${counts.publications.draft} draft`
@@ -71,8 +71,8 @@ export function PublicationsSection({
         {/* Main Newsreader bibliography ledger */}
         <div className="lg:col-span-6">
           {visiblePublications.length === 0 ? (
-            <div className="border border-dashed rule-light bg-gallery px-6 py-8">
-              <p className="font-serif text-base italic leading-relaxed text-slate">
+            <div className="border border-dashed rule-light bg-ivory px-6 py-8">
+              <p className="font-serif text-base italic leading-relaxed text-charcoal">
                 No verified publications listed yet.
               </p>
             </div>
@@ -97,8 +97,8 @@ export function PublicationsSection({
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-slate">
-                        <span className="font-medium text-carbon">
+                      <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-charcoal">
+                        <span className="font-semibold text-charcoal">
                           {pub.year}
                         </span>
                         <span>{pub.type}</span>
@@ -106,24 +106,24 @@ export function PublicationsSection({
                       {pub.isPlaceholder && showPlaceholderNotices ? (
                         <DraftMarker label="Draft slot" />
                       ) : !pub.isPlaceholder ? (
-                        <span className="rounded-[2px] border border-ultramarine/40 bg-ultramarine/10 px-1.5 py-0.5 font-mono text-xs font-medium text-ultramarine">
+                        <span className="rounded-[2px] border border-burnt/45 bg-burnt-tint/55 px-1.5 py-0.5 font-mono text-xs font-medium text-burnt-deep">
                           Verified
                         </span>
                       ) : null}
                     </div>
 
-                    <h3 className="mt-3 font-serif text-[1.35rem] font-medium leading-snug text-carbon">
+                    <h3 className="mt-3 font-serif text-[1.35rem] font-medium leading-snug text-charcoal">
                       {pub.title}
                     </h3>
 
-                    <p className="mt-2 font-serif text-sm italic text-slate">
+                    <p className="mt-2 font-serif text-sm italic text-charcoal">
                       {pub.authors}
                     </p>
-                    <p className="mt-0.5 text-sm font-medium text-ultramarine">
+                    <p className="mt-0.5 text-sm font-medium text-burnt-deep">
                       {pub.venue}
                     </p>
 
-                    <p className="mt-3 max-w-[60ch] font-serif text-[0.98rem] leading-relaxed text-slate">
+                    <p className="mt-3 max-w-[60ch] font-serif text-[0.98rem] leading-relaxed text-charcoal">
                       {pub.summary}
                     </p>
 
@@ -133,7 +133,7 @@ export function PublicationsSection({
                           href={safeUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[40px] items-center gap-1 rounded-[2px] border border-carbon/25 bg-gallery px-3.5 py-1.5 text-xs font-medium text-carbon transition-colors hover:border-ultramarine hover:text-ultramarine"
+                          className="inline-flex min-h-[40px] items-center gap-1 rounded-[2px] border border-charcoal/30 bg-ivory px-3.5 py-1.5 text-xs font-medium text-charcoal transition-colors hover:border-burnt hover:text-burnt-deep"
                         >
                           <span>Read publication</span>
                           <ArrowUpRight
