@@ -60,8 +60,10 @@ export function PublicationsSection({
               titles, venues, dates, and DOIs are published as confirmed work.
             </p>
             <p className="mt-4 font-mono text-xs text-slate">
-              {counts.publications.verified} verified /{' '}
-              {counts.publications.draft} draft
+              {counts.publications.verified} verified
+              {counts.publications.draft > 0
+                ? ` / ${counts.publications.draft} draft`
+                : ''}
             </p>
           </div>
         </div>
@@ -139,10 +141,6 @@ export function PublicationsSection({
                             aria-hidden="true"
                           />
                         </a>
-                      ) : showPlaceholderNotices ? (
-                        <span className="font-mono text-xs text-brick">
-                          DOI or URL pending
-                        </span>
                       ) : null}
 
                       {linkedDomains.map((node) => (
@@ -164,10 +162,11 @@ export function PublicationsSection({
 
         {/* Right Tufte editorial note */}
         <div className="lg:col-span-3 lg:pt-2">
-          <MarginNote label="Citation standard" surface="light">
+          <MarginNote label="Publication note" surface="light">
             <p>
-              Entries remain marked as draft until exact title, venue, year,
-              co-authors, and a verified DOI or URL are supplied.
+              Covers system architecture, rule-based call-activity
+              classification, and analytics design from Akash Gupta’s 2026
+              manuscript.
             </p>
           </MarginNote>
         </div>

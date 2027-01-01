@@ -23,7 +23,6 @@ interface ProjectCaseStudyProps {
   projects: ProjectItem[];
   nodes: DomainNode[];
   focus: FocusState;
-  showPlaceholderNotices: boolean;
   onClose: () => void;
   onSelectProject: (projectId: string) => void;
   onSelectDomain: (domainId: DomainId) => void;
@@ -36,7 +35,6 @@ export function ProjectCaseStudy({
   projects,
   nodes,
   focus,
-  showPlaceholderNotices,
   onClose,
   onSelectProject,
   onSelectDomain,
@@ -138,9 +136,14 @@ export function ProjectCaseStudy({
     .filter((node): node is DomainNode => Boolean(node));
   const skillRefs = project.skillRefs ?? [];
 
-  const visibleStack = showPlaceholderNotices
-    ? project.stack
-    : project.stack.filter((item) => !item.startsWith('[Placeholder:'));
+  const visibleStack = project.stack;
+  const displaySummary = project.summary;
+  const displayProblem = project.problem ?? project.summary;
+  const displayObjective =
+    project.objective ?? 'Objective documentation available upon request.';
+  const displayImplementation =
+    project.implementationNote ??
+    'Implementation details documented in project notes.';
 
   return (
     <div
@@ -199,7 +202,7 @@ export function ProjectCaseStudy({
               {project.title}
             </h2>
             <p className="mt-4 max-w-[60ch] font-serif text-lg leading-relaxed text-slate">
-              {project.summary}
+              {displaySummary}
             </p>
           </div>
 
@@ -212,7 +215,7 @@ export function ProjectCaseStudy({
               § 01 Problem
             </h3>
             <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-slate">
-              {project.problem ?? project.summary}
+              {displayProblem}
             </p>
           </section>
 
@@ -225,8 +228,7 @@ export function ProjectCaseStudy({
               § 02 Objective
             </h3>
             <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-slate">
-              {project.objective ??
-                'Objective documentation pending verified scope.'}
+              {displayObjective}
             </p>
           </section>
 
@@ -264,21 +266,18 @@ export function ProjectCaseStudy({
             </h3>
             {visibleStack.length > 0 ? (
               <ul className="mt-3 flex flex-wrap gap-2">
-                {visibleStack.map((tech) => {
-                  const isDraftChip = tech.startsWith('[Placeholder:');
-                  return (
-                    <li
-                      key={tech}
-                      className={`rounded-[2px] border px-2.5 py-1 font-mono text-xs ${
-                        isDraftChip
-                          ? 'border-dashed border-brick/55 bg-brick-tint/65 text-brick'
-                          : 'rule-light bg-vellum text-carbon'
-                      }`}
-                    >
-                      {tech}
-                    </li>
-                  );
-                })}
+                {visibleStack.map((tech) => (
+                  <li
+                    key={tech}
+                    className={`rounded-[2px] border px-2.5 py-1 font-mono text-xs ${
+                      project.isPlaceholder
+                        ? 'border-dashed border-brick/55 bg-brick-tint/65 text-brick'
+                        : 'rule-light bg-vellum text-carbon'
+                    }`}
+                  >
+                    {tech}
+                  </li>
+                ))}
               </ul>
             ) : (
               <p className="mt-2.5 text-sm text-slate">
@@ -296,8 +295,7 @@ export function ProjectCaseStudy({
               § 05 Implementation
             </h3>
             <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-slate">
-              {project.implementationNote ??
-                'Implementation notes pending build completion.'}
+              {displayImplementation}
             </p>
           </section>
 
@@ -342,10 +340,6 @@ export function ProjectCaseStudy({
                   </a>
                 ) : null}
               </div>
-            ) : showPlaceholderNotices ? (
-              <p className="mt-4 font-mono text-xs text-brick">
-                No validated GitHub or live-demo URL published yet.
-              </p>
             ) : null}
 
             {/* Cross-reference chips */}
@@ -377,7 +371,7 @@ export function ProjectCaseStudy({
               </div>
             ) : null}
 
-            {project.marginNote && showPlaceholderNotices ? (
+            {project.marginNote ? (
               <MarginNote label="Status note" className="mt-6">
                 <p>{project.marginNote}</p>
               </MarginNote>

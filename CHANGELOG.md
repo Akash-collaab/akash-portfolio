@@ -1,22 +1,61 @@
 # Changelog — `01-akash-portfolio`
 
-All notable changes to this project are recorded here.
+All notable changes to this project are recorded chronologically.
 
-## [0.1.0] - 2027-01-01
+## [2.0.0] - 2027-01-01 (Stage 8)
 
-### Added
+### Added / Populated
 
-- Scaffolded static React 19 + TypeScript (strict) + Vite + Tailwind CSS v4 project inside `01-akash-portfolio/`.
-- Implemented typed single-source content module `src/data/portfolio.ts` using verified profile facts and clearly marked `[Placeholder: ...]` fields only.
-- Built responsive sections: `Header`, `Hero`, `About`, `ExperienceSection` (Professional & Teaching), `SkillsSection`, `ProjectsSection` (with live category filtering and empty state), `PublicationsSection`, `ContactSection` (clipboard copy and validated `mailto:` draft composer), and `Footer`.
-- Added SEO metadata, Open Graph/Twitter tags, JSON-LD `Person` schema, custom SVG favicon, and `prefers-reduced-motion` / focus-visible accessibility support.
-- Added living project documentation (`README.md`, `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `TASKS.md`, `CHANGELOG.md`).
+- Populated `src/data/portfolio.ts` with verified resume details (`showPlaceholderNotices: false`, `emailIsPlaceholder: false`):
+  - Contact & identity: `Akash Gupta`, `Mumbai, Maharashtra, India`, `akashgupta84957@gmail.com`, `+91 8369311306`, LinkedIn (`https://www.linkedin.com/in/akash-gupta-b419b623a/`), GitHub (`https://github.com/Akash-collaab`).
+  - `About`: M.Sc. CS (`2024–2026`) / B.Sc. CS (`2022–2024`) from `Thakur College of Science & Commerce`.
+  - Engineering experience (`3` verified): `Softtact` (`May 2025 – Jul 2025`), `Equitec` (`Dec 2023 – Mar 2024`, resume dates; notes earlier handover discrepancy `Dec 2024 – Mar 2025`), `SDAC Infotech` (`Apr 2023 – May 2023`).
+  - Teaching experience (`4` verified): `Thakur College of Science & Commerce` Assistant Professor (`Jun 2026 – Present`; `13 June 2026` start date in margin note), `The New Sarwajanik Education Society Junior College` (`Dec 2025 – Mar 2026`), `Anandibai College` (`Aug 2025 – Nov 2025`), `Thakur College of Science & Commerce` Visiting Lecturer (`Jul 2025 – Dec 2025`).
+  - Skills: `23` confirmed (`T.01`, including resume certifications) and `3` active AI focus areas (`T.02`); zero `confirm-required` or `placeholder` slots.
+  - Projects: `3` verified (`EX.01 Call Logger Android App`, `EX.02 MERN Blog App`, `EX.03 CRUD with Dapper`) and `2` `Planned / Concept` (`EX.04 StudyShelf`, `EX.05 AI Lead Qualification Agent`).
+  - Publications: `1` verified (`Design and Implementation of an Intelligent Android-Based Call Logging and Analytics System`, `2026`).
+- Updated `index.html` metadata and JSON-LD `Person` (`email`, `telephone`, `PostalAddress`, `affiliation`, `alumniOf`, `sameAs` LinkedIn & GitHub, verified `knowsAbout` excluding AI Agents/Automation/AI Application Development).
+- Added clickable `tel:` phone link in `ContactSection.tsx` and validated LinkedIn/GitHub links in `Footer.tsx`.
 
-### Fixed
+### Changed / Cleaned Up
 
-- Added `src/vite-env.d.ts` (`/// <reference types="vite/client" />`) to resolve `TS2882` side-effect CSS import checking under `noUncheckedSideEffectImports`.
-- Improved `Header` scroll-spy logic to highlight `Contact` reliably near the bottom of the page and clear active highlight at the top hero.
+- Removed 7 unused superseded `v0.1.0` component files: `Header.tsx`, `src/components/DraftMarker.tsx`, `About.tsx`, `ExperienceSection.tsx`, `SkillsSection.tsx`, `ProjectsSection.tsx`, and `SectionLayout.tsx`.
+- Migrated last legacy CSS alias usages (`bg-paper`, `text-ink` in `App.tsx`; `bg-surface` in `ContactSection.tsx`) and removed all 12 retired `v0.1.0` color aliases from `src/index.css`.
+- Eliminated all `[Placeholder:`, `example.com`, `your-handle`, `your-profile`, `DOI or URL pending`, `Replace email`, and dev-note copy from `src/` (including comments) and `index.html`.
+- Synced `README.md`, `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `TASKS.md`, and `CHANGELOG.md`.
 
 ### Verified
 
-- `typecheck`, `lint`, and `build` passed with zero errors; `vite preview` served HTML, SVG favicon, CSS, and JS with `200 OK`. Live browser QA pending Chrome remote debugging.
+- `typecheck`, `lint`, `build`, `crossRef.ts` / `url.ts` / JSON-LD assertions, SSR leakage audits (`showPlaceholderNotices: false` & `true`), and zero-match grep across `src/` & `index.html` all passed. Manual visual browser QA remains pending.
+
+## [0.7.0] - 2027-01-01 (`f0e20cb`)
+
+- Redesigned `PublicationsSection` (Drafting Vellum, `Newsreader`, DOI/URL safety gating), `ContactSection` (Ultramarine closing band, Gallery White inset form, placeholder email guard, error-clear on edit), and `Footer` (Carbon-Ink colophon with `Akash Gupta · Mumbai, India`).
+
+## [0.6.0] - 2027-01-01 (`af091a7`)
+
+- Added `ArchitectureDiagram` (compact SVG + expanded interactive flow with conceptual tags), `ProjectCaseStudy` (accessible focus-trapped RFC drawer with `Escape`/Arrow keyboard nav and `isSafeExternalUrl` link gating), and `ProjectExhibition` (alternating exhibition plates ↔ `Spec Index` table).
+
+## [0.5.0] - 2027-01-01 (`88ee510`)
+
+- Added Carbon-Ink `ExperienceTimeline` + `TimelineEntryRow` (dual-track `Both | Engineering | Education`, persistent `#teaching` anchor) and Drafting Vellum 4-tier `SkillsMatrix`.
+- Added `getSectionCounts()` in `src/lib/crossRef.ts` and switched `App.tsx` nav counts to it.
+
+## [0.4.0] - 2027-01-01 (`43f7154`)
+
+- Added `AboutSection` (Gallery White editorial thesis + inline cross-refs + `MarginNote`) and `SystemMapSection` (Drafting Vellum expanded `DomainGraph` with 4-state live readout including `SKILL REF`).
+- Registered `#system-map` in `SpineNav` / `PosterMenuOverlay`.
+
+## [0.3.0] - 2027-01-01 (`49ac0dc`)
+
+- Implemented morphing `50/50` Ultramarine × Gallery White `Hero`, decorative print-plate `HeroArtwork`, reusable accessible `DomainGraph`, and `DisciplineSelector`.
+
+## [0.2.0] - 2027-01-01 (`6c395eb`)
+
+- Added `SpineNav` (48px desktop vertical spine + mobile bottom bar + deterministic `rAF` scroll spy), `PosterMenuOverlay` (`Ctrl/Cmd+K` / `/`, focus trap, arrow navigation), and primitives (`BandShell`, `DraftMarker`, `MarginNote`, `CrossRefChip`).
+- Fixed invalid `border-line-light` / `border-line-dark` classes in `MarginNote.tsx`.
+
+## [0.1.0-stage1] - 2027-01-01 (`c3e30db`)
+
+- Preserved verified `v0.1.0` backup under `_backups/v0.1.0/` and initialized Git inside `01-akash-portfolio/`.
+- Added Digital Identity 2.0 tokens, variable fonts (`Archivo`, `Newsreader`, `JetBrains Mono`), `src/lib/url.ts`, `src/lib/crossRef.ts` (`verified`/`draft` count separation), honest 4-tier skill classification, and aligned `index.html` JSON-LD `knowsAbout`.

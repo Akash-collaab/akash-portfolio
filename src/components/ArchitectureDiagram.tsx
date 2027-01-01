@@ -76,10 +76,10 @@ export function ArchitectureDiagram({
 
   const markerSurface = surface === 'ultramarine' ? 'ultramarine' : 'light';
   const conceptualTag =
-    stageLabel === 'Planned (conceptual)'
-      ? 'Conceptual — planned / unbuilt'
+    stageLabel === 'Planned / Concept'
+      ? 'Planned / Concept — unbuilt'
       : isConceptual
-        ? 'Conceptual schematic — draft'
+        ? 'Conceptual schematic'
         : null;
 
   // Compact horizontal SVG schematic coordinates

@@ -1,14 +1,15 @@
-# Akash Gupta — Professional Portfolio
+# Akash Gupta — Digital Identity 2.0
 
-Static, responsive personal portfolio presenting Akash Gupta as a **Computer Science Educator**, **Software Developer**, and **AI Application Builder**.
+Static, responsive personal portfolio built around a **Swiss Exhibition Poster × Computational Notebook** art direction (International Ultramarine `#0A2CEB`, Stark Gallery White `#FAFAFA`, Drafting Vellum `#E9EDF2`, Deep Carbon-Ink `#0D1021`, Oxide Brick `#A63A2B`).
 
 ## Stack
 
 - **Framework:** React 19 + TypeScript (strict)
-- **Bundler / Dev Server:** Vite
+- **Bundler / Dev Server:** Vite `8.4.6`
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Icons:** `lucide-react`
-- **Linting:** ESLint (flat config, TypeScript ESLint, React Hooks & Refresh rules)
+- **Typography:** Variable Google Fonts — `Archivo` (`wdth,wght`), `Newsreader` (`opsz,wght`), `JetBrains Mono`
+- **Linting:** ESLint 10 flat config (`typescript-eslint`, React Hooks & Refresh rules)
 - **Backend / Database / Auth:** None (strictly static output in `dist/`)
 
 ## Prerequisites
@@ -22,7 +23,7 @@ Static, responsive personal portfolio presenting Akash Gupta as a **Computer Sci
 Run from `01-akash-portfolio/`:
 
 ```powershell
-# Install dependencies (from lockfile after initial setup)
+# Install locked dependencies
 npm.cmd ci
 
 # Start local development server
@@ -41,26 +42,34 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-## Replacing Placeholder Content
+## Content & Evidence Integrity
 
-All portfolio copy, dates, employers, courses, skills, projects, publications, and links live in a single typed file:
+All portfolio content lives in a single typed module: `src/data/portfolio.ts` (`meta.showPlaceholderNotices: false`, `emailIsPlaceholder: false`).
 
-- `src/data/portfolio.ts`
+- **Verified identity & links:** `Akash Gupta` · `Mumbai, Maharashtra, India` · `+91 8369311306` · `akashgupta84957@gmail.com` · LinkedIn (`https://www.linkedin.com/in/akash-gupta-b419b623a/`) · GitHub (`https://github.com/Akash-collaab`). External URLs are validated through `isSafeExternalUrl()` and included in `index.html` JSON-LD `sameAs`.
+- **Verified experience (`3` engineering + `4` teaching):**
+  - Engineering: `Softtact` (`May 2025 – Jul 2025`), `Equitec` (`Dec 2023 – Mar 2024`, resume dates; earlier handover notes cited approx. `Dec 2024 – Mar 2025`), `SDAC Infotech` (`Apr 2023 – May 2023`).
+  - Teaching: `Assistant Professor` at `Thakur College of Science & Commerce` (`Jun 2026 – Present`; start date `13 June 2026` in handover notes), `The New Sarwajanik Education Society Junior College` (`Dec 2025 – Mar 2026`), `Anandibai College` (`Aug 2025 – Nov 2025`), and Visiting Lecturer at `Thakur College of Science & Commerce` (`Jul 2025 – Dec 2025`).
+- **Skills (`23` confirmed + `3` active focus areas):**
+  - `T.01` Confirmed Experience (`23`): full-stack, .NET, Java/JSP, MERN, database, Android, Git, teaching, and resume certifications (`JS Full Stack Developer — SDAC Infotech`, `JavaScript / HTML / CSS — Codecademy`).
+  - `T.02` Active Focus & Tool Usage (`3`): `AI-Assisted Development Tools`, `AI Agents`, and `Automation Engineering`—explicitly kept separate from commercial AI engineering claims and excluded from JSON-LD `knowsAbout`.
+- **Projects (`3` verified + `2` Planned / Concept):**
+  - Verified: `Call Logger Android App` (`EX.01`), `MERN Blog App` (`EX.02`), `CRUD with Dapper` (`EX.03`).
+  - `Planned / Concept`: `StudyShelf` (`EX.04`) and `AI Lead Qualification Agent` (`EX.05`), clearly marked conceptual with zero fake demo/repo URLs.
+- **Publications (`1` verified):** `Design and Implementation of an Intelligent Android-Based Call Logging and Analytics System` (`2026`, Research Paper).
 
-No fabricated employers, dates, metrics, degrees, publications, or testimonials are included. Every unpopulated field is marked with `isPlaceholder: true` (rendered with an amber `Placeholder` pill).
+Optional pre-deploy enhancements:
 
-Before publishing:
+1. Reconcile the `Equitec` date discrepancy (`Dec 2023 – Mar 2024` resume vs. `Dec 2024 – Mar 2025` handover notes) if needed.
+2. Add verified `repoUrl` / `liveUrl` links for projects and a DOI/URL for the 2026 paper as published.
+3. Optionally place a CV PDF under `public/` and set `profile.resumeUrl`.
+4. Add production `og:url`, `og:image`, `twitter:image`, `apple-touch-icon`, and `<link rel="canonical">` to `index.html` once hosted on a live domain.
 
-1. Replace every `[Placeholder: ...]` entry in `src/data/portfolio.ts`.
-2. Add a real email address, profile URLs, project links, and publication DOIs/URLs (and remove unused sample rows).
-3. Optionally place a CV PDF under `public/` and set `profile.resumeUrl` (e.g. `'/Akash-Gupta-CV.pdf'`).
-4. Set `meta.showPlaceholderNotices: false` in `src/data/portfolio.ts`.
-5. Update `index.html` with your production `og:url`, `og:image`, `<link rel="canonical">`, and `sameAs` entries inside the JSON-LD `Person` block.
+## Local Backup & Git Hygiene
 
-## Environment Variables
-
-None required. The contact composer builds a validated client-side `mailto:` draft—no server endpoint, API key, or third-party form backend is used.
+- A complete snapshot of the original `v0.1.0` build (excluding `node_modules/`) is preserved at `_backups/v0.1.0/` and ignored by both `.gitignore` and `eslint.config.js`.
+- No environment variables or secrets are required.
 
 ## Deployment
 
-Build with `npm.cmd run build` and deploy the static `dist/` directory to any static host (Vercel, Netlify, Cloudflare Pages, or GitHub Pages). Ensure HTML responses are served with standard security headers (e.g., `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and a Content Security Policy allowing Google Fonts if retained).
+Run `npm.cmd run build` and deploy `dist/` to any static host (Vercel, Netlify, Cloudflare Pages, or GitHub Pages). Configure standard static security headers (`X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and a Content Security Policy permitting Google Fonts if retained).

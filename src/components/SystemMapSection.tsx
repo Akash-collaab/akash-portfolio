@@ -22,7 +22,6 @@ import { DomainGraph } from './DomainGraph';
 interface SystemMapSectionProps {
   content: PortfolioContent;
   focus: FocusState;
-  showPlaceholderNotices: boolean;
   onSelectDomain: (id: DomainId | null) => void;
   onSelectEdge: (id: EdgeId | null) => void;
   onSelectSkill: (skillLabel: string) => void;
@@ -32,7 +31,6 @@ interface SystemMapSectionProps {
 export function SystemMapSection({
   content,
   focus,
-  showPlaceholderNotices,
   onSelectDomain,
   onSelectEdge,
   onSelectSkill,
@@ -72,9 +70,6 @@ export function SystemMapSection({
   const focusAreaTotal = allSkills.filter(
     (s) => s.verification === 'focus-area',
   ).length;
-  const confirmPendingTotal = allSkills.filter(
-    (s) => s.verification === 'confirm-required',
-  ).length;
   const verifiedRecordsTotal =
     content.professionalExperience.filter((e) => !e.isPlaceholder).length +
     content.teachingExperience.filter((e) => !e.isPlaceholder).length +
@@ -101,8 +96,8 @@ export function SystemMapSection({
           </h2>
           <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-slate">
             Explore how Computer Science Education, Software Engineering, and
-            active Applied AI exploration intersect—with verified evidence kept
-            strictly separate from draft records.
+            active Applied AI exploration intersect across verified roles,
+            projects, and planned concepts.
           </p>
         </div>
 
@@ -195,7 +190,7 @@ export function SystemMapSection({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Draft records</dt>
+                  <dt className="text-slate">Planned / Concept</dt>
                   <dd className="mt-0.5 text-lg font-semibold text-brick">
                     {nodeCounts.experience.draft +
                       nodeCounts.teaching.draft +
@@ -235,11 +230,9 @@ export function SystemMapSection({
                 </a>
               </div>
 
-              {showPlaceholderNotices ? (
-                <MarginNote label="Evidence note" className="mt-6">
-                  <p>{activeNode.marginNote}</p>
-                </MarginNote>
-              ) : null}
+              <MarginNote label="Scope note" className="mt-6">
+                <p>{activeNode.marginNote}</p>
+              </MarginNote>
             </div>
           ) : activeIntersection && edgeCounts ? (
             <div>
@@ -283,7 +276,7 @@ export function SystemMapSection({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Draft records</dt>
+                  <dt className="text-slate">Planned / Concept</dt>
                   <dd className="mt-0.5 text-lg font-semibold text-brick">
                     {edgeCounts.experience.draft +
                       edgeCounts.teaching.draft +
@@ -406,12 +399,11 @@ export function SystemMapSection({
                 Evidence Baseline
               </p>
               <h3 className="mt-3 font-display text-2xl font-semibold tracking-[-0.02em] text-carbon">
-                Verified facts vs. active drafts
+                Verified record &amp; active focus
               </h3>
               <p className="mt-3 font-serif text-base leading-relaxed text-slate">
-                Every count below derives directly from the portfolio data
-                module. Draft placeholders are never counted as verified
-                experience, projects, or publications.
+                Every count below derives directly from verified resume entries.
+                Planned concepts stay strictly separated from shipped work.
               </p>
 
               <dl className="mt-6 grid grid-cols-2 gap-4 border-y rule-light py-5 font-mono text-xs">
@@ -428,19 +420,15 @@ export function SystemMapSection({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Confirm pending</dt>
-                  <dd className="mt-1 text-2xl font-semibold text-brick">
-                    {confirmPendingTotal}
+                  <dt className="text-slate">Verified entries</dt>
+                  <dd className="mt-1 text-2xl font-semibold text-carbon">
+                    {verifiedRecordsTotal}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate">Verified / Draft items</dt>
-                  <dd className="mt-1 text-2xl font-semibold text-carbon">
-                    {verifiedRecordsTotal}
-                    <span className="text-sm font-normal text-slate">
-                      {' '}
-                      / {draftRecordsTotal}
-                    </span>
+                  <dt className="text-slate">Planned / Concept</dt>
+                  <dd className="mt-1 text-2xl font-semibold text-brick">
+                    {draftRecordsTotal}
                   </dd>
                 </div>
               </dl>

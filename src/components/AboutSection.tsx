@@ -104,7 +104,10 @@ export function AboutSection({
 
           {/* Structured metadata strip */}
           <dl className="mt-10 grid grid-cols-1 gap-x-8 gap-y-6 border-t rule-light pt-8 sm:grid-cols-2">
-            {about.backgroundDetails.map((detail) => (
+            {(showPlaceholderNotices
+              ? about.backgroundDetails
+              : about.backgroundDetails.filter((detail) => !detail.isPlaceholder)
+            ).map((detail) => (
               <div key={detail.label}>
                 <dt className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.04em] text-carbon">
                   <span>{detail.label}</span>
@@ -122,18 +125,12 @@ export function AboutSection({
 
         {/* Right Tufte margin column */}
         <div className="lg:col-span-3 lg:pt-2">
-          {about.marginNote && showPlaceholderNotices ? (
-            <MarginNote label="Editorial note" surface="light">
-              <p>{about.marginNote}</p>
-            </MarginNote>
-          ) : (
-            <MarginNote label="Baseline" surface="light">
-              <p>
-                Verified technical stack and active AI learning goals are kept
-                explicitly separate across the portfolio.
-              </p>
-            </MarginNote>
-          )}
+          <MarginNote label="Profile scope" surface="light">
+            <p>
+              {about.marginNote ??
+                'Verified academic appointments, software roles, projects, and publication details.'}
+            </p>
+          </MarginNote>
         </div>
       </div>
     </BandShell>

@@ -15,9 +15,9 @@ import { SpineNav } from './components/SpineNav';
 import type { NavSectionItem } from './components/PosterMenuOverlay';
 
 function formatCountLabel(verified: number, draft: number): string {
-  if (verified > 0 && draft > 0) return `${verified} verified / ${draft} draft`;
+  if (verified > 0 && draft > 0) return `${verified} built / ${draft} planned`;
   if (verified > 0) return `${verified} verified`;
-  if (draft > 0) return `${draft} draft`;
+  if (draft > 0) return `${draft} planned`;
   return '0 entries';
 }
 
@@ -179,7 +179,7 @@ export default function App() {
   const focusLabel = useMemo(() => formatFocusLabel(focus), [focus]);
 
   return (
-    <div className="min-h-screen bg-paper pb-14 text-ink lg:pb-0 lg:pl-12">
+    <div className="min-h-screen bg-gallery pb-14 text-carbon lg:pb-0 lg:pl-12">
       <SpineNav
         items={navItems}
         menuOpen={menuOpen}
@@ -207,7 +207,6 @@ export default function App() {
         <SystemMapSection
           content={portfolioContent}
           focus={focus}
-          showPlaceholderNotices={notices}
           onSelectDomain={handleApplyDomainFocus}
           onSelectEdge={handleApplyEdgeFocus}
           onSelectSkill={handleApplySkillFocus}
@@ -234,7 +233,6 @@ export default function App() {
         <ProjectExhibition
           content={portfolioContent}
           focus={focus}
-          showPlaceholderNotices={notices}
           onOpenCaseStudy={handleOpenCaseStudy}
           onSelectDomain={handleApplyDomainFocus}
           onSelectSkill={handleApplySkillFocus}
@@ -258,6 +256,7 @@ export default function App() {
       <Footer
         name={profile.fullName}
         location={profile.location}
+        links={portfolioContent.contact.links}
         meta={meta}
       />
 
@@ -266,7 +265,6 @@ export default function App() {
         projects={portfolioContent.projects}
         nodes={portfolioContent.domainNodes ?? []}
         focus={focus}
-        showPlaceholderNotices={notices}
         onClose={handleCloseCaseStudy}
         onSelectProject={setSelectedProjectId}
         onSelectDomain={handleApplyDomainFocus}

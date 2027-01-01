@@ -188,12 +188,14 @@ export function SkillsMatrix({
                 {counts.skills.focusArea}
               </dd>
             </div>
-            <div>
-              <dt className="inline text-slate">Pending: </dt>
-              <dd className="inline font-semibold text-brick">
-                {counts.skills.confirmRequired}
-              </dd>
-            </div>
+            {counts.skills.confirmRequired > 0 ? (
+              <div>
+                <dt className="inline text-slate">Pending: </dt>
+                <dd className="inline font-semibold text-brick">
+                  {counts.skills.confirmRequired}
+                </dd>
+              </div>
+            ) : null}
           </dl>
 
           {focusActive ? (

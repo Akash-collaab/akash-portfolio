@@ -93,14 +93,19 @@ export function DisciplineSelector({
                   </dd>
                 </div>
               ) : null}
-              <div>
-                <dt className="inline text-slate">Draft records: </dt>
-                <dd className="inline font-medium text-carbon">
-                  {counts.experience.draft +
-                    counts.teaching.draft +
-                    counts.projects.draft}
-                </dd>
-              </div>
+              {counts.experience.draft +
+                counts.teaching.draft +
+                counts.projects.draft >
+              0 ? (
+                <div>
+                  <dt className="inline text-slate">Planned / Concept: </dt>
+                  <dd className="inline font-medium text-carbon">
+                    {counts.experience.draft +
+                      counts.teaching.draft +
+                      counts.projects.draft}
+                  </dd>
+                </div>
+              ) : null}
             </dl>
 
             <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -129,8 +134,8 @@ export function DisciplineSelector({
               Click <span className="font-mono text-carbon">ED.01</span>,{' '}
               <span className="font-mono text-carbon">SE.02</span>, or{' '}
               <span className="font-mono text-carbon">AI.03</span> to shift the
-              exhibition split, inspect connected domains, and separate verified
-              experience from draft placeholders.
+              exhibition split, inspect connected domains, and trace verified
+              roles, projects, and active AI exploration.
             </p>
           </div>
         )}

@@ -42,6 +42,9 @@ export function TimelineEntryRow({
   const isVerified = !entry.isPlaceholder;
   const badgeLabel =
     entry.verificationLabel ?? (isVerified ? 'Verified' : 'Draft');
+  const displayRole = entry.role;
+  const displayLocation = entry.location;
+  const displaySummary = entry.summary;
   const linkedDomains = (entry.domainIds ?? [])
     .map((id) => nodes.find((node) => node.id === id))
     .filter((node): node is DomainNode => Boolean(node));
@@ -100,14 +103,16 @@ export function TimelineEntryRow({
                 isVerified ? 'text-ultramarine-light' : 'text-brick-light'
               }`}
             >
-              {entry.role}
+              {displayRole}
             </p>
           </div>
 
           <div className="flex items-center gap-4 sm:shrink-0 sm:pt-1 sm:text-right">
             <div>
               <p className="font-mono text-xs text-gallery">{entry.period}</p>
-              <p className="mt-0.5 text-xs text-mist">{entry.location}</p>
+              {displayLocation ? (
+                <p className="mt-0.5 text-xs text-mist">{displayLocation}</p>
+              ) : null}
             </div>
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-gallery/25 text-gallery transition-colors group-hover:border-ultramarine-light group-hover:text-ultramarine-light">
               <ChevronDown
@@ -137,7 +142,7 @@ export function TimelineEntryRow({
                     isVerified ? 'text-gallery/90' : 'text-mist'
                   }`}
                 >
-                  {entry.summary}
+                  {displaySummary}
                 </p>
 
                 {entry.highlights.length > 0 ? (

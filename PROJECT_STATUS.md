@@ -2,40 +2,54 @@
 
 ## Current Milestone
 
-**Milestone 1: Initial static portfolio implementation (`v0.1.0`) — built and statically verified (browser visual QA pending).**
+**Digital Identity 2.0 — Stages 1–8 complete with verified resume data, LinkedIn/GitHub/contact links, zero-placeholder cleanup, static/SSR/preview audits passed (live visual browser QA pending).**
 
-## Implemented Features
+## Completed Stages & Commits (`main`)
 
-- Sticky navigation bar with active-section tracking (`IntersectionObserver`), skip-to-content link, and accessible mobile menu drawer (Escape close + ARIA state).
-- Hero section presenting Akash Gupta across Computer Science Education, Software Development, and AI Application Building, plus quick discipline links.
-- About section with editorial statement, background paragraphs, and structured metadata ledger.
-- Reusable `ExperienceSection` component rendering **Professional Experience** (`#experience`) and **Teaching Experience** (`#teaching`).
-- Grouped **Technical Skills** matrix without artificial progress bars.
-- Interactive **Selected Projects** section with category filters (`All`, `Software`, `AI Apps`, `Teaching`), live count (`aria-live="polite"`), and empty-state recovery.
-- Academic **Publications** bibliography ledger with empty-state support.
-- **Contact** section with direct email link, clipboard copy button (with error fallback and live announcement), profile link list, and client-side validated `mailto:` inquiry draft composer.
-- SEO metadata (`title`, `description`, Open Graph, Twitter Card, JSON-LD `Person` schema using verified facts only) and custom SVG favicon.
-- Visual placeholder system (`DraftMarker` + `meta.showPlaceholderNotices`) preventing accidental publication of draft text.
+| Stage | Commit | Summary |
+| :--- | :--- | :--- |
+| Stage 1 | `c3e30db` | Baseline `v0.1.0` + Stage 1 design tokens, variable fonts, `url.ts`, `crossRef.ts`, honest AI/evidence schema corrections |
+| Stage 2 | `6c395eb` | `SpineNav`, `PosterMenuOverlay` (`Ctrl/Cmd+K`, `/`), primitives (`BandShell`, `DraftMarker`, `MarginNote`, `CrossRefChip`) |
+| Stage 3 | `49ac0dc` | Morphing 50/50 split `Hero`, `HeroArtwork`, `DomainGraph`, `DisciplineSelector` |
+| Stage 4 | `43f7154` | `AboutSection`, `SystemMapSection` (expanded `DomainGraph`), `#system-map` registered in `SpineNav` |
+| Stage 5 | `88ee510` | Carbon-Ink `ExperienceTimeline` + `TimelineEntryRow`, Vellum 4-tier `SkillsMatrix` |
+| Stage 6 | `af091a7` | `ProjectExhibition` (`Exhibit View` ↔ `Spec Index`), `ArchitectureDiagram`, `ProjectCaseStudy` RFC drawer |
+| Stage 7 | `f0e20cb` | Vellum `Newsreader` `PublicationsSection`, Ultramarine `ContactSection`, Carbon-Ink `Footer` |
+| Stage 8 | *pending commit* | Populated real resume data, LinkedIn/GitHub/email/phone, 2026 publication, removed 7 superseded `v0.1.0` components & 12 legacy CSS aliases, eliminated all placeholder text across `src/` & `dist/`, synced living docs, passed SSR/preview QA |
 
-## Known Issues / Pending User Input
+## Verified Data & Counts (`src/lib/crossRef.ts`)
 
-- All personal dates, employers, institutions, courses, degree details, email address, social/scholar URLs, project descriptions/links, and publication citations remain `[Placeholder: ...]` entries in `src/data/portfolio.ts`.
-- Production domain (`og:url`, `canonical`), OG social preview image, and optional CV PDF are pending.
-- Git repository not initialized / no commit made because global `user.name` and `user.email` are unset.
+- **Engineering Experience:** `3` verified (`Softtact`, `Equitec`, `SDAC Infotech`), `0` draft.
+- **Teaching Experience:** `4` verified (`Thakur College AP`, `The New Sarwajanik Education Society Junior College`, `Anandibai College`, `Thakur College Visiting`), `0` draft.
+- **Skills:** `23` confirmed (`T.01`), `3` active focus areas (`T.02`: AI-Assisted Development Tools, AI Agents, Automation Engineering), `0` confirm-required, `0` placeholder.
+- **Projects:** `3` verified (`EX.01 Call Logger Android App`, `EX.02 MERN Blog App`, `EX.03 CRUD with Dapper`), `2` `Planned / Concept` (`EX.04 StudyShelf`, `EX.05 AI Lead Qualification Agent`).
+- **Publications:** `1` verified (`Design and Implementation of an Intelligent Android-Based Call Logging and Analytics System`, `2026`), `0` draft.
+- **Contact & Profiles:** `akashgupta84957@gmail.com` (`mailto:`), `+91 8369311306` (`tel:`), `Mumbai, Maharashtra, India`, LinkedIn & GitHub validated by `isSafeExternalUrl()` and wired into `ContactSection`, `Footer`, and `index.html` JSON-LD `sameAs`.
 
-## Verification Status
+## Known Date Discrepancies
 
-- `npm.cmd run typecheck` (`tsc -b --noEmit`): **Passed (exit 0)**
-- `npm.cmd run lint` (`eslint .`): **Passed (exit 0, zero warnings)**
-- `npm.cmd run build` (`tsc -b && vite build`): **Passed (exit 0, 1.62s)**
-  - `dist/index.html`: `2.90 kB` (gzip `1.09 kB`)
-  - `dist/assets/index-CdCnnoVy.css`: `22.95 kB` (gzip `5.28 kB`)
-  - `dist/assets/index-Be_9qpsb.js`: `258.28 kB` (gzip `79.70 kB`)
-  - `dist/favicon.svg`: `351 B`
-- Preview server HTTP check (`vite preview` probed in-process via Node `http.get`): **Passed (`200 OK` on `/`, `/favicon.svg`, CSS, and JS bundles with expected MIME types)**
-- Dev server: Running at `http://127.0.0.1:5173/` (`vite v8.4.6`, ready in `403 ms`).
-- **Not yet verified:** Automated browser visual/interaction QA (desktop + mobile screenshots, live filter clicks, mobile drawer, clipboard copy, contact validation, console logs) was blocked because Google Chrome is not running with remote debugging enabled (`C:\Users\akash\AppData\Local\Google\Chrome\User Data\DevToolsActivePort` missing).
+- **Equitec (`prof-equitec`):** Uses resume dates **`Dec 2023 – Mar 2024`** (earlier handover notes cited approx. `Dec 2024 – Mar 2025`; noted in entry margin note).
+- **Thakur College Assistant Professor (`teach-thakur-ap`):** Displays resume period **`Jun 2026 – Present`**; exact start date **`13 June 2026`** from handover notes preserved in entry margin note.
+
+## Verified Checks
+
+- `npm.cmd run typecheck` (`tsc -b --noEmit`): PASS (exit `0`).
+- `npm.cmd run lint` (`eslint .`): PASS (exit `0`).
+- `npm.cmd run build` (`tsc -b && vite build`): PASS (`dist/index.html` `3.81 kB`, CSS `43.02 kB`, JS `352.68 kB`).
+- Source grep across `src/` & `index.html` (`[Placeholder:`, `example.com`, `your-handle`, `your-profile`, `DOI or URL pending`, `Replace email`, `External links appear only when`, `portfolio.ts`): **ZERO MATCHES**.
+- SSR render audit (`showPlaceholderNotices: false` and `true`): PASS (`155,136` / `155,141` bytes), zero leakage, all verified links/records present, `T.01` excludes AI focus-area skills.
+- `vite preview` HTTP probe (`127.0.0.1:4179`): PASS (`/` `200`, `/favicon.svg` `200`, CSS `200`, JS `200`, emitted utility tokens present, zero leaked placeholders, all verified strings present).
+- Backup `_backups/v0.1.0/` exists untouched and `.gitignore` excludes `_backups/`, `node_modules/`, and `dist/`.
+
+## Not Yet Verified (Manual Browser QA Pending)
+
+Automated Chrome verification remains blocked because Chrome remote debugging (`DevToolsActivePort`) is inactive on this machine. Visual/interaction browser QA has **not** been marked complete:
+
+- Desktop `1440×900` & `1280×720`: split hero morph, spine text rotation, Tufte margin notes, full-bleed Ultramarine poster menu, alternating exhibit plates, RFC drawer slide/focus trap.
+- Laptop `1024×768`: `AKASH GUPTA` horizontal fit when `SE.02` expands left split to `58%` (`wdth: 118`).
+- Mobile `320×640` & `390×844` + Tablet `768×1024`: horizontal overflow check, bottom bar clearance over Footer, `DomainGraph` 3-col tap grid, `ArchitectureDiagram` vertical stack, `<details>` margin notes, full-screen RFC drawer, Copy button tap target, `break-all` email.
+- Console/network errors, Google Fonts loading, `prefers-reduced-motion` emulation, and print preview.
 
 ## Immediate Next Step
 
-Inspect the live app at `http://127.0.0.1:5173/` across desktop and mobile viewports, supply verified content to replace `[Placeholder: ...]` entries in `src/data/portfolio.ts`, and configure Git `user.name` / `user.email` before initializing/committing the milestone.
+Complete manual visual browser QA across `1440px`, `1024px`, `768px`, and `320px–390px` at `http://127.0.0.1:5173/`, confirm the `Equitec` dates if needed, and optionally add live/repo URLs, publication DOI/URL, CV PDF, and production OG/canonical URLs before deployment.

@@ -46,8 +46,11 @@ export function ExperienceTimeline({
   const showEngineering = trackFilter === 'both' || trackFilter === 'engineering';
   const showEducation = trackFilter === 'both' || trackFilter === 'education';
 
-  const engRows = showEngineering ? content.professionalExperience : [];
-  const eduRows = showEducation ? content.teachingExperience : [];
+  const visibleEngineering = content.professionalExperience;
+  const visibleTeaching = content.teachingExperience;
+
+  const engRows = showEngineering ? visibleEngineering : [];
+  const eduRows = showEducation ? visibleTeaching : [];
 
   const visibleVerified =
     engRows.filter((e) => !e.isPlaceholder).length +
@@ -75,9 +78,9 @@ export function ExperienceTimeline({
             Experience &amp; Teaching
           </h2>
           <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-mist">
-            Verified appointments and records awaiting confirmation are
-            explicitly separated. Expand any row to inspect details and linked
-            disciplines.
+            Software engineering roles and Computer Science teaching
+            appointments across junior-college, undergraduate, and postgraduate
+            cohorts.
           </p>
         </div>
 
@@ -108,8 +111,9 @@ export function ExperienceTimeline({
           </div>
 
           <p aria-live="polite" className="mt-3 font-mono text-xs text-mist">
-            Showing {visibleVerified} verified / {visibleDraft} draft or confirm
-            pending
+            Showing {visibleVerified}{' '}
+            {visibleVerified === 1 ? 'verified record' : 'verified records'}
+            {visibleDraft > 0 ? ` / ${visibleDraft} pending` : ''}
           </p>
         </div>
       </div>
@@ -147,18 +151,20 @@ export function ExperienceTimeline({
                 </h3>
               </div>
               <p className="font-mono text-xs text-mist">
-                {counts.experience.verified} verified / {counts.experience.draft}{' '}
-                confirm required
+                {counts.experience.verified} verified
+                {counts.experience.draft > 0
+                  ? ` / ${counts.experience.draft} confirm required`
+                  : ''}
               </p>
             </div>
 
-            {content.professionalExperience.length === 0 ? (
+            {visibleEngineering.length === 0 ? (
               <p className="border border-dashed rule-dark px-5 py-6 text-sm text-mist">
                 No engineering records added yet.
               </p>
             ) : (
               <ol className="border-b rule-dark sm:ml-2 sm:border-l sm:pl-6">
-                {content.professionalExperience.map((entry) => {
+                {visibleEngineering.map((entry) => {
                   const matched = entryMatchesFocus(
                     entry,
                     focus,
@@ -201,18 +207,20 @@ export function ExperienceTimeline({
                   </h3>
                 </div>
                 <p className="font-mono text-xs text-mist">
-                  {counts.teaching.verified} verified / {counts.teaching.draft}{' '}
-                  draft
+                  {counts.teaching.verified} verified
+                  {counts.teaching.draft > 0
+                    ? ` / ${counts.teaching.draft} draft`
+                    : ''}
                 </p>
               </div>
 
-              {content.teachingExperience.length === 0 ? (
+              {visibleTeaching.length === 0 ? (
                 <p className="border border-dashed rule-dark px-5 py-6 text-sm text-mist">
                   No teaching records added yet.
                 </p>
               ) : (
                 <ol className="border-b rule-dark sm:ml-2 sm:border-l sm:pl-6">
-                  {content.teachingExperience.map((entry) => {
+                  {visibleTeaching.map((entry) => {
                     const matched = entryMatchesFocus(
                       entry,
                       focus,

@@ -31,7 +31,6 @@ const CATEGORY_OPTIONS: CategoryFilter[] = [
 interface ProjectExhibitionProps {
   content: PortfolioContent;
   focus: FocusState;
-  showPlaceholderNotices: boolean;
   onOpenCaseStudy: (
     projectId: string,
     trigger: HTMLButtonElement | null,
@@ -44,7 +43,6 @@ interface ProjectExhibitionProps {
 export function ProjectExhibition({
   content,
   focus,
-  showPlaceholderNotices,
   onOpenCaseStudy,
   onSelectDomain,
   onSelectSkill,
@@ -57,7 +55,9 @@ export function ProjectExhibition({
   const counts = getSectionCounts(content);
   const focusActive = hasActiveFocus(focus);
 
-  const filtered = content.projects.filter((project) => {
+  const visibleCatalog = content.projects;
+
+  const filtered = visibleCatalog.filter((project) => {
     if (category !== 'All' && project.category !== category) return false;
     return projectMatchesFocus(project, focus, content);
   });
@@ -88,6 +88,7 @@ export function ProjectExhibition({
       project.stageLabel ?? (project.isPlaceholder ? 'Draft' : 'Verified');
     const safeLive = isSafeExternalUrl(project.liveUrl) ? project.liveUrl : null;
     const safeRepo = isSafeExternalUrl(project.repoUrl) ? project.repoUrl : null;
+    const displaySummary = project.summary;
 
     return (
       <article
@@ -145,7 +146,7 @@ export function ProjectExhibition({
               isUltra ? 'text-gallery/90' : 'text-slate'
             }`}
           >
-            {project.summary}
+            {displaySummary}
           </p>
 
           {/* Linked domain & skill cross-references */}
@@ -262,11 +263,10 @@ export function ProjectExhibition({
             Project Exhibition
           </h2>
           <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-slate">
-            Technical exhibition plates and specification sheets. Planned
-            concepts such as <strong className="text-carbon">StudyShelf</strong>{' '}
-            and{' '}
-            <strong className="text-carbon">AI Lead Qualification Agent</strong>{' '}
-            are marked conceptual until built and verified.
+            Resume-backed software exhibits alongside clearly marked{' '}
+            <strong className="text-carbon">Planned / Concept</strong> entries
+            such as <strong className="text-carbon">StudyShelf</strong> and{' '}
+            <strong className="text-carbon">AI Lead Qualification Agent</strong>.
           </p>
         </div>
 
@@ -305,8 +305,8 @@ export function ProjectExhibition({
           </div>
 
           <p className="font-mono text-xs text-slate">
-            Total: {counts.projects.verified} verified / {counts.projects.draft}{' '}
-            planned or draft
+            Total: {counts.projects.verified} built / {counts.projects.draft}{' '}
+            planned
           </p>
         </div>
       </div>
@@ -350,7 +350,7 @@ export function ProjectExhibition({
             </button>
           ) : null}
           <p aria-live="polite" className="font-mono text-xs text-slate">
-            Showing {filteredVerified} verified / {filteredDraft} draft
+            Showing {filteredVerified} built / {filteredDraft} planned
           </p>
         </div>
       </div>
@@ -446,12 +446,6 @@ export function ProjectExhibition({
         </div>
       )}
 
-      {showPlaceholderNotices ? (
-        <p className="mt-8 font-mono text-xs text-slate">
-          External links appear only when populated with verified{' '}
-          <code>http://</code> or <code>https://</code> URLs.
-        </p>
-      ) : null}
     </BandShell>
   );
 }

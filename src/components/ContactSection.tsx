@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, Phone } from 'lucide-react';
 import type { PortfolioContent } from '../data/portfolio';
 import { isSafeExternalUrl } from '../lib/url';
 import { BandShell } from './primitives/BandShell';
@@ -123,7 +123,7 @@ export function ContactSection({
       return;
     }
 
-    // Strict guard: never trigger mailto: to a placeholder example.com address
+    // Strict guard: never trigger mailto: to an unverified placeholder address
     if (!hasVerifiedEmail) {
       setDraftLink(null);
       setBlockedNotice(true);
@@ -181,7 +181,7 @@ export function ContactSection({
                   Direct Email
                 </h3>
                 {!hasVerifiedEmail && showPlaceholderNotices ? (
-                  <DraftMarker label="Replace email" surface="ultramarine" />
+                  <DraftMarker label="Update email" surface="ultramarine" />
                 ) : null}
               </div>
 
@@ -197,11 +197,7 @@ export function ContactSection({
                 ) : (
                   <span className="inline-flex min-w-0 items-center gap-2 break-all font-mono text-sm text-gallery/80">
                     <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>
-                      {showPlaceholderNotices
-                        ? profile.email
-                        : 'Email address not yet published'}
-                    </span>
+                    <span>Email address not yet published</span>
                   </span>
                 )}
 
@@ -229,6 +225,18 @@ export function ContactSection({
                 </button>
               </div>
 
+              {profile.phone ? (
+                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-gallery/20 pt-4">
+                  <a
+                    href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}
+                    className="inline-flex min-h-[44px] items-center gap-2 font-mono text-sm text-gallery underline decoration-gallery/45 underline-offset-4 transition-colors hover:decoration-gallery focus-visible:outline-gallery"
+                  >
+                    <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{profile.phone}</span>
+                  </a>
+                </div>
+              ) : null}
+
               {copyStatus !== 'idle' ? (
                 <p
                   aria-live="polite"
@@ -237,7 +245,7 @@ export function ContactSection({
                   {copyStatus === 'copied'
                     ? 'Email address copied to clipboard.'
                     : copyStatus === 'blocked'
-                      ? 'Placeholder email is disabled. Add a verified email before copying.'
+                      ? 'Verified email required before copying.'
                       : 'Could not copy automatically. Select the email address directly.'}
                 </p>
               ) : null}
@@ -348,7 +356,7 @@ export function ContactSection({
                   aria-describedby={
                     errors.name ? 'contact-name-error' : undefined
                   }
-                  className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-carbon/30 bg-surface px-3 py-2 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
+                  className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-carbon/30 bg-white px-3 py-2 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
                   placeholder="Your full name"
                 />
                 {errors.name ? (
@@ -380,7 +388,7 @@ export function ContactSection({
                   aria-describedby={
                     errors.email ? 'contact-email-error' : undefined
                   }
-                  className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-carbon/30 bg-surface px-3 py-2 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
+                  className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-carbon/30 bg-white px-3 py-2 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
                   placeholder="you@organization.com"
                 />
                 {errors.email ? (
@@ -412,7 +420,7 @@ export function ContactSection({
                 aria-describedby={
                   errors.subject ? 'contact-subject-error' : undefined
                 }
-                className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-carbon/30 bg-surface px-3 py-2 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
+                className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-carbon/30 bg-white px-3 py-2 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
                 placeholder="Teaching collaboration, software role, or inquiry"
               />
               {errors.subject ? (
@@ -443,7 +451,7 @@ export function ContactSection({
                 aria-describedby={
                   errors.message ? 'contact-message-error' : undefined
                 }
-                className="mt-1.5 block w-full resize-y rounded-[2px] border border-carbon/30 bg-surface px-3 py-2.5 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
+                className="mt-1.5 block w-full resize-y rounded-[2px] border border-carbon/30 bg-white px-3 py-2.5 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
                 placeholder="Share context, scope, and preferred timeline."
               />
               {errors.message ? (

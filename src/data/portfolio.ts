@@ -1,7 +1,5 @@
 export type ProjectCategory = 'Software' | 'AI Apps' | 'Teaching';
 
-/* ── Digital Identity 2.0 additive types (backward-compatible) ── */
-
 export type DomainId = 'education' | 'engineering' | 'ai';
 
 export type EdgeId = 'education-engineering' | 'engineering-ai' | 'education-ai';
@@ -58,15 +56,12 @@ export interface AboutParagraph {
   isPlaceholder: boolean;
 }
 
-/* ── Existing v0.1.0 interfaces (preserved; v2 fields are optional) ── */
-
 export interface Discipline {
   id: 'teaching' | 'software' | 'ai';
   title: string;
   summary: string;
   focusAreas: string[];
   sectionHref: string;
-  /** @deprecated Kept for Stage 1 backward compatibility; unused by v2 UI. */
   sectionLabel: string;
 }
 
@@ -79,7 +74,6 @@ export interface TimelineEntry {
   summary: string;
   highlights: string[];
   isPlaceholder: boolean;
-  /** Additive v2 cross-reference metadata */
   verificationLabel?: 'Verified' | 'Confirm required' | 'Draft';
   domainIds?: DomainId[];
   skillRefs?: string[];
@@ -92,7 +86,6 @@ export interface SkillGroup {
   note: string;
   items: string[];
   isPlaceholder?: boolean;
-  /** Additive v2 structured entries keeping confirmed vs unconfirmed distinct */
   skillEntries?: SkillEntry[];
 }
 
@@ -100,7 +93,6 @@ export interface ProjectItem {
   id: string;
   title: string;
   category: ProjectCategory;
-  /** @deprecated Kept for Stage 1 backward compatibility; unused by v2 UI. */
   status: string;
   year: string;
   summary: string;
@@ -109,9 +101,8 @@ export interface ProjectItem {
   liveUrl?: string;
   repoUrl?: string;
   isPlaceholder: boolean;
-  /** Additive v2 exhibition & case-study metadata */
   code?: string;
-  stageLabel?: 'Verified' | 'Planned (conceptual)' | 'Draft';
+  stageLabel?: 'Verified' | 'Planned / Concept' | 'Draft';
   problem?: string;
   objective?: string;
   implementationNote?: string;
@@ -129,11 +120,10 @@ export interface PublicationItem {
   authors: string;
   venue: string;
   year: string;
-  type: 'Journal' | 'Conference' | 'Preprint' | 'Curriculum / Notes';
+  type: 'Journal' | 'Conference' | 'Research Paper' | 'Preprint' | 'Curriculum / Notes';
   summary: string;
   doiOrUrl?: string;
   isPlaceholder: boolean;
-  /** Additive v2 cross-reference metadata */
   domainIds?: DomainId[];
 }
 
@@ -147,7 +137,6 @@ export interface ContactLink {
 
 export interface PortfolioContent {
   meta: {
-    /** @deprecated Kept for Stage 1 backward compatibility; unused by v2 UI. */
     siteTitle: string;
     showPlaceholderNotices: boolean;
     lastUpdatedLabel: string;
@@ -157,13 +146,12 @@ export interface PortfolioContent {
     fullName: string;
     shortName: string;
     headline: string;
-    /** @deprecated Kept for Stage 1 backward compatibility; unused by v2 UI. */
     roles: string[];
     lead: string;
-    /** @deprecated Duplicated in about.backgroundDetails; kept for Stage 1 compat. */
     location: string;
     availability: string;
     email: string;
+    phone?: string;
     emailIsPlaceholder: boolean;
     resumeUrl?: string;
   };
@@ -194,22 +182,19 @@ export interface PortfolioContent {
 }
 
 /**
- * Single source of truth for all portfolio content.
+ * Single source of truth for Akash Gupta's portfolio.
  *
- * Content integrity rule:
- * - Only verified facts supplied by Akash Gupta are presented as established.
- * - Established technical skills reflect confirmed experience:
- *   C#, ASP.NET MVC / Web API, SQL Server, VBA, React, Java / XML, and Git.
- * - TypeScript, JavaScript, HTML / CSS, and Tailwind CSS remain explicitly
- *   flagged pending proficiency confirmation.
- * - Unverified skills, employers, dates, degrees, metrics, publications, and
- *   project details are never invented.
+ * Verified resume facts only:
+ * - Zero placeholder strings or fabricated claims.
+ * - AI-assisted tools, AI agents, and automation remain clearly separated as
+ *   active focus / exploration rather than commercial AI production claims.
+ * - StudyShelf and AI Lead Qualification Agent remain marked "Planned / Concept".
  */
 export const portfolioContent: PortfolioContent = {
   meta: {
     siteTitle: 'Akash Gupta',
-    showPlaceholderNotices: true,
-    lastUpdatedLabel: 'Draft v2 foundation — awaiting verified personal records & links',
+    showPlaceholderNotices: false,
+    lastUpdatedLabel: 'Updated from Akash Gupta resume',
     defaultHeroDomain: null,
   },
 
@@ -219,18 +204,18 @@ export const portfolioContent: PortfolioContent = {
     headline:
       'Computer Science educator and software developer exploring applied AI.',
     roles: [
-      'Computer Science Educator',
+      'Assistant Professor',
       'Software Developer',
       'Applied AI (Active Focus)',
     ],
     lead:
-      'I teach foundational computing concepts clearly, build maintainable full-stack web applications, and actively explore AI-assisted tools and automation workflows.',
-    location: 'Mumbai, India',
+      'I teach Computer Science across undergraduate, postgraduate, and junior-college cohorts, engineer full-stack and database applications, and actively explore AI-assisted tools and automation workflows.',
+    location: 'Mumbai, Maharashtra, India',
     availability:
-      '[Placeholder: Add current availability for teaching, engineering roles, or advisory]',
-    email: 'akash.gupta@example.com',
-    emailIsPlaceholder: true,
-    // Add a real static PDF path (e.g. '/Akash-Gupta-CV.pdf') once uploaded to /public
+      'Open to academic collaborations, full-stack software engineering, and technical conversations.',
+    email: 'akashgupta84957@gmail.com',
+    phone: '+91 8369311306',
+    emailIsPlaceholder: false,
     resumeUrl: undefined,
   },
 
@@ -238,46 +223,48 @@ export const portfolioContent: PortfolioContent = {
     editorialStatement:
       'Software engineering and teaching sharpen each other: explaining a system exposes unnecessary complexity, and shipping real applications keeps classroom fundamentals grounded.',
     paragraphs: [
-      'My established technical experience spans C#, ASP.NET MVC / Web API, SQL Server, VBA, React, Java / XML, and Git—grounded in frontend and backend architecture, middleware, REST APIs, CRUD systems, and relational databases.',
-      'Alongside teaching Computer Science, I am actively learning and building fluency with AI-assisted development tools, AI agents, and automation workflows—keeping active exploration clearly distinct from demonstrated production expertise.',
-      '[Placeholder: Add a concise paragraph summarizing your academic background, years of experience, and the domains or teams you work with best.]',
+      'My technical experience spans C#, ASP.NET MVC / Web API, ASP.NET Core, Dapper, SQL Server, React.js, Node.js, Express.js, MySQL, MongoDB, Java / XML, JSP, Android SDK, VBA, and Git—grounded in full-stack architecture, middleware, REST APIs, and relational and document databases.',
+      'Alongside teaching Computer Science, I am actively learning and building fluency with AI-assisted development tools, AI agents, and automation workflows—keeping hands-on exploration distinct from commercial AI engineering claims.',
+      'M.Sc. in Computer Science from Thakur College of Science & Commerce (2024–2026; B.Sc. CS 2022–2024), bridging undergraduate, postgraduate, and junior-college CS instruction with full-stack and database engineering.',
     ],
     paragraphEntries: [
       {
-        text: 'My established technical experience spans C#, ASP.NET MVC / Web API, SQL Server, VBA, React, Java / XML, and Git—grounded in frontend and backend architecture, middleware, REST APIs, CRUD systems, and relational databases.',
+        text: 'My technical experience spans C#, ASP.NET MVC / Web API, ASP.NET Core, Dapper, SQL Server, React.js, Node.js, Express.js, MySQL, MongoDB, Java / XML, JSP, Android SDK, VBA, and Git—grounded in full-stack architecture, middleware, REST APIs, and relational and document databases.',
         isPlaceholder: false,
       },
       {
-        text: 'Alongside teaching Computer Science, I am actively learning and building fluency with AI-assisted development tools, AI agents, and automation workflows—keeping active exploration clearly distinct from demonstrated production expertise.',
+        text: 'Alongside teaching Computer Science, I am actively learning and building fluency with AI-assisted development tools, AI agents, and automation workflows—keeping hands-on exploration distinct from commercial AI engineering claims.',
         isPlaceholder: false,
       },
       {
-        text: '[Placeholder: Add a concise paragraph summarizing your academic background, years of experience, and the domains or teams you work with best.]',
-        isPlaceholder: true,
+        text: 'M.Sc. in Computer Science from Thakur College of Science & Commerce (2024–2026; B.Sc. CS 2022–2024), bridging undergraduate, postgraduate, and junior-college CS instruction with full-stack and database engineering.',
+        isPlaceholder: false,
       },
     ],
     marginNote:
-      'Replace the third paragraph and metadata fields below with verified records. Existing confirmed skills stay separated from items awaiting proficiency confirmation.',
+      'Working across undergraduate, postgraduate, and junior-college cohorts alongside engineering teams and technical collaborators.',
     backgroundDetails: [
       {
         label: 'Location',
-        value: 'Mumbai, India',
+        value: 'Mumbai, Maharashtra, India',
         isPlaceholder: false,
       },
       {
-        label: 'Current Role',
-        value: '[Placeholder: Primary Title & Institution or Company]',
-        isPlaceholder: true,
+        label: 'Current Appointment',
+        value: 'Assistant Professor, Thakur College of Science & Commerce',
+        isPlaceholder: false,
       },
       {
         label: 'Education',
-        value: '[Placeholder: Highest Degree, Specialization, Institution, Year]',
-        isPlaceholder: true,
+        value:
+          'M.Sc. Computer Science (2024–2026) / B.Sc. CS (2022–2024), Thakur College of Science & Commerce',
+        isPlaceholder: false,
       },
       {
-        label: 'Languages Spoken',
-        value: '[Placeholder: e.g., English, Hindi]',
-        isPlaceholder: true,
+        label: 'Audiences',
+        value:
+          'UG, PG & junior-college students, engineering teams, and collaborators',
+        isPlaceholder: false,
       },
     ],
   },
@@ -287,11 +274,11 @@ export const portfolioContent: PortfolioContent = {
       id: 'teaching',
       title: 'Computer Science Education',
       summary:
-        'Structured instruction focused on first principles, system reasoning, and practical engineering fundamentals.',
+        'Teaching .NET Technologies, Deep Learning, Communication English, and junior-college CS across theory and lab cohorts.',
       focusAreas: [
-        'Web & Backend Fundamentals',
-        'Databases & SQL',
-        'Application Architecture',
+        '.NET Technologies',
+        'Deep Learning (M.Sc.)',
+        'FYJC / SYJC CS',
       ],
       sectionHref: '#teaching',
       sectionLabel: 'Teaching experience',
@@ -300,8 +287,8 @@ export const portfolioContent: PortfolioContent = {
       id: 'software',
       title: 'Software Engineering',
       summary:
-        'End-to-end application development across backend APIs, middleware, relational persistence, and React interfaces.',
-      focusAreas: ['C# / ASP.NET MVC & Web API', 'SQL Server', 'React'],
+        'Full-stack, API, Office add-in, and Android application delivery across .NET, MERN, Java/JSP, and SQL/NoSQL stacks.',
+      focusAreas: ['ASP.NET MVC / Core', 'SQL Server / Dapper', 'React.js / Node.js'],
       sectionHref: '#experience',
       sectionLabel: 'Professional experience',
     },
@@ -327,9 +314,9 @@ export const portfolioContent: PortfolioContent = {
       shortLabel: 'Education',
       title: 'Computer Science Education',
       thesis:
-        'Teaching fundamentals clearly forces every concept—from CRUD and middleware to REST boundaries and SQL—to justify its complexity.',
+        'Assistant Professor at Thakur College of Science & Commerce delivering .NET Technologies, Deep Learning, Communication English, and foundational CS instruction across cohorts.',
       marginNote:
-        'Linked counts reflect entries currently populated in portfolio.ts; add verified course records under Teaching Experience.',
+        'Combines full-time appointment with prior visiting and part-time lectureships across FYJC, SYJC, UG, and PG classrooms.',
       targetSectionId: 'teaching',
       heroSplitLeftPct: 46,
       headlineWidth: 96,
@@ -340,9 +327,9 @@ export const portfolioContent: PortfolioContent = {
       shortLabel: 'Engineering',
       title: 'Software Engineering',
       thesis:
-        'Production application development across C#, ASP.NET MVC / Web API, SQL Server, VBA, Java / XML, React, and Git.',
+        'Hands-on software delivery across C#, ASP.NET MVC / Web API, ASP.NET Core, Dapper, SQL Server, React.js, Node.js, Express.js, Java / JSP, MySQL, MongoDB, Android SDK, and VBA.',
       marginNote:
-        'Only confirmed technical experience is marked established; confirm proficiency separately for web language additions.',
+        'Counts trace directly to verified engineering roles and resume-backed projects.',
       targetSectionId: 'experience',
       heroSplitLeftPct: 58,
       headlineWidth: 118,
@@ -353,9 +340,9 @@ export const portfolioContent: PortfolioContent = {
       shortLabel: 'Applied AI',
       title: 'Applied AI (Active Focus)',
       thesis:
-        'Actively exploring AI-assisted development tools, agent workflows, and automation—kept distinct from demonstrated production engineering until completed projects are published.',
+        'Actively exploring AI-assisted development tools, agent workflows, and automation—kept distinct from commercial AI engineering claims until completed builds ship.',
       marginNote:
-        'No AI project is marked verified yet. Add completed builds, tools, and evaluation evidence before moving items to confirmed experience.',
+        'AI Lead Qualification Agent remains strictly a Planned / Concept exhibit.',
       targetSectionId: 'projects',
       heroSplitLeftPct: 52,
       headlineWidth: 84,
@@ -369,16 +356,16 @@ export const portfolioContent: PortfolioContent = {
       label: 'Grounded Pedagogy',
       domains: ['education', 'engineering'],
       annotation:
-        'Connecting academic computer science concepts directly to real full-stack architecture, APIs, and database work.',
+        'Connecting academic computer science concepts directly to real full-stack architecture, REST APIs, and database work.',
       targetSectionId: 'skills',
     },
     {
       id: 'engineering-ai',
       code: 'SE × AI',
-      label: 'Disciplined AI Systems',
+      label: 'Disciplined AI Exploration',
       domains: ['engineering', 'ai'],
       annotation:
-        'Framing AI agents and automation inside predictable application layers, boundaries, and verification workflows.',
+        'Exploring AI agents and automation inside predictable application layers, boundaries, and verification workflows.',
       targetSectionId: 'projects',
     },
     {
@@ -387,7 +374,7 @@ export const portfolioContent: PortfolioContent = {
       label: 'AI-Era CS Practice',
       domains: ['education', 'ai'],
       annotation:
-        'Developing teaching resources and engineering workflows for learning and shipping with modern AI tools responsibly.',
+        'Studying how modern AI-assisted tooling supports teaching, labs, and structured engineering judgment responsibly.',
       targetSectionId: 'teaching',
     },
   ],
@@ -395,70 +382,132 @@ export const portfolioContent: PortfolioContent = {
   professionalExperience: [
     {
       id: 'prof-softtact',
-      role: '[Placeholder: Confirm exact job title]',
+      role: 'Software Developer',
       organization: 'Softtact',
-      period: 'Approx. Jun 2025 – Jul 2025 (confirm exact dates)',
-      location: '[Placeholder: City or Remote]',
+      period: 'May 2025 – Jul 2025',
+      location: 'Mumbai',
       summary:
-        '[Placeholder: Add confirmed summary of responsibilities and engineering work at Softtact.]',
-      highlights: [],
-      isPlaceholder: true,
-      verificationLabel: 'Confirm required',
+        'Contributed across full-stack web applications, REST APIs, relational data persistence, and Android Java call-logging development.',
+      highlights: [
+        'Developed web application features using ASP.NET MVC, SQL Server, React.js, and REST APIs.',
+        'Worked on Android Java call-logging functionality.',
+      ],
+      isPlaceholder: false,
+      verificationLabel: 'Verified',
       domainIds: ['engineering'],
-      skillRefs: [],
-      marginNote:
-        '[Placeholder: Confirm exact title, employment dates, technologies used, and verified deliverables before promoting from draft.]',
+      skillRefs: [
+        'ASP.NET MVC / Web API',
+        'SQL Server',
+        'React.js',
+        'REST APIs',
+        'Java / XML',
+        'Android SDK',
+      ],
+      marginNote: 'Resume dates: May 2025 – Jul 2025.',
     },
     {
       id: 'prof-equitec',
-      role: '[Placeholder: Confirm exact job title]',
-      organization: 'Equitec, Kurla',
-      period: 'Approx. Dec 2024 – Mar 2025 (confirm exact dates)',
-      location: 'Kurla',
+      role: 'Software Development Intern',
+      organization: 'Equitec',
+      period: 'Dec 2023 – Mar 2024',
+      location: 'Mumbai',
       summary:
-        '[Placeholder: Add confirmed summary of responsibilities and engineering work at Equitec, Kurla.]',
-      highlights: [],
-      isPlaceholder: true,
-      verificationLabel: 'Confirm required',
+        'Built Microsoft Office add-ins and responsive web UI components using C#, ASP.NET, JavaScript, and Bootstrap 5.',
+      highlights: [
+        'Developed Excel and Word add-ins with C# and ASP.NET.',
+        'Implemented frontend interfaces using JavaScript and Bootstrap 5.',
+      ],
+      isPlaceholder: false,
+      verificationLabel: 'Verified',
       domainIds: ['engineering'],
-      skillRefs: [],
+      skillRefs: ['C#', 'ASP.NET MVC / Web API', 'JavaScript', 'Bootstrap 5'],
       marginNote:
-        '[Placeholder: Confirm exact title, employment dates, technologies used, and verified deliverables before promoting from draft.]',
+        'Resume dates used (Dec 2023 – Mar 2024). Earlier handover notes cited approx. Dec 2024 – Mar 2025.',
+    },
+    {
+      id: 'prof-sdac',
+      role: 'Java Development Intern',
+      organization: 'SDAC Infotech',
+      period: 'Apr 2023 – May 2023',
+      location: 'Mumbai',
+      summary:
+        'Built MVC web functionality with Java Server Pages (JSP) and MySQL database integration.',
+      highlights: [
+        'Implemented MVC flows using JSP and Java backed by MySQL.',
+      ],
+      isPlaceholder: false,
+      verificationLabel: 'Verified',
+      domainIds: ['engineering'],
+      skillRefs: ['Java / XML', 'JSP / MVC', 'MySQL'],
+      marginNote: 'Resume dates: Apr 2023 – May 2023.',
     },
   ],
 
   teachingExperience: [
     {
-      id: 'teach-thakur',
+      id: 'teach-thakur-ap',
       role: 'Assistant Professor',
       organization: 'Thakur College of Science & Commerce',
-      period: '13 June 2026 – Present',
-      location: 'Full-time',
+      period: 'Jun 2026 – Present',
+      location: 'Full-time · Mumbai',
       summary:
-        'Full-time Assistant Professor at Thakur College of Science & Commerce.',
-      highlights: [],
+        'Full-time Assistant Professor teaching undergraduate and postgraduate Computer Science theory and practical laboratories.',
+      highlights: [
+        '.NET Technologies — SY theory and practical labs.',
+        'Communication English (CE).',
+        'Deep Learning — M.Sc. theory and practical labs.',
+      ],
+      isPlaceholder: false,
+      verificationLabel: 'Verified',
+      domainIds: ['education', 'engineering'],
+      skillRefs: ['Computer Science Education', 'ASP.NET MVC / Web API', 'C#'],
+      marginNote:
+        'Start date 13 June 2026 (handover notes); resume lists Jun 2026 – Present.',
+    },
+    {
+      id: 'teach-sarwajanik',
+      role: 'Visiting / Part-Time Lecturer',
+      organization: 'The New Sarwajanik Education Society Junior College',
+      period: 'Dec 2025 – Mar 2026',
+      location: 'Junior College · Mumbai',
+      summary:
+        'Delivered junior-college Computer Science instruction for FYJC and SYJC students.',
+      highlights: ['FYJC / SYJC Computer Science lectures.'],
       isPlaceholder: false,
       verificationLabel: 'Verified',
       domainIds: ['education'],
       skillRefs: ['Computer Science Education'],
-      marginNote:
-        'Verified full-time appointment (start date: 13 June 2026). Add exact subjects, labs, and curriculum responsibilities once finalized.',
+      marginNote: 'Resume dates: Dec 2025 – Mar 2026.',
     },
     {
-      id: 'teach-earlier',
-      role: '[Placeholder: Confirm earlier teaching role / title]',
-      organization: '[Placeholder: Institution or Program Name]',
-      period: '[Placeholder: Confirm start & end dates]',
-      location: '[Placeholder: City or Online]',
+      id: 'teach-anandibai',
+      role: 'Visiting / Part-Time Lecturer',
+      organization: 'Anandibai College',
+      period: 'Aug 2025 – Nov 2025',
+      location: 'Part-time · Mumbai',
       summary:
-        '[Placeholder: Incomplete earlier teaching record—add verified institution, title, dates, and scope, or remove if not applicable.]',
-      highlights: [],
-      isPlaceholder: true,
-      verificationLabel: 'Draft',
+        'Taught FYJC and SYJC Computer Science theory classes and practical laboratory sessions.',
+      highlights: ['FYJC / SYJC Computer Science & labs.'],
+      isPlaceholder: false,
+      verificationLabel: 'Verified',
       domainIds: ['education'],
-      skillRefs: [],
-      marginNote:
-        '[Placeholder: Kept separate from verified appointments until institution, title, and dates are confirmed.]',
+      skillRefs: ['Computer Science Education'],
+      marginNote: 'Resume dates: Aug 2025 – Nov 2025.',
+    },
+    {
+      id: 'teach-thakur-visiting',
+      role: 'Visiting Lecturer',
+      organization: 'Thakur College of Science & Commerce',
+      period: 'Jul 2025 – Dec 2025',
+      location: 'Visiting · Mumbai',
+      summary:
+        'Conducted FYJC and SYJC Computer Science lectures and laboratory sessions.',
+      highlights: ['FYJC / SYJC Computer Science & labs.'],
+      isPlaceholder: false,
+      verificationLabel: 'Verified',
+      domainIds: ['education'],
+      skillRefs: ['Computer Science Education'],
+      marginNote: 'Resume dates: Jul 2025 – Dec 2025.',
     },
   ],
 
@@ -466,148 +515,109 @@ export const portfolioContent: PortfolioContent = {
     {
       id: 'confirmed-engineering',
       category: 'Established Technical Experience',
-      note: 'Skills directly supported by existing professional history.',
+      note: 'Core languages, frameworks, databases, and tooling supported by resume roles, projects, and education.',
       items: [
         'C#',
         'ASP.NET MVC / Web API',
+        'ASP.NET Core',
+        'Dapper',
         'SQL Server',
         'VBA',
-        'React',
+        'React.js',
         'Java / XML',
+        'JSP / MVC',
+        'Node.js',
+        'Express.js',
+        'MySQL',
+        'MongoDB',
+        'Android SDK',
+        'JavaScript',
+        'HTML / CSS',
+        'Bootstrap 5',
+        'REST APIs',
+        'Postman',
         'Git',
       ],
       skillEntries: [
-        {
-          label: 'C#',
-          verification: 'confirmed',
-          domainIds: ['engineering'],
-        },
-        {
-          label: 'ASP.NET MVC / Web API',
-          verification: 'confirmed',
-          domainIds: ['engineering'],
-        },
-        {
-          label: 'SQL Server',
-          verification: 'confirmed',
-          domainIds: ['engineering', 'education'],
-        },
-        {
-          label: 'VBA',
-          verification: 'confirmed',
-          domainIds: ['engineering'],
-        },
-        {
-          label: 'React',
-          verification: 'confirmed',
-          domainIds: ['engineering'],
-        },
-        {
-          label: 'Java / XML',
-          verification: 'confirmed',
-          domainIds: ['engineering', 'education'],
-        },
-        {
-          label: 'Git',
-          verification: 'confirmed',
-          domainIds: ['engineering'],
-        },
+        { label: 'C#', verification: 'confirmed', domainIds: ['engineering', 'education'] },
+        { label: 'ASP.NET MVC / Web API', verification: 'confirmed', domainIds: ['engineering', 'education'] },
+        { label: 'ASP.NET Core', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'Dapper', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'SQL Server', verification: 'confirmed', domainIds: ['engineering', 'education'] },
+        { label: 'VBA', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'React.js', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'Java / XML', verification: 'confirmed', domainIds: ['engineering', 'education'] },
+        { label: 'JSP / MVC', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'Node.js', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'Express.js', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'MySQL', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'MongoDB', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'Android SDK', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'JavaScript', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'HTML / CSS', verification: 'confirmed', domainIds: ['engineering', 'education'] },
+        { label: 'Bootstrap 5', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'REST APIs', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'Postman', verification: 'confirmed', domainIds: ['engineering'] },
+        { label: 'Git', verification: 'confirmed', domainIds: ['engineering'] },
       ],
     },
     {
-      id: 'web-fundamentals-confirm',
-      category: 'Web Stack (Confirmation Pending)',
-      note: 'Held pending explicit proficiency confirmation before publishing as established skills.',
+      id: 'certifications-and-education',
+      category: 'Teaching & Certifications',
+      note: 'Verified instruction domain and completed certifications listed on resume.',
       items: [
-        '[Placeholder: TypeScript — confirm proficiency]',
-        '[Placeholder: JavaScript — confirm proficiency]',
-        '[Placeholder: HTML / CSS — confirm proficiency]',
-        '[Placeholder: Tailwind CSS — confirm proficiency]',
+        'Computer Science Education',
+        'JS Full Stack Developer — SDAC Infotech',
+        'JavaScript / HTML / CSS — Codecademy',
       ],
-      isPlaceholder: true,
       skillEntries: [
         {
-          label: 'TypeScript',
-          verification: 'confirm-required',
-          domainIds: ['engineering'],
-          note: 'Confirm production proficiency before removing draft flag.',
+          label: 'Computer Science Education',
+          verification: 'confirmed',
+          domainIds: ['education'],
+          note: 'Assistant Professor & visiting/part-time lecturer across UG, PG, and junior-college CS.',
         },
         {
-          label: 'JavaScript',
-          verification: 'confirm-required',
+          label: 'JS Full Stack Developer — SDAC Infotech',
+          verification: 'confirmed',
           domainIds: ['engineering'],
-          note: 'Confirm production proficiency before removing draft flag.',
+          note: 'Certification listed on Akash Gupta resume.',
         },
         {
-          label: 'HTML / CSS',
-          verification: 'confirm-required',
-          domainIds: ['engineering', 'education'],
-          note: 'Confirm production proficiency before removing draft flag.',
-        },
-        {
-          label: 'Tailwind CSS',
-          verification: 'confirm-required',
+          label: 'JavaScript / HTML / CSS — Codecademy',
+          verification: 'confirmed',
           domainIds: ['engineering'],
-          note: 'Used in this portfolio; confirm whether to list as an established skill.',
+          note: 'Course completion listed on Akash Gupta resume.',
         },
       ],
     },
     {
       id: 'ai-automation',
       category: 'AI Tools & Active Focus',
-      note: 'Genuine AI tool usage and active learning areas—kept distinct from demonstrated production AI engineering until completed work is added.',
+      note: 'Genuine AI tool usage and active learning areas—explicitly distinct from confirmed commercial AI engineering.',
       items: [
-        'AI-Assisted Development Tools (active usage)',
-        '[Placeholder: AI Agents — learning / awaiting completed project]',
-        '[Placeholder: Automation Engineering — learning / awaiting completed project]',
-        '[Placeholder: Specific LLM / Agent SDKs]',
+        'AI-Assisted Development Tools',
+        'AI Agents',
+        'Automation Engineering',
       ],
-      isPlaceholder: true,
       skillEntries: [
         {
           label: 'AI-Assisted Development Tools',
           verification: 'focus-area',
           domainIds: ['ai', 'engineering'],
-          note: 'Tool usage & active workflow focus, not claimed as a shipped AI engineering specialty.',
+          note: 'Everyday development workflow usage and learning focus.',
         },
         {
           label: 'AI Agents',
           verification: 'focus-area',
           domainIds: ['ai'],
-          note: 'Learning interest; promote to confirmed only with completed project evidence.',
+          note: 'Active learning & prototyping interest, not claimed as commercial production experience.',
         },
         {
           label: 'Automation Engineering',
           verification: 'focus-area',
           domainIds: ['ai', 'engineering'],
-          note: 'Learning interest; promote to confirmed only with completed project evidence.',
-        },
-        {
-          label: '[Placeholder: Specific LLM / Agent SDKs]',
-          verification: 'placeholder',
-          domainIds: ['ai'],
-        },
-      ],
-    },
-    {
-      id: 'pedagogy',
-      category: 'Computer Science Education',
-      note: 'Add verified courses taught and certifications once confirmed.',
-      items: [
-        'Computer Science Education',
-        '[Placeholder: Specific Courses / Certifications]',
-      ],
-      isPlaceholder: true,
-      skillEntries: [
-        {
-          label: 'Computer Science Education',
-          verification: 'confirmed',
-          domainIds: ['education'],
-        },
-        {
-          label: '[Placeholder: Specific Courses / Certifications]',
-          verification: 'placeholder',
-          domainIds: ['education'],
+          note: 'Active learning focus, not claimed as commercial production experience.',
         },
       ],
     },
@@ -615,252 +625,320 @@ export const portfolioContent: PortfolioContent = {
 
   projects: [
     {
-      id: 'proj-studyshelf',
+      id: 'proj-call-logger',
       code: 'EX.01',
-      title: 'StudyShelf',
+      title: 'Call Logger Android App',
       category: 'Software',
-      status: 'Planned (conceptual)',
-      stageLabel: 'Planned (conceptual)',
-      year: '[Planned]',
+      status: 'Verified',
+      stageLabel: 'Verified',
+      year: '2026',
       summary:
-        '[Placeholder: Planned project concept — add verified scope, target users, and concrete workflow once design and build start.]',
+        'Android application built with Java and the Android SDK for call logging, rule-based call-activity classification, and structured analytics.',
       problem:
-        '[Placeholder: Define the specific learning or study-resource organization problem StudyShelf aims to address.]',
+        'Raw mobile call logs lack structured categorization and digestible summaries for reviewing call activity over time.',
       objective:
-        '[Placeholder: Specify measurable MVP objective once requirements are approved—no unverified goals claimed.]',
+        'Capture device call events reliably on Android, classify call activity using transparent rules, and present clear usage analytics.',
       problemAndApproach:
-        'Conceptual blueprint only—implementation, data schema, and deployment target have not been built or verified yet.',
+        'Built natively with Java and Android SDK using modular capture, rule-based classification, and analytics reporting layers—paired with the 2026 publication documenting the architecture.',
       implementationNote:
-        '[Placeholder: Record actual milestones, architecture decisions, and key trade-offs once built.]',
+        'Implemented Android call-logging workflows in Java with rule-based activity classification and structured reporting.',
       evidenceNote:
-        'Planned / unbuilt concept. No repository, deployment URL, screenshots, or completed engineering evidence exist yet.',
-      stack: ['[Placeholder: Confirmed Stack TBD]'],
+        'Backed by Akash Gupta’s resume, Softtact engineering context, and 2026 publication: "Design and Implementation of an Intelligent Android-Based Call Logging and Analytics System".',
+      stack: ['Java', 'Android SDK'],
+      liveUrl: undefined,
+      repoUrl: undefined,
+      isPlaceholder: false,
+      domainIds: ['engineering', 'education'],
+      skillRefs: ['Java / XML', 'Android SDK'],
+      marginNote:
+        'Related 2026 paper documents the system architecture and rule-based classification design.',
+      diagramIsConceptual: false,
+      architectureSteps: [
+        {
+          id: 'cl-capture',
+          label: 'Call Events',
+          detail: 'Android call-log capture via Java & Android SDK.',
+          role: 'input',
+        },
+        {
+          id: 'cl-rules',
+          label: 'Classifier',
+          detail: 'Rule-based call-activity classification logic.',
+          role: 'process',
+        },
+        {
+          id: 'cl-store',
+          label: 'Log Store',
+          detail: 'Structured call records prepared for analysis.',
+          role: 'data',
+        },
+        {
+          id: 'cl-analytics',
+          label: 'Analytics',
+          detail: 'Activity breakdowns and usage insights.',
+          role: 'output',
+        },
+      ],
+    },
+    {
+      id: 'proj-mern-blog',
+      code: 'EX.02',
+      title: 'MERN Blog App',
+      category: 'Software',
+      status: 'Verified',
+      stageLabel: 'Verified',
+      year: 'Resume',
+      summary:
+        'Full-stack blogging application built on the MERN stack (MongoDB, Express.js, React.js, Node.js).',
+      problem:
+        'Publishing and managing blog posts cleanly requires coordinated frontend views, REST API endpoints, and document persistence.',
+      objective:
+        'Deliver end-to-end full-stack content creation and reading flows across a React client, Express/Node API, and MongoDB database.',
+      problemAndApproach:
+        'Separated client rendering (React.js) from backend API routing (Node.js / Express.js) and document storage (MongoDB).',
+      implementationNote:
+        'Structured around modular REST endpoints connecting the React.js interface to MongoDB collections via Express.js and Node.js.',
+      evidenceNote: 'Listed on Akash Gupta’s verified resume.',
+      stack: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
+      liveUrl: undefined,
+      repoUrl: undefined,
+      isPlaceholder: false,
+      domainIds: ['engineering'],
+      skillRefs: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'REST APIs'],
+      marginNote: 'Full-stack JavaScript project using the four-part MERN stack.',
+      diagramIsConceptual: false,
+      architectureSteps: [
+        {
+          id: 'mb-ui',
+          label: 'React.js UI',
+          detail: 'Reading and authoring interface.',
+          role: 'input',
+        },
+        {
+          id: 'mb-api',
+          label: 'Express API',
+          detail: 'Node.js / Express.js REST routes.',
+          role: 'process',
+        },
+        {
+          id: 'mb-db',
+          label: 'MongoDB',
+          detail: 'Document storage for blog records.',
+          role: 'data',
+        },
+        {
+          id: 'mb-view',
+          label: 'Published Feed',
+          detail: 'JSON API responses rendered in client.',
+          role: 'output',
+        },
+      ],
+    },
+    {
+      id: 'proj-dapper-crud',
+      code: 'EX.03',
+      title: 'CRUD with Dapper',
+      category: 'Software',
+      status: 'Verified',
+      stageLabel: 'Verified',
+      year: 'Resume',
+      summary:
+        'Lightweight ASP.NET Core data-access application implementing Create, Read, Update, and Delete workflows with Dapper micro-ORM.',
+      problem:
+        'Heavy ORM abstractions can obscure SQL behavior when building direct, fast relational CRUD APIs.',
+      objective:
+        'Demonstrate explicit, maintainable CRUD operations in ASP.NET Core backed by Dapper and relational SQL.',
+      problemAndApproach:
+        'Paired ASP.NET Core request handling with Dapper parameterized SQL queries for direct mapping and predictable relational persistence.',
+      implementationNote:
+        'Implemented clean CRUD endpoints and data-access separation using ASP.NET Core and Dapper.',
+      evidenceNote: 'Listed on Akash Gupta’s verified resume.',
+      stack: ['ASP.NET Core', 'Dapper', 'C#', 'SQL Server'],
+      liveUrl: undefined,
+      repoUrl: undefined,
+      isPlaceholder: false,
+      domainIds: ['engineering', 'education'],
+      skillRefs: ['ASP.NET Core', 'Dapper', 'C#', 'SQL Server'],
+      marginNote:
+        'Directly mirrors core database and .NET fundamentals taught in class.',
+      diagramIsConceptual: false,
+      architectureSteps: [
+        {
+          id: 'dp-req',
+          label: 'HTTP Request',
+          detail: 'CRUD client call (GET/POST/PUT/DELETE).',
+          role: 'input',
+        },
+        {
+          id: 'dp-core',
+          label: 'ASP.NET Core',
+          detail: 'Controller routing & model binding.',
+          role: 'process',
+        },
+        {
+          id: 'dp-dapper',
+          label: 'Dapper Layer',
+          detail: 'Parameterized SQL queries & object mapping.',
+          role: 'data',
+        },
+        {
+          id: 'dp-res',
+          label: 'Response',
+          detail: 'Structured API / view result.',
+          role: 'output',
+        },
+      ],
+    },
+    {
+      id: 'proj-studyshelf',
+      code: 'EX.04',
+      title: 'StudyShelf',
+      category: 'Teaching',
+      status: 'Planned / Concept',
+      stageLabel: 'Planned / Concept',
+      year: 'Planned',
+      summary:
+        'Planned concept for organizing course materials, notes, and structured study resources for students—not yet built or deployed.',
+      problem:
+        'Students often scatter syllabus notes, lab sheets, and references across multiple folders and chat threads.',
+      objective:
+        'Design a clean, searchable shelf structure once MVP requirements and scope are finalized.',
+      problemAndApproach:
+        'Conceptual blueprint only—implementation, data schema, and deployment target have not started.',
+      implementationNote:
+        'Not implemented yet. Scope and engineering stack will be selected before development begins.',
+      evidenceNote:
+        'Planned / Concept exhibit only. No live demo, repository, or shipped evidence exists yet.',
+      stack: ['ASP.NET Core / React.js (planned)'],
       liveUrl: undefined,
       repoUrl: undefined,
       isPlaceholder: true,
       domainIds: ['education', 'engineering'],
-      skillRefs: [],
+      skillRefs: ['Computer Science Education'],
       marginNote:
-        '[Placeholder: Keep marked Planned (conceptual) until real code and verified test results exist.]',
+        'Clearly separated from verified resume projects until implemented and tested.',
       diagramIsConceptual: true,
       architectureSteps: [
         {
           id: 'ss-input',
-          label: 'Content',
-          detail: 'Conceptual study-material ingestion (unbuilt).',
+          label: 'Materials',
+          detail: 'Conceptual study-resource intake (planned).',
           role: 'input',
         },
         {
           id: 'ss-data',
           label: 'Shelf Model',
-          detail: 'Planned structured organization layer (unbuilt).',
+          detail: 'Planned structured organization layer.',
           role: 'data',
         },
         {
           id: 'ss-api',
           label: 'Service API',
-          detail: 'Planned backend boundary & validation (unbuilt).',
+          detail: 'Planned validation & retrieval boundary.',
           role: 'process',
         },
         {
           id: 'ss-out',
           label: 'Reader View',
-          detail: 'Planned learner access interface (unbuilt).',
+          detail: 'Planned learner access interface.',
           role: 'output',
         },
       ],
     },
     {
       id: 'proj-ai-lead-agent',
-      code: 'EX.02',
+      code: 'EX.05',
       title: 'AI Lead Qualification Agent',
       category: 'AI Apps',
-      status: 'Planned (conceptual)',
-      stageLabel: 'Planned (conceptual)',
-      year: '[Planned]',
+      status: 'Planned / Concept',
+      stageLabel: 'Planned / Concept',
+      year: 'Planned',
       summary:
-        '[Placeholder: Planned AI workflow concept — not yet built or deployed; add verified scope, inputs, and evaluation once completed.]',
+        'Planned workflow concept exploring structured inbound lead triage with human review—not yet built or deployed.',
       problem:
-        '[Placeholder: Define the exact inbound lead-triage problem and constraints this planned workflow will address.]',
+        'Unstructured inbound inquiries take manual time to categorize before deciding priority and follow-up.',
       objective:
-        '[Placeholder: Define clear qualification criteria and human-review boundaries once scoped.]',
+        'Explore deterministic validation and human-in-the-loop review around AI-assisted inquiry classification.',
       problemAndApproach:
-        'Conceptual agent blueprint only—no LLM provider, SDK, evaluation harness, or production deployment is verified yet.',
+        'Conceptual agent blueprint only—no LLM provider, evaluation harness, or production deployment is built yet.',
       implementationNote:
-        '[Placeholder: Document actual agent flow, structured output validation, guardrails, and failure handling once built.]',
+        'Not implemented yet. Kept strictly inside active AI exploration rather than shipped production work.',
       evidenceNote:
-        'Planned / unbuilt concept. Does not count as confirmed commercial AI engineering experience.',
-      stack: ['[Placeholder: AI Runtime / SDK TBD]'],
+        'Planned / Concept exhibit only. Does not represent commercial AI engineering claims.',
+      stack: ['AI Workflow Exploration (planned)'],
       liveUrl: undefined,
       repoUrl: undefined,
       isPlaceholder: true,
       domainIds: ['ai', 'engineering'],
-      skillRefs: [],
+      skillRefs: ['AI Agents'],
       marginNote:
-        '[Placeholder: Promote from conceptual only after real implementation, testing, and reviewable evidence exist.]',
+        'Will move out of Planned / Concept only once implemented, evaluated, and verified.',
       diagramIsConceptual: true,
       architectureSteps: [
         {
           id: 'la-in',
           label: 'Inquiry',
-          detail: 'Conceptual inbound lead payload (unbuilt).',
+          detail: 'Conceptual inbound lead payload (planned).',
           role: 'input',
         },
         {
           id: 'la-agent',
           label: 'Agent Step',
-          detail: 'Planned model + structured extraction (unbuilt).',
+          detail: 'Planned structured extraction step.',
           role: 'ai',
         },
         {
           id: 'la-check',
           label: 'Validation',
-          detail: 'Planned schema & boundary checks (unbuilt).',
+          detail: 'Planned schema & boundary checks.',
           role: 'process',
         },
         {
           id: 'la-out',
           label: 'Triage Output',
-          detail: 'Planned human-reviewed summary (unbuilt).',
+          detail: 'Planned human-reviewed summary.',
           role: 'output',
         },
-      ],
-    },
-    {
-      id: 'proj-software-slot',
-      code: 'EX.03',
-      title: '[Placeholder: Completed Software or Automation Project]',
-      category: 'Software',
-      status: 'Draft slot',
-      stageLabel: 'Draft',
-      year: '[YYYY]',
-      summary:
-        '[Placeholder: Reserve for a real, verified engineering deliverable with confirmed stack and outcomes.]',
-      problem:
-        '[Placeholder: Real problem context once project is supplied.]',
-      objective:
-        '[Placeholder: Clear project objective once project is supplied.]',
-      problemAndApproach:
-        '[Placeholder: Concise architecture summary — data model, API layer, authentication boundary, and deployment target.]',
-      implementationNote:
-        '[Placeholder: Key implementation notes and constraints.]',
-      evidenceNote:
-        'Draft slot awaiting verified project details, links, or screenshots.',
-      stack: ['[Placeholder: Verified Project Stack]'],
-      liveUrl: undefined,
-      repoUrl: undefined,
-      isPlaceholder: true,
-      domainIds: ['engineering'],
-      skillRefs: [],
-      marginNote:
-        '[Placeholder: Replace with verified work or remove before publishing.]',
-      diagramIsConceptual: true,
-      architectureSteps: [
-        { id: 'sw-in', label: 'Interface', detail: 'User view & input state (draft).', role: 'input' },
-        { id: 'sw-api', label: 'API Layer', detail: 'Validation & routing (draft).', role: 'process' },
-        { id: 'sw-db', label: 'Persistence', detail: 'Relational store (draft).', role: 'data' },
-      ],
-    },
-    {
-      id: 'proj-teaching-1',
-      code: 'EX.04',
-      title: '[Placeholder: Teaching Resource or Curriculum Lab]',
-      category: 'Teaching',
-      status: 'Draft slot',
-      stageLabel: 'Draft',
-      year: '[YYYY]',
-      summary:
-        '[Placeholder: Interactive lab, starter repository, courseware, or reference guide built for CS students.]',
-      problem:
-        '[Placeholder: Learning gap or concept difficulty targeted by this resource.]',
-      objective:
-        '[Placeholder: Specific learning outcome students should demonstrate.]',
-      problemAndApproach:
-        '[Placeholder: Learning objectives, assessment rubric, and how students engage with the material.]',
-      implementationNote:
-        '[Placeholder: Delivery format, repository link, or classroom iteration notes.]',
-      evidenceNote:
-        'Draft slot awaiting verified courseware, lab repository, or classroom artifact.',
-      stack: ['[Placeholder: Language / Tooling]'],
-      liveUrl: undefined,
-      repoUrl: undefined,
-      isPlaceholder: true,
-      domainIds: ['education'],
-      skillRefs: ['Computer Science Education'],
-      marginNote:
-        '[Placeholder: Add exact course link or syllabus repository once available.]',
-      diagramIsConceptual: true,
-      architectureSteps: [
-        { id: 'tr-concept', label: 'Concept', detail: 'First-principles model (draft).', role: 'input' },
-        { id: 'tr-lab', label: 'Exercise', detail: 'Guided build / debug (draft).', role: 'process' },
-        { id: 'tr-review', label: 'Feedback', detail: 'Rubric & reflection (draft).', role: 'output' },
       ],
     },
   ],
 
   publications: [
     {
-      id: 'pub-1',
-      title: '[Placeholder: Exact Title of Journal Article or Conference Paper]',
-      authors: 'Akash Gupta, [Placeholder: Co-author Names if applicable]',
-      venue: '[Placeholder: Journal, Conference, or Publisher Name]',
-      year: '[YYYY]',
-      type: 'Journal',
-      summary:
-        '[Placeholder: One or two concise sentences describing the research question or contribution. Delete this row if you have no peer-reviewed paper yet.]',
-      doiOrUrl: undefined,
-      isPlaceholder: true,
-      domainIds: ['education'],
-    },
-    {
-      id: 'pub-2',
+      id: 'pub-call-logger-2026',
       title:
-        '[Placeholder: Technical Article, Conference Paper, or Teaching Monograph]',
+        'Design and Implementation of an Intelligent Android-Based Call Logging and Analytics System',
       authors: 'Akash Gupta',
-      venue: '[Placeholder: Publication Venue or Platform]',
-      year: '[YYYY]',
-      type: 'Curriculum / Notes',
+      venue: 'Research Manuscript (2026)',
+      year: '2026',
+      type: 'Research Paper',
       summary:
-        '[Placeholder: Brief note on topic and audience. Replace with verified publication details and DOI/URL.]',
+        'Documents the system architecture and implementation of an Android-based call logging and analytics application featuring rule-based call-activity classification and structured activity analytics.',
       doiOrUrl: undefined,
-      isPlaceholder: true,
-      domainIds: ['education', 'engineering'],
+      isPlaceholder: false,
+      domainIds: ['engineering', 'education'],
     },
   ],
 
   contact: {
     intro:
-      'Open to conversations on Computer Science teaching collaborations, software engineering, and practical AI application development.',
+      'Open to conversations on Computer Science teaching collaborations, full-stack software engineering, and practical technical problem-solving.',
     responseNote:
       'The message composer below prepares a pre-filled email draft in your mail client—no data is sent to a backend server.',
     links: [
       {
-        id: 'github',
-        label: 'GitHub',
-        handle: '[Placeholder: github.com/your-handle]',
-        href: undefined,
-        isPlaceholder: true,
-      },
-      {
         id: 'linkedin',
         label: 'LinkedIn',
-        handle: '[Placeholder: linkedin.com/in/your-profile]',
-        href: undefined,
-        isPlaceholder: true,
+        handle: 'in/akash-gupta-b419b623a',
+        href: 'https://www.linkedin.com/in/akash-gupta-b419b623a/',
+        isPlaceholder: false,
       },
       {
-        id: 'scholar',
-        label: 'Google Scholar',
-        handle: '[Placeholder: Add profile URL if applicable]',
-        href: undefined,
-        isPlaceholder: true,
-      },
-      {
-        id: 'orcid',
-        label: 'ORCID',
-        handle: '[Placeholder: Add ORCID iD if applicable]',
-        href: undefined,
-        isPlaceholder: true,
+        id: 'github',
+        label: 'GitHub',
+        handle: 'github.com/Akash-collaab',
+        href: 'https://github.com/Akash-collaab',
+        isPlaceholder: false,
       },
     ],
   },
