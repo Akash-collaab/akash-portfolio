@@ -111,6 +111,11 @@ export interface ProjectItem {
   isPlaceholder: boolean;
   /** Additive v2 exhibition & case-study metadata */
   code?: string;
+  stageLabel?: 'Verified' | 'Planned (conceptual)' | 'Draft';
+  problem?: string;
+  objective?: string;
+  implementationNote?: string;
+  evidenceNote?: string;
   domainIds?: DomainId[];
   skillRefs?: string[];
   marginNote?: string;
@@ -610,16 +615,137 @@ export const portfolioContent: PortfolioContent = {
 
   projects: [
     {
-      id: 'proj-software-1',
+      id: 'proj-studyshelf',
       code: 'EX.01',
-      title: '[Placeholder: Full-Stack Software Project]',
+      title: 'StudyShelf',
       category: 'Software',
-      status: 'Placeholder entry',
+      status: 'Planned (conceptual)',
+      stageLabel: 'Planned (conceptual)',
+      year: '[Planned]',
+      summary:
+        '[Placeholder: Planned project concept — add verified scope, target users, and concrete workflow once design and build start.]',
+      problem:
+        '[Placeholder: Define the specific learning or study-resource organization problem StudyShelf aims to address.]',
+      objective:
+        '[Placeholder: Specify measurable MVP objective once requirements are approved—no unverified goals claimed.]',
+      problemAndApproach:
+        'Conceptual blueprint only—implementation, data schema, and deployment target have not been built or verified yet.',
+      implementationNote:
+        '[Placeholder: Record actual milestones, architecture decisions, and key trade-offs once built.]',
+      evidenceNote:
+        'Planned / unbuilt concept. No repository, deployment URL, screenshots, or completed engineering evidence exist yet.',
+      stack: ['[Placeholder: Confirmed Stack TBD]'],
+      liveUrl: undefined,
+      repoUrl: undefined,
+      isPlaceholder: true,
+      domainIds: ['education', 'engineering'],
+      skillRefs: [],
+      marginNote:
+        '[Placeholder: Keep marked Planned (conceptual) until real code and verified test results exist.]',
+      diagramIsConceptual: true,
+      architectureSteps: [
+        {
+          id: 'ss-input',
+          label: 'Content',
+          detail: 'Conceptual study-material ingestion (unbuilt).',
+          role: 'input',
+        },
+        {
+          id: 'ss-data',
+          label: 'Shelf Model',
+          detail: 'Planned structured organization layer (unbuilt).',
+          role: 'data',
+        },
+        {
+          id: 'ss-api',
+          label: 'Service API',
+          detail: 'Planned backend boundary & validation (unbuilt).',
+          role: 'process',
+        },
+        {
+          id: 'ss-out',
+          label: 'Reader View',
+          detail: 'Planned learner access interface (unbuilt).',
+          role: 'output',
+        },
+      ],
+    },
+    {
+      id: 'proj-ai-lead-agent',
+      code: 'EX.02',
+      title: 'AI Lead Qualification Agent',
+      category: 'AI Apps',
+      status: 'Planned (conceptual)',
+      stageLabel: 'Planned (conceptual)',
+      year: '[Planned]',
+      summary:
+        '[Placeholder: Planned AI workflow concept — not yet built or deployed; add verified scope, inputs, and evaluation once completed.]',
+      problem:
+        '[Placeholder: Define the exact inbound lead-triage problem and constraints this planned workflow will address.]',
+      objective:
+        '[Placeholder: Define clear qualification criteria and human-review boundaries once scoped.]',
+      problemAndApproach:
+        'Conceptual agent blueprint only—no LLM provider, SDK, evaluation harness, or production deployment is verified yet.',
+      implementationNote:
+        '[Placeholder: Document actual agent flow, structured output validation, guardrails, and failure handling once built.]',
+      evidenceNote:
+        'Planned / unbuilt concept. Does not count as confirmed commercial AI engineering experience.',
+      stack: ['[Placeholder: AI Runtime / SDK TBD]'],
+      liveUrl: undefined,
+      repoUrl: undefined,
+      isPlaceholder: true,
+      domainIds: ['ai', 'engineering'],
+      skillRefs: [],
+      marginNote:
+        '[Placeholder: Promote from conceptual only after real implementation, testing, and reviewable evidence exist.]',
+      diagramIsConceptual: true,
+      architectureSteps: [
+        {
+          id: 'la-in',
+          label: 'Inquiry',
+          detail: 'Conceptual inbound lead payload (unbuilt).',
+          role: 'input',
+        },
+        {
+          id: 'la-agent',
+          label: 'Agent Step',
+          detail: 'Planned model + structured extraction (unbuilt).',
+          role: 'ai',
+        },
+        {
+          id: 'la-check',
+          label: 'Validation',
+          detail: 'Planned schema & boundary checks (unbuilt).',
+          role: 'process',
+        },
+        {
+          id: 'la-out',
+          label: 'Triage Output',
+          detail: 'Planned human-reviewed summary (unbuilt).',
+          role: 'output',
+        },
+      ],
+    },
+    {
+      id: 'proj-software-slot',
+      code: 'EX.03',
+      title: '[Placeholder: Completed Software or Automation Project]',
+      category: 'Software',
+      status: 'Draft slot',
+      stageLabel: 'Draft',
       year: '[YYYY]',
       summary:
-        '[Placeholder: One-sentence description of the business problem solved and who uses this application.]',
+        '[Placeholder: Reserve for a real, verified engineering deliverable with confirmed stack and outcomes.]',
+      problem:
+        '[Placeholder: Real problem context once project is supplied.]',
+      objective:
+        '[Placeholder: Clear project objective once project is supplied.]',
       problemAndApproach:
         '[Placeholder: Concise architecture summary — data model, API layer, authentication boundary, and deployment target.]',
+      implementationNote:
+        '[Placeholder: Key implementation notes and constraints.]',
+      evidenceNote:
+        'Draft slot awaiting verified project details, links, or screenshots.',
       stack: ['[Placeholder: Verified Project Stack]'],
       liveUrl: undefined,
       repoUrl: undefined,
@@ -627,65 +753,12 @@ export const portfolioContent: PortfolioContent = {
       domainIds: ['engineering'],
       skillRefs: [],
       marginNote:
-        '[Placeholder: Replace with real problem statement, constraints, and verified links.]',
+        '[Placeholder: Replace with verified work or remove before publishing.]',
       diagramIsConceptual: true,
       architectureSteps: [
-        { id: 'client', label: 'Interface', detail: 'User view & input state', role: 'input' },
-        { id: 'api', label: 'API Layer', detail: 'Validation & routing', role: 'process' },
-        { id: 'db', label: 'Persistence', detail: 'Relational store', role: 'data' },
-      ],
-    },
-    {
-      id: 'proj-ai-1',
-      code: 'EX.02',
-      title: '[Placeholder: AI Application Project]',
-      category: 'AI Apps',
-      status: 'Placeholder entry',
-      year: '[YYYY]',
-      summary:
-        '[Placeholder: Real workflow automated or enhanced by an LLM/agent pipeline—describe the concrete input and output.]',
-      problemAndApproach:
-        '[Placeholder: Guardrails, structured validation, evaluation approach, and failure handling built around the model.]',
-      stack: ['[Placeholder: Language / Runtime]', '[Placeholder: AI SDK / Provider]'],
-      liveUrl: undefined,
-      repoUrl: undefined,
-      isPlaceholder: true,
-      domainIds: ['ai', 'engineering'],
-      skillRefs: [],
-      marginNote:
-        '[Placeholder: Document real evaluation checks, completed stack, and failure modes once shipped.]',
-      diagramIsConceptual: true,
-      architectureSteps: [
-        { id: 'in', label: 'Input', detail: 'User prompt / context', role: 'input' },
-        { id: 'agent', label: 'Workflow', detail: 'Model + tool boundaries', role: 'ai' },
-        { id: 'check', label: 'Verify', detail: 'Schema & guardrail check', role: 'process' },
-        { id: 'out', label: 'Output', detail: 'Structured result', role: 'output' },
-      ],
-    },
-    {
-      id: 'proj-ai-2',
-      code: 'EX.03',
-      title: '[Placeholder: Automation Tool or Agent Workflow]',
-      category: 'AI Apps',
-      status: 'Placeholder entry',
-      year: '[YYYY]',
-      summary:
-        '[Placeholder: Describe the recurring engineering, administrative, or educational workflow this tool streamlines.]',
-      problemAndApproach:
-        '[Placeholder: Integrations, trigger mechanism, idempotency, and observability details.]',
-      stack: ['[Placeholder: Runtime]', '[Placeholder: Automation Tool]'],
-      liveUrl: undefined,
-      repoUrl: undefined,
-      isPlaceholder: true,
-      domainIds: ['ai', 'education'],
-      skillRefs: [],
-      marginNote:
-        '[Placeholder: Remove or replace with a verified automation build and real skillRefs.]',
-      diagramIsConceptual: true,
-      architectureSteps: [
-        { id: 'trigger', label: 'Trigger', detail: 'Schedule or event', role: 'input' },
-        { id: 'pipeline', label: 'Automation', detail: 'Repeatable steps', role: 'ai' },
-        { id: 'log', label: 'Result', detail: 'Logged output', role: 'output' },
+        { id: 'sw-in', label: 'Interface', detail: 'User view & input state (draft).', role: 'input' },
+        { id: 'sw-api', label: 'API Layer', detail: 'Validation & routing (draft).', role: 'process' },
+        { id: 'sw-db', label: 'Persistence', detail: 'Relational store (draft).', role: 'data' },
       ],
     },
     {
@@ -693,25 +766,34 @@ export const portfolioContent: PortfolioContent = {
       code: 'EX.04',
       title: '[Placeholder: Teaching Resource or Curriculum Lab]',
       category: 'Teaching',
-      status: 'Placeholder entry',
+      status: 'Draft slot',
+      stageLabel: 'Draft',
       year: '[YYYY]',
       summary:
         '[Placeholder: Interactive lab, starter repository, courseware, or reference guide built for CS students.]',
+      problem:
+        '[Placeholder: Learning gap or concept difficulty targeted by this resource.]',
+      objective:
+        '[Placeholder: Specific learning outcome students should demonstrate.]',
       problemAndApproach:
         '[Placeholder: Learning objectives, assessment rubric, and how students engage with the material.]',
+      implementationNote:
+        '[Placeholder: Delivery format, repository link, or classroom iteration notes.]',
+      evidenceNote:
+        'Draft slot awaiting verified courseware, lab repository, or classroom artifact.',
       stack: ['[Placeholder: Language / Tooling]'],
       liveUrl: undefined,
       repoUrl: undefined,
       isPlaceholder: true,
-      domainIds: ['education', 'engineering'],
+      domainIds: ['education'],
       skillRefs: ['Computer Science Education'],
       marginNote:
         '[Placeholder: Add exact course link or syllabus repository once available.]',
       diagramIsConceptual: true,
       architectureSteps: [
-        { id: 'concept', label: 'Concept', detail: 'First-principles model', role: 'input' },
-        { id: 'lab', label: 'Exercise', detail: 'Guided build / debug', role: 'process' },
-        { id: 'review', label: 'Feedback', detail: 'Rubric & reflection', role: 'output' },
+        { id: 'tr-concept', label: 'Concept', detail: 'First-principles model (draft).', role: 'input' },
+        { id: 'tr-lab', label: 'Exercise', detail: 'Guided build / debug (draft).', role: 'process' },
+        { id: 'tr-review', label: 'Feedback', detail: 'Rubric & reflection (draft).', role: 'output' },
       ],
     },
   ],

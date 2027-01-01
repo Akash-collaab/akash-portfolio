@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { portfolioContent, type DomainId, type EdgeId, type FocusState } from './data/portfolio';
 import { EMPTY_FOCUS, getSectionCounts } from './lib/crossRef';
 import { AboutSection } from './components/AboutSection';
@@ -7,7 +7,8 @@ import { ContactSection } from './components/ContactSection';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
-import { ProjectsSection } from './components/ProjectsSection';
+import { ProjectCaseStudy } from './components/ProjectCaseStudy';
+import { ProjectExhibition } from './components/ProjectExhibition';
 import { PublicationsSection } from './components/PublicationsSection';
 import { SkillsMatrix } from './components/SkillsMatrix';
 import { SpineNav } from './components/SpineNav';
@@ -43,6 +44,29 @@ export default function App() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [focus, setFocus] = useState<FocusState>(EMPTY_FOCUS);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const caseStudyTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const handleOpenCaseStudy = useCallback(
+    (projectId: string, trigger: HTMLButtonElement | null) => {
+      caseStudyTriggerRef.current = trigger;
+      setSelectedProjectId(projectId);
+    },
+    [],
+  );
+
+  const handleCloseCaseStudy = useCallback(() => {
+    setSelectedProjectId(null);
+  }, []);
+
+  const selectedProject = useMemo(
+    () =>
+      selectedProjectId
+        ? portfolioContent.projects.find((p) => p.id === selectedProjectId) ??
+          null
+        : null,
+    [selectedProjectId],
+  );
 
   const handleClearFocus = useCallback(() => {
     setFocus(EMPTY_FOCUS);
@@ -207,9 +231,14 @@ export default function App() {
           onClearFocus={handleClearFocus}
         />
 
-        <ProjectsSection
-          projects={portfolioContent.projects}
+        <ProjectExhibition
+          content={portfolioContent}
+          focus={focus}
           showPlaceholderNotices={notices}
+          onOpenCaseStudy={handleOpenCaseStudy}
+          onSelectDomain={handleApplyDomainFocus}
+          onSelectSkill={handleApplySkillFocus}
+          onClearFocus={handleClearFocus}
         />
 
         <PublicationsSection
@@ -225,6 +254,19 @@ export default function App() {
       </main>
 
       <Footer name={profile.fullName} meta={meta} />
+
+      <ProjectCaseStudy
+        project={selectedProject}
+        projects={portfolioContent.projects}
+        nodes={portfolioContent.domainNodes ?? []}
+        focus={focus}
+        showPlaceholderNotices={notices}
+        onClose={handleCloseCaseStudy}
+        onSelectProject={setSelectedProjectId}
+        onSelectDomain={handleApplyDomainFocus}
+        onSelectSkill={handleApplySkillFocus}
+        restoreFocusRef={caseStudyTriggerRef}
+      />
     </div>
   );
 }
