@@ -242,8 +242,10 @@ export default function App() {
         />
 
         <PublicationsSection
-          publications={portfolioContent.publications}
+          content={portfolioContent}
+          focus={focus}
           showPlaceholderNotices={notices}
+          onSelectDomain={handleApplyDomainFocus}
         />
 
         <ContactSection
@@ -253,7 +255,11 @@ export default function App() {
         />
       </main>
 
-      <Footer name={profile.fullName} meta={meta} />
+      <Footer
+        name={profile.fullName}
+        location={profile.location}
+        meta={meta}
+      />
 
       <ProjectCaseStudy
         project={selectedProject}

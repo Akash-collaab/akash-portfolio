@@ -1,8 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import type { PortfolioContent } from '../data/portfolio';
-import { DraftMarker } from './DraftMarker';
-import { SectionLayout } from './SectionLayout';
+import { isSafeExternalUrl } from '../lib/url';
+import { BandShell } from './primitives/BandShell';
+import { DraftMarker } from './primitives/DraftMarker';
+import { MarginNote } from './primitives/MarginNote';
 
 interface ContactSectionProps {
   profile: PortfolioContent['profile'];
@@ -31,9 +33,9 @@ export function ContactSection({
   contact,
   showPlaceholderNotices,
 }: ContactSectionProps) {
-  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>(
-    'idle',
-  );
+  const [copyStatus, setCopyStatus] = useState<
+    'idle' | 'copied' | 'error' | 'blocked'
+  >('idle');
   const [form, setForm] = useState<FormState>({
     name: '',
     email: '',
@@ -42,15 +44,42 @@ export function ContactSection({
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [draftLink, setDraftLink] = useState<string | null>(null);
+  const [blockedNotice, setBlockedNotice] = useState(false);
+
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const hasVerifiedEmail =
+    !profile.emailIsPlaceholder && EMAIL_PATTERN.test(profile.email.trim());
 
   async function handleCopyEmail() {
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+
+    if (!hasVerifiedEmail) {
+      setCopyStatus('blocked');
+      return;
+    }
+
     try {
       if (!navigator.clipboard || !navigator.clipboard.writeText) {
         throw new Error('Clipboard API unavailable');
       }
       await navigator.clipboard.writeText(profile.email);
       setCopyStatus('copied');
-      window.setTimeout(() => setCopyStatus('idle'), 2500);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopyStatus('idle');
+        copyTimerRef.current = null;
+      }, 2500);
     } catch {
       setCopyStatus('error');
     }
@@ -65,12 +94,24 @@ export function ContactSection({
       next.email = 'Enter a valid reply email address.';
     }
     if (values.subject.trim().length < 3) {
-      next.subject = 'Add a short subject line.';
+      next.subject = 'Add a short subject line (at least 3 characters).';
     }
     if (values.message.trim().length < 10) {
       next.message = 'Write at least 10 characters describing your inquiry.';
     }
     return next;
+  }
+
+  function updateField<K extends keyof FormState>(field: K, value: FormState[K]) {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+    if (blockedNotice) setBlockedNotice(false);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -82,6 +123,14 @@ export function ContactSection({
       return;
     }
 
+    // Strict guard: never trigger mailto: to a placeholder example.com address
+    if (!hasVerifiedEmail) {
+      setDraftLink(null);
+      setBlockedNotice(true);
+      return;
+    }
+
+    setBlockedNotice(false);
     const bodyLines = [
       form.message.trim(),
       '',
@@ -90,271 +139,365 @@ export function ContactSection({
       `Reply-To: ${form.email.trim()}`,
     ];
 
-    const mailto = `mailto:${encodeURIComponent(profile.email)}?subject=${encodeURIComponent(form.subject.trim())}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+    const mailto = `mailto:${encodeURIComponent(profile.email.trim())}?subject=${encodeURIComponent(form.subject.trim())}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
     setDraftLink(mailto);
-    window.location.href = mailto;
+
+    // Temporary anchor click avoids abrupt window.location navigation edge cases
+    const anchor = document.createElement('a');
+    anchor.href = mailto;
+    anchor.style.display = 'none';
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
   }
 
-  return (
-    <SectionLayout
-      id="contact"
-      title="Contact"
-      description="Direct email and profile links. No tracking scripts or third-party form storage."
-      surface="white"
-    >
-      <p className="max-w-[60ch] text-base leading-relaxed text-muted">
-        {contact.intro}
-      </p>
+  const visibleLinks = showPlaceholderNotices
+    ? contact.links
+    : contact.links.filter((link) => isSafeExternalUrl(link.href));
 
-      <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
-        <div className="space-y-8 lg:col-span-5">
+  return (
+    <BandShell id="contact" surface="ultramarine" borderedTop={true}>
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
+        {/* Left Ultramarine monumental contact column */}
+        <div className="flex flex-col justify-between lg:col-span-5">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-sm font-semibold text-ink">Email</h3>
-              {profile.emailIsPlaceholder && showPlaceholderNotices ? (
-                <DraftMarker label="Replace email" />
+            <p className="font-mono text-xs tracking-[0.06em] text-gallery/80">
+              § 08
+            </p>
+            <h2
+              id="contact-heading"
+              className="mt-2 font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[0.94] tracking-[-0.03em] text-gallery type-wdth-expanded"
+            >
+              Contact
+            </h2>
+            <p className="mt-5 max-w-[46ch] font-serif text-lg leading-relaxed text-gallery/90">
+              {contact.intro}
+            </p>
+
+            {/* Direct email block (strictly guarded when placeholder) */}
+            <div className="mt-10 border-t border-gallery/25 pt-6">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h3 className="font-mono text-xs uppercase tracking-[0.06em] text-gallery/85">
+                  Direct Email
+                </h3>
+                {!hasVerifiedEmail && showPlaceholderNotices ? (
+                  <DraftMarker label="Replace email" surface="ultramarine" />
+                ) : null}
+              </div>
+
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                {hasVerifiedEmail ? (
+                  <a
+                    href={`mailto:${profile.email.trim()}`}
+                    className="inline-flex min-h-[44px] min-w-0 items-center gap-2 break-all text-base font-medium text-gallery underline decoration-gallery/45 underline-offset-4 transition-colors hover:decoration-gallery focus-visible:outline-gallery"
+                  >
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{profile.email}</span>
+                  </a>
+                ) : (
+                  <span className="inline-flex min-w-0 items-center gap-2 break-all font-mono text-sm text-gallery/80">
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      {showPlaceholderNotices
+                        ? profile.email
+                        : 'Email address not yet published'}
+                    </span>
+                  </span>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-disabled={!hasVerifiedEmail}
+                  className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[2px] border px-3.5 font-mono text-xs font-medium transition-colors focus-visible:outline-gallery ${
+                    hasVerifiedEmail
+                      ? 'cursor-pointer border-gallery/55 bg-gallery/10 text-gallery hover:bg-gallery hover:text-ultramarine'
+                      : 'cursor-not-allowed border-gallery/30 bg-transparent text-gallery/65'
+                  }`}
+                >
+                  {copyStatus === 'copied' ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {copyStatus !== 'idle' ? (
+                <p
+                  aria-live="polite"
+                  className="mt-2 font-mono text-xs text-gallery/90"
+                >
+                  {copyStatus === 'copied'
+                    ? 'Email address copied to clipboard.'
+                    : copyStatus === 'blocked'
+                      ? 'Placeholder email is disabled. Add a verified email before copying.'
+                      : 'Could not copy automatically. Select the email address directly.'}
+                </p>
               ) : null}
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                {profile.email}
-              </a>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 rounded border border-line bg-paper px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-line-strong"
-              >
-                {copyStatus === 'copied' ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                    Copied
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    Copy
-                  </>
-                )}
-              </button>
-            </div>
-            <p aria-live="polite" className="mt-1.5 text-xs text-muted">
-              {copyStatus === 'copied'
-                ? 'Email address copied to clipboard.'
-                : copyStatus === 'error'
-                  ? 'Could not copy automatically. Select the email address directly.'
-                  : ''}
-            </p>
+
+            {/* External profiles gated strictly by isSafeExternalUrl */}
+            {visibleLinks.length > 0 ? (
+              <div className="mt-8 border-t border-gallery/25 pt-6">
+                <h3 className="font-mono text-xs uppercase tracking-[0.06em] text-gallery/85">
+                  Profiles
+                </h3>
+                <ul className="mt-3 divide-y divide-gallery/20 border-y border-gallery/20">
+                  {visibleLinks.map((link) => {
+                    const safeHref = isSafeExternalUrl(link.href)
+                      ? link.href
+                      : null;
+                    return (
+                      <li
+                        key={link.id}
+                        className="flex flex-wrap items-center justify-between gap-2 py-3"
+                      >
+                        <span className="text-sm font-medium text-gallery">
+                          {link.label}
+                        </span>
+                        {safeHref ? (
+                          <a
+                            href={safeHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[40px] items-center gap-1 font-mono text-xs text-gallery underline decoration-gallery/45 underline-offset-4 transition-colors hover:decoration-gallery focus-visible:outline-gallery"
+                          >
+                            <span>{link.handle}</span>
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ) : (
+                          <span className="flex flex-wrap items-center gap-2 font-mono text-xs text-gallery/75">
+                            <span>{link.handle}</span>
+                            {link.isPlaceholder && showPlaceholderNotices ? (
+                              <DraftMarker surface="ultramarine" />
+                            ) : null}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ) : null}
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold text-ink">Profiles</h3>
-            <ul className="mt-3 divide-y divide-line border-y border-line">
-              {contact.links.map((link) => (
-                <li
-                  key={link.id}
-                  className="flex flex-wrap items-center justify-between gap-2 py-3"
-                >
-                  <span className="text-sm font-medium text-ink">
-                    {link.label}
-                  </span>
-                  {link.href ? (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm text-accent transition-colors hover:text-accent-hover"
-                    >
-                      {link.handle}
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <span className="flex items-center gap-2 text-xs text-muted">
-                      <span>{link.handle}</span>
-                      {link.isPlaceholder && showPlaceholderNotices ? (
-                        <DraftMarker />
-                      ) : null}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+          <div className="mt-8">
+            <MarginNote label="Static delivery note" surface="ultramarine">
+              <p>
+                No backend API, tracking script, or third-party form storage is
+                connected. Draft links open locally in your mail client.
+              </p>
+            </MarginNote>
           </div>
         </div>
 
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="rounded-lg border border-line bg-paper p-6 lg:col-span-7"
-        >
-          <h3 className="text-base font-semibold text-ink">
-            Draft an inquiry
-          </h3>
-          <p className="mt-1 text-xs leading-relaxed text-muted">
-            {contact.responseNote}
-          </p>
-
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="contact-name"
-                className="block text-sm font-medium text-ink"
-              >
-                Your name
-              </label>
-              <input
-                id="contact-name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                value={form.name}
-                onChange={(e) =>
-                  setForm((prev) => ({ ...prev, name: e.target.value }))
-                }
-                aria-invalid={Boolean(errors.name)}
-                aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                className="mt-1.5 block w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-accent"
-                placeholder="Jane Doe"
-              />
-              {errors.name ? (
-                <p
-                  id="contact-name-error"
-                  className="mt-1 text-xs text-red-700"
-                >
-                  {errors.name}
-                </p>
-              ) : null}
+        {/* Right Stark Gallery White inset Inquiry Spec Form */}
+        <div className="lg:col-span-7">
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="border border-gallery/25 bg-gallery p-6 text-carbon sm:p-8 lg:p-10"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b rule-light pb-4">
+              <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-carbon">
+                Draft an inquiry
+              </h3>
+              <span className="font-mono text-xs text-slate">
+                Client-side mailto
+              </span>
             </div>
 
-            <div>
-              <label
-                htmlFor="contact-email"
-                className="block text-sm font-medium text-ink"
-              >
-                Your email
-              </label>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                value={form.email}
-                onChange={(e) =>
-                  setForm((prev) => ({ ...prev, email: e.target.value }))
-                }
-                aria-invalid={Boolean(errors.email)}
-                aria-describedby={
-                  errors.email ? 'contact-email-error' : undefined
-                }
-                className="mt-1.5 block w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-accent"
-                placeholder="you@organization.com"
-              />
-              {errors.email ? (
-                <p
-                  id="contact-email-error"
-                  className="mt-1 text-xs text-red-700"
-                >
-                  {errors.email}
-                </p>
-              ) : null}
-            </div>
-          </div>
-
-          <div className="mt-4">
-            <label
-              htmlFor="contact-subject"
-              className="block text-sm font-medium text-ink"
-            >
-              Subject
-            </label>
-            <input
-              id="contact-subject"
-              name="subject"
-              type="text"
-              value={form.subject}
-              onChange={(e) =>
-                setForm((prev) => ({ ...prev, subject: e.target.value }))
-              }
-              aria-invalid={Boolean(errors.subject)}
-              aria-describedby={
-                errors.subject ? 'contact-subject-error' : undefined
-              }
-              className="mt-1.5 block w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-accent"
-              placeholder="Collaboration, speaking, or project inquiry"
-            />
-            {errors.subject ? (
-              <p
-                id="contact-subject-error"
-                className="mt-1 text-xs text-red-700"
-              >
-                {errors.subject}
-              </p>
-            ) : null}
-          </div>
-
-          <div className="mt-4">
-            <label
-              htmlFor="contact-message"
-              className="block text-sm font-medium text-ink"
-            >
-              Message
-            </label>
-            <textarea
-              id="contact-message"
-              name="message"
-              rows={4}
-              value={form.message}
-              onChange={(e) =>
-                setForm((prev) => ({ ...prev, message: e.target.value }))
-              }
-              aria-invalid={Boolean(errors.message)}
-              aria-describedby={
-                errors.message ? 'contact-message-error' : undefined
-              }
-              className="mt-1.5 block w-full resize-y rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-accent"
-              placeholder="Share context, goals, and preferred timeline."
-            />
-            {errors.message ? (
-              <p
-                id="contact-message-error"
-                className="mt-1 text-xs text-red-700"
-              >
-                {errors.message}
-              </p>
-            ) : null}
-          </div>
-
-          <div className="mt-5 flex flex-wrap items-center gap-4">
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover"
-            >
-              Open email draft
-            </button>
-          </div>
-
-          {draftLink ? (
-            <p
-              aria-live="polite"
-              className="mt-4 rounded border border-line bg-surface px-3 py-2.5 text-xs leading-relaxed text-muted"
-            >
-              Email draft prepared for{' '}
-              <span className="font-medium text-ink">{profile.email}</span>. If
-              your mail app did not open automatically, use{' '}
-              <a
-                href={draftLink}
-                className="font-medium text-accent underline underline-offset-2"
-              >
-                this direct mailto link
-              </a>
-              .
+            <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-slate">
+              {contact.responseNote}
             </p>
-          ) : null}
-        </form>
+
+            {!hasVerifiedEmail && showPlaceholderNotices ? (
+              <p className="mt-4 border border-dashed border-brick/55 bg-brick-tint px-4 py-3 text-xs leading-relaxed text-brick">
+                Recipient email is currently a draft placeholder. Form
+                validation works, and draft launch stays disabled until a
+                verified email address is configured.
+              </p>
+            ) : null}
+
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="block font-mono text-xs font-medium uppercase tracking-[0.04em] text-carbon"
+                >
+                  Your name
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  value={form.name}
+                  onChange={(e) => updateField('name', e.target.value)}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={
+                    errors.name ? 'contact-name-error' : undefined
+                  }
+                  className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-carbon/30 bg-surface px-3 py-2 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
+                  placeholder="Your full name"
+                />
+                {errors.name ? (
+                  <p
+                    id="contact-name-error"
+                    role="alert"
+                    className="mt-1.5 font-mono text-xs text-brick"
+                  >
+                    {errors.name}
+                  </p>
+                ) : null}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="block font-mono text-xs font-medium uppercase tracking-[0.04em] text-carbon"
+                >
+                  Your email
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  value={form.email}
+                  onChange={(e) => updateField('email', e.target.value)}
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={
+                    errors.email ? 'contact-email-error' : undefined
+                  }
+                  className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-carbon/30 bg-surface px-3 py-2 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
+                  placeholder="you@organization.com"
+                />
+                {errors.email ? (
+                  <p
+                    id="contact-email-error"
+                    role="alert"
+                    className="mt-1.5 font-mono text-xs text-brick"
+                  >
+                    {errors.email}
+                  </p>
+                ) : null}
+              </div>
+            </div>
+
+            <div className="mt-5">
+              <label
+                htmlFor="contact-subject"
+                className="block font-mono text-xs font-medium uppercase tracking-[0.04em] text-carbon"
+              >
+                Subject
+              </label>
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                value={form.subject}
+                onChange={(e) => updateField('subject', e.target.value)}
+                aria-invalid={Boolean(errors.subject)}
+                aria-describedby={
+                  errors.subject ? 'contact-subject-error' : undefined
+                }
+                className="mt-1.5 block min-h-[44px] w-full rounded-[2px] border border-carbon/30 bg-surface px-3 py-2 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
+                placeholder="Teaching collaboration, software role, or inquiry"
+              />
+              {errors.subject ? (
+                <p
+                  id="contact-subject-error"
+                  role="alert"
+                  className="mt-1.5 font-mono text-xs text-brick"
+                >
+                  {errors.subject}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="mt-5">
+              <label
+                htmlFor="contact-message"
+                className="block font-mono text-xs font-medium uppercase tracking-[0.04em] text-carbon"
+              >
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={5}
+                value={form.message}
+                onChange={(e) => updateField('message', e.target.value)}
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={
+                  errors.message ? 'contact-message-error' : undefined
+                }
+                className="mt-1.5 block w-full resize-y rounded-[2px] border border-carbon/30 bg-surface px-3 py-2.5 text-sm text-carbon placeholder:text-slate/65 focus:border-ultramarine"
+                placeholder="Share context, scope, and preferred timeline."
+              />
+              {errors.message ? (
+                <p
+                  id="contact-message-error"
+                  role="alert"
+                  className="mt-1.5 font-mono text-xs text-brick"
+                >
+                  {errors.message}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <button
+                type="submit"
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] bg-ultramarine px-6 py-2.5 text-sm font-semibold text-gallery transition-colors hover:bg-carbon"
+              >
+                Open email draft
+              </button>
+            </div>
+
+            {blockedNotice ? (
+              <p
+                role="alert"
+                aria-live="polite"
+                className="mt-5 border border-dashed border-brick/55 bg-brick-tint px-4 py-3 text-xs leading-relaxed text-brick"
+              >
+                Validation passed, but mail draft launch is blocked while the
+                recipient email is a placeholder. Add a verified email address
+                before sending inquiries.
+              </p>
+            ) : null}
+
+            {draftLink ? (
+              <p
+                aria-live="polite"
+                className="mt-5 border rule-light bg-vellum px-4 py-3 text-xs leading-relaxed text-slate"
+              >
+                Email draft prepared for{' '}
+                <strong className="text-carbon">{profile.email}</strong>. If
+                your mail client did not open automatically, use{' '}
+                <a
+                  href={draftLink}
+                  className="font-medium text-ultramarine underline underline-offset-2"
+                >
+                  this direct mailto link
+                </a>
+                .
+              </p>
+            ) : null}
+          </form>
+        </div>
       </div>
-    </SectionLayout>
+    </BandShell>
   );
 }

@@ -225,7 +225,7 @@ export const portfolioContent: PortfolioContent = {
     ],
     lead:
       'I teach foundational computing concepts clearly, build maintainable full-stack web applications, and actively explore AI-assisted tools and automation workflows.',
-    location: '[Placeholder: City, Country]',
+    location: 'Mumbai, India',
     availability:
       '[Placeholder: Add current availability for teaching, engineering roles, or advisory]',
     email: 'akash.gupta@example.com',
@@ -261,8 +261,8 @@ export const portfolioContent: PortfolioContent = {
     backgroundDetails: [
       {
         label: 'Location',
-        value: '[Placeholder: City, Country]',
-        isPlaceholder: true,
+        value: 'Mumbai, India',
+        isPlaceholder: false,
       },
       {
         label: 'Current Role',
